@@ -1,1 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A visual spotter guide for nucleotides, DNA, RNA, replication, and protein synthesis.">
+  <title>Nucleotides &amp; Nucleic Acids Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+    code { padding: 1px 6px; border-radius: 5px; background: #e8eff4; font-family: Consolas, monospace; font-size: 0.92em; }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { overflow: hidden; padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .part { --card-accent: #315f96; }
+    .base { --card-accent: #956016; }
+    .strand { --card-accent: #136d73; }
+    .rna { --card-accent: #9a3d4f; }
+    .process { --card-accent: #72508d; }
+
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
+    .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
+    .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+    .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; letter-spacing: 0.025em; }
+    tbody th { width: 18%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+    .challenge-box { border: 2px solid #b7d8d5; }
+
+    .report-example { margin: 23px 0 0; padding: 20px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .report-example h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .report-example p { font-style: italic; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .practice-card { display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .practice-card h3 { margin-bottom: 12px; color: var(--teal); font-size: 1.05rem; }
+    .practice-card details { margin-top: auto; padding-top: 12px; }
+    .practice-card summary { padding: 11px 14px; border: 1px solid #b7d8d5; border-radius: 8px; color: var(--teal); background: var(--teal-light); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .practice-card details[open] summary { margin-bottom: 13px; }
+    .practice-card details p { padding: 0 4px; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist-intro { color: var(--muted); }
+    .checklist label { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, summary:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .two-column, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+      .eyebrow { font-size: 0.65rem; letter-spacing: 0.08em; }
+      .box { padding: 21px; }
+      .section-title { align-items: flex-start; }
+    }
+
+    @media print {
+      body { color: #000; background: #fff; }
+      .skip-link { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .practice-card, .box, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .section-title { break-after: avoid; }
+      .table-wrapper { overflow: visible; }
+      table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .section-number { border: 1px solid #136d73; color: #136d73; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Structure • Information • Expression</p>
+      <h1>Nucleotides &amp; Nucleic Acids Spotter Guide</h1>
+      <p class="header-subtitle">Course Competency 11: Correlate the molecular structure and function of DNA and RNA to their roles in biological systems</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Nucleotides</span>
+        <span>DNA Structure</span>
+        <span>RNA Types</span>
+        <span>Replication</span>
+        <span>Protein Synthesis</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you recognize a nucleotide and its parts, tell DNA from RNA, and
+      follow genetic information from DNA to RNA to protein?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        Every nucleotide has the same three parts: a <strong>phosphate</strong>, a
+        five-carbon <strong>sugar</strong>, and a nitrogen-containing <strong>base</strong>. Their order
+        and their differences (sugar type, base type) tell you which
+        molecule you are looking at. The sequence of bases along the backbone is
+        the information.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="parts-heading">
+      <h2 class="section-title" id="parts-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        Can I Identify Nucleotide Parts?
+      </h2>
+      <span class="criterion">Criterion 12.1 • Structure of DNA and RNA</span>
+      <p class="section-intro">
+        Find the phosphate, sugar, and base first. Then decide which type of base and sugar are present.
+      </p>
+
+      <!--
+        ADDING YOUR IMAGES
+        Replace the placeholder-text div inside an image-slot with:
+        <img src="images/nucleotide.png" alt="Nucleotide with phosphate, pentose sugar, and nitrogenous base." loading="lazy">
+      -->
+
+      <div class="image-grid">
+
+        <article class="card part">
+          <p class="card-label">Spotter 01 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Nucleotide<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Nucleotide</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A phosphate on the 5&prime; carbon of a pentose sugar, with a nitrogenous base on the 1&prime; carbon.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            A <em>nucleoside</em> is just sugar + base, with no phosphate.</p>
+        </article>
+
+        <article class="card part">
+          <p class="card-label">Spotter 02 • Sugar</p>
+          <div class="image-slot"><div class="placeholder-text">Ribose vs. Deoxyribose<span>Sugar placeholder</span></div></div>
+          <h3 class="term">Ribose vs. Deoxyribose</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Ribose (RNA) has an &ndash;OH on carbon 2&prime;. Deoxyribose (DNA) has only an H there.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            The missing oxygen makes DNA more chemically stable.</p>
+        </article>
+
+        <article class="card base">
+          <p class="card-label">Spotter 03 • Base</p>
+          <div class="image-slot"><div class="placeholder-text">Purines<span>Adenine, Guanine placeholder</span></div></div>
+          <h3 class="term">Purines (A, G)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A <strong>double-ring</strong> base (a six-membered ring fused to a five-membered ring).</p>
+        </article>
+
+        <article class="card base">
+          <p class="card-label">Spotter 04 • Base</p>
+          <div class="image-slot"><div class="placeholder-text">Pyrimidines<span>Cytosine, Thymine, Uracil placeholder</span></div></div>
+          <h3 class="term">Pyrimidines (C, T, U)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A <strong>single six-membered ring</strong>. Memory aid: &ldquo;CUT the Py.&rdquo;</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            T is in DNA only; U is in RNA only.</p>
+        </article>
+
+        <article class="card strand">
+          <p class="card-label">Spotter 05 • Bonding</p>
+          <div class="image-slot"><div class="placeholder-text">Phosphodiester Bond<span>Backbone placeholder</span></div></div>
+          <h3 class="term">Phosphodiester Bond</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A phosphate linking the 3&prime;-OH of one sugar to the 5&prime; carbon of the next. This forms the sugar&ndash;phosphate backbone.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Strands have direction: a free 5&prime; end and a free 3&prime; end.</p>
+        </article>
+
+        <article class="card strand">
+          <p class="card-label">Spotter 06 • Pairing</p>
+          <div class="image-slot"><div class="placeholder-text">Base Pairs<span>A&ndash;T and G&ndash;C placeholder</span></div></div>
+          <h3 class="term">Complementary Base Pairing</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A&ndash;T held by <strong>2</strong> hydrogen bonds. G&ndash;C held by <strong>3</strong>. In RNA, A pairs with U.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            A purine always pairs with a pyrimidine, keeping the helix width constant.</p>
+        </article>
+
+        <article class="card strand">
+          <p class="card-label">Spotter 07 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">DNA Double Helix<span>Double helix placeholder</span></div></div>
+          <h3 class="term">DNA Double Helix</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Two <strong>antiparallel</strong> strands twisted around each other, with bases stacked inside and the sugar&ndash;phosphate backbone outside.</p>
+        </article>
+
+        <article class="card part">
+          <p class="card-label">Spotter 08 • Other Roles</p>
+          <div class="image-slot"><div class="placeholder-text">ATP<span>Nucleotide with 3 phosphates placeholder</span></div></div>
+          <h3 class="term">ATP and Other Nucleotides</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Adenine + ribose + <strong>three</strong> phosphates. The high-energy phosphate bonds power cellular work.</p>
+          <p class="note"><span class="clue-label">Also</span>
+            NAD<sup>+</sup>, FAD, and CoA contain nucleotide parts. cAMP is a signaling molecule.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: DNA VS RNA -->
+    <section class="guide-section" aria-labelledby="comparison-heading">
+      <h2 class="section-title" id="comparison-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        DNA vs. RNA
+      </h2>
+      <span class="criterion">Criterion 12.1 • Correlate the structure of DNA and RNA</span>
+      <p class="section-intro">The differences in structure explain the difference in job.</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="comparison-heading" tabindex="0">
+        <table aria-label="DNA versus RNA">
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">DNA</th><th scope="col">RNA</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sugar</th><td>Deoxyribose</td><td>Ribose</td></tr>
+            <tr><th scope="row">Bases</th><td>A, T, G, C</td><td>A, U, G, C</td></tr>
+            <tr><th scope="row">Strands</th><td>Double-stranded helix</td><td>Usually single-stranded</td></tr>
+            <tr><th scope="row">Size</th><td>Very long</td><td>Shorter</td></tr>
+            <tr><th scope="row">Location</th><td>Nucleus (and mitochondria)</td><td>Made in the nucleus; works mostly in the cytoplasm</td></tr>
+            <tr><th scope="row">Function</th><td>Long-term storage of genetic information</td><td>Carries and uses the information to make proteins</td></tr>
+            <tr><th scope="row">Stability</th><td>More stable</td><td>Less stable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-column">
+      <section class="box clues-box" aria-labelledby="clues-heading">
+        <h2 id="clues-heading">Structural Clues</h2>
+        <ul>
+          <li>Thymine means DNA. Uracil means RNA.</li>
+          <li>A 2&prime;-OH on the sugar means ribose (RNA).</li>
+          <li>Two rings in a base means a purine. One ring means a pyrimidine.</li>
+          <li>Three phosphates on one nucleoside suggests a triphosphate such as ATP.</li>
+          <li>Equal A and T amounts, and equal G and C amounts, point to double-stranded DNA (Chargaff&rsquo;s rules).</li>
+        </ul>
+      </section>
+
+      <section class="box health-box" aria-labelledby="health-heading">
+        <h2 id="health-heading">Why Health Professionals Care</h2>
+        <ul>
+          <li>A change in DNA sequence (mutation) can change a protein, as in sickle cell disease.</li>
+          <li>Purine breakdown ends in uric acid. Excess can cause gout.</li>
+          <li>Many antiviral and cancer drugs mimic nucleotides to disrupt replication (such as AZT and 5-fluorouracil).</li>
+          <li>Some antibiotics block bacterial protein synthesis at the ribosome.</li>
+          <li>DNA testing is used in forensics, paternity testing, and genetic screening.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- SECTION 3: RNA TYPES -->
+    <section class="guide-section" aria-labelledby="rna-heading">
+      <h2 class="section-title" id="rna-heading">
+        <span class="section-number" aria-hidden="true">03</span>
+        Can I Match RNA to Its Role?
+      </h2>
+      <span class="criterion">Criterion 12.2 • Roles of the various RNA molecules in protein synthesis</span>
+      <p class="section-intro">Three main RNAs work together to build a protein.</p>
+
+      <div class="image-grid">
+        <article class="card rna">
+          <p class="card-label">Spotter 09 • RNA</p>
+          <div class="image-slot"><div class="placeholder-text">mRNA<span>Placeholder</span></div></div>
+          <h3 class="term">Messenger RNA (mRNA)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A single strand copied from a gene, read in three-base <strong>codons</strong>.</p>
+          <p class="note"><span class="clue-label">Role</span>
+            Carries the genetic message from DNA to the ribosome.</p>
+        </article>
+
+        <article class="card rna">
+          <p class="card-label">Spotter 10 • RNA</p>
+          <div class="image-slot"><div class="placeholder-text">tRNA<span>Cloverleaf placeholder</span></div></div>
+          <h3 class="term">Transfer RNA (tRNA)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A folded cloverleaf shape with an <strong>anticodon</strong> loop on one end and an amino acid attachment site on the other.</p>
+          <p class="note"><span class="clue-label">Role</span>
+            Delivers the correct amino acid by pairing its anticodon with the mRNA codon.</p>
+        </article>
+
+        <article class="card rna">
+          <p class="card-label">Spotter 11 • RNA</p>
+          <div class="image-slot"><div class="placeholder-text">rRNA / Ribosome<span>Placeholder</span></div></div>
+          <h3 class="term">Ribosomal RNA (rRNA)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            RNA combined with proteins to form the two ribosomal subunits.</p>
+          <p class="note"><span class="clue-label">Role</span>
+            Forms the ribosome, the site where peptide bonds are made.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: REPLICATION -->
+    <section class="guide-section" aria-labelledby="replication-heading">
+      <h2 class="section-title" id="replication-heading">
+        <span class="section-number" aria-hidden="true">04</span>
+        Can I Explain DNA Replication?
+      </h2>
+      <span class="criterion">Criterion 12.3 • Basic DNA replication</span>
+      <p class="section-intro">
+        Replication is <strong>semiconservative</strong>. Each new double helix keeps one old strand and one new strand.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="replication-heading" tabindex="0">
+        <table aria-label="DNA replication steps">
+          <thead>
+            <tr><th scope="col">Step / Enzyme</th><th scope="col">What It Does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Helicase</th><td>Unwinds the helix and breaks hydrogen bonds between base pairs, opening a replication fork.</td></tr>
+            <tr><th scope="row">Primase</th><td>Makes a short RNA primer to give DNA polymerase a starting point.</td></tr>
+            <tr><th scope="row">DNA polymerase</th><td>Adds complementary nucleotides in the 5&prime;&rarr;3&prime; direction, using the old strand as a template.</td></tr>
+            <tr><th scope="row">Leading strand</th><td>Synthesized continuously toward the fork.</td></tr>
+            <tr><th scope="row">Lagging strand</th><td>Synthesized in short pieces (Okazaki fragments) away from the fork.</td></tr>
+            <tr><th scope="row">DNA ligase</th><td>Seals the gaps between fragments by forming phosphodiester bonds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXPRESSION -->
+    <section class="guide-section" aria-labelledby="expression-heading">
+      <h2 class="section-title" id="expression-heading">
+        <span class="section-number" aria-hidden="true">05</span>
+        From DNA to Protein
+      </h2>
+      <span class="criterion">Criteria 12.2, 12.4 • Protein synthesis and biological significance</span>
+      <p class="section-intro">
+        The central flow of information: DNA &rarr; RNA (transcription) &rarr; protein (translation).
+      </p>
+
+      <div class="image-grid">
+        <article class="card process">
+          <p class="card-label">Spotter 12 • Process</p>
+          <div class="image-slot"><div class="placeholder-text">Transcription<span>Placeholder</span></div></div>
+          <h3 class="term">Transcription</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            RNA polymerase copying one DNA strand into mRNA, using U in place of T.</p>
+          <p class="note"><span class="clue-label">Where</span>
+            In the nucleus of eukaryotic cells.</p>
+        </article>
+
+        <article class="card process">
+          <p class="card-label">Spotter 13 • Process</p>
+          <div class="image-slot"><div class="placeholder-text">Translation<span>Placeholder</span></div></div>
+          <h3 class="term">Translation</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A ribosome reading mRNA codons while tRNAs bring amino acids that are joined by peptide bonds.</p>
+          <p class="note"><span class="clue-label">Where</span>
+            At ribosomes in the cytoplasm.</p>
+        </article>
+
+        <article class="card process">
+          <p class="card-label">Spotter 14 • Code</p>
+          <div class="image-slot"><div class="placeholder-text">Genetic Code<span>Codon table placeholder</span></div></div>
+          <h3 class="term">The Genetic Code</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Three bases = one codon = one amino acid. <code>AUG</code> is the start codon (Met). <code>UAA</code>, <code>UAG</code>, <code>UGA</code> are stop codons.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            The code is redundant: several codons can specify the same amino acid.</p>
+        </article>
+
+        <article class="card process">
+          <p class="card-label">Spotter 15 • Change</p>
+          <div class="image-slot"><div class="placeholder-text">Mutation<span>Placeholder</span></div></div>
+          <h3 class="term">Mutation</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A change in the base sequence. It may be silent, change one amino acid, or create a stop codon early.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Insertions or deletions that are not multiples of three shift the reading frame.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section class="guide-section" aria-labelledby="spotter-heading">
+      <h2 class="section-title" id="spotter-heading">
+        <span class="section-number" aria-hidden="true">06</span>
+        Nucleic Acid Spotter Challenge
+      </h2>
+      <p class="section-intro">Explain your identification using evidence from the structure.</p>
+
+      <div class="box challenge-box">
+        <h3>Use Visual Evidence</h3>
+        <ol>
+          <li>Identify DNA, RNA, a nucleotide, or a nucleoside.</li>
+          <li>Name the sugar and check the 2&prime; carbon.</li>
+          <li>List the bases present and classify each as purine or pyrimidine.</li>
+          <li>State the strand direction and the complementary sequence.</li>
+          <li>Explain its biological role.</li>
+        </ol>
+
+        <div class="report-example">
+          <h4>Example Identification</h4>
+          <p>
+            “This molecule contains ribose, a phosphate, and uracil, so it is an
+            RNA nucleotide. Uracil is a single-ring pyrimidine and is found in
+            RNA but not DNA. If it is part of a strand with a cloverleaf fold
+            and an anticodon, it is a tRNA that delivers amino acids during
+            translation.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="guide-section" aria-labelledby="practice-heading">
+      <h2 class="section-title" id="practice-heading">
+        <span class="section-number" aria-hidden="true">07</span>
+        Quick Identification Practice
+      </h2>
+      <p class="section-intro">Make your prediction before revealing each answer.</p>
+
+      <div class="practice-grid">
+        <article class="practice-card">
+          <h3>Practice 1</h3>
+          <p>Write the complementary DNA strand for <code>5&prime;-ATGCCT-3&prime;</code>.</p>
+          <details><summary>Reveal answer</summary><p><code>3&prime;-TACGGA-5&prime;</code>, which reads <code>5&prime;-AGGCAT-3&prime;</code>. The strands are antiparallel.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 2</h3>
+          <p>A DNA template reads <code>3&prime;-TACGGT-5&prime;</code>. What mRNA is made?</p>
+          <details><summary>Reveal answer</summary><p><code>5&prime;-AUGCCA-3&prime;</code>. Each T on the template pairs with A, and each A pairs with U.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 3</h3>
+          <p>Translate <code>AUG CCA UAA</code>.</p>
+          <details><summary>Reveal answer</summary><p>Met&ndash;Pro&ndash;stop. AUG codes for Met (start), CCA for Pro, and UAA is a stop codon.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 4</h3>
+          <p>A DNA sample is 30% adenine. What percent is guanine?</p>
+          <details><summary>Reveal answer</summary><p>20%. A = T = 30% gives 60%, leaving 40% for G + C, so G = C = 20%.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 5</h3>
+          <p>Why does a G&ndash;C rich DNA region melt at a higher temperature than an A&ndash;T rich region?</p>
+          <details><summary>Reveal answer</summary><p>G&ndash;C pairs have three hydrogen bonds, and A&ndash;T pairs have two, so more energy is needed to separate G&ndash;C regions.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 6</h3>
+          <p>After one round of replication, what do the two new DNA molecules contain?</p>
+          <details><summary>Reveal answer</summary><p>Each contains one original strand and one newly made strand (semiconservative replication).</p></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- MISTAKES -->
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Mixing up nucleotide (has phosphate) and nucleoside (does not).</li>
+        <li>Pairing A with U in DNA, or A with T in RNA.</li>
+        <li>Forgetting that strands are antiparallel and writing the complement in the wrong direction.</li>
+        <li>Confusing purines (two rings: A, G) with pyrimidines (one ring: C, T, U).</li>
+        <li>Calling the sugar in RNA &ldquo;deoxyribose.&rdquo; RNA has ribose.</li>
+        <li>Mixing up codon (on mRNA) and anticodon (on tRNA).</li>
+        <li>Saying replication and transcription are the same. Replication copies the whole DNA, and transcription copies a gene into RNA.</li>
+      </ul>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <p class="checklist-intro">Check each skill you feel ready to demonstrate.</p>
+
+      <label><input type="checkbox" name="review-nucleotide"><span>I can draw a nucleotide and label the phosphate, sugar, and base (12.1).</span></label>
+      <label><input type="checkbox" name="review-bases"><span>I can classify bases as purines or pyrimidines and give the pairing rules.</span></label>
+      <label><input type="checkbox" name="review-dna-rna"><span>I can compare DNA and RNA in structure and function (12.1).</span></label>
+      <label><input type="checkbox" name="review-rna"><span>I can describe the roles of mRNA, tRNA, and rRNA (12.2).</span></label>
+      <label><input type="checkbox" name="review-replication"><span>I can explain the steps and enzymes of DNA replication (12.3).</span></label>
+      <label><input type="checkbox" name="review-expression"><span>I can transcribe and translate a short sequence.</span></label>
+      <label><input type="checkbox" name="review-significance"><span>I can discuss the biological and medical significance of DNA and RNA (12.4).</span></label>
+
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Nucleotides &amp; Nucleic Acids Spotter Guide<br>
+        Course Competency 11: DNA and RNA (Intro to Biochemistry)<br>
+        Created for Megan Kundinger
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
