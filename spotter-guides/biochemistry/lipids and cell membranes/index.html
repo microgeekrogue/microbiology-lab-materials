@@ -52,4 +52,509 @@
     .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
     .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
     .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
-    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size:
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .fatty-acid { --card-accent: #956016; }
+    .storage { --card-accent: #136d73; }
+    .membrane { --card-accent: #315f96; }
+    .steroid { --card-accent: #72508d; }
+    .other { --card-accent: #9a3d4f; }
+
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
+    .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
+    .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+    .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; letter-spacing: 0.025em; }
+    tbody th { width: 17%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+    .challenge-box { border: 2px solid #b7d8d5; }
+
+    .report-example { margin: 23px 0 0; padding: 20px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .report-example h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .report-example p { font-style: italic; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .practice-card { display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .practice-card h3 { margin-bottom: 12px; color: var(--teal); font-size: 1.05rem; }
+    .practice-card details { margin-top: auto; padding-top: 12px; }
+    .practice-card summary { padding: 11px 14px; border: 1px solid #b7d8d5; border-radius: 8px; color: var(--teal); background: var(--teal-light); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .practice-card details[open] summary { margin-bottom: 13px; }
+    .practice-card details p { padding: 0 4px; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist-intro { color: var(--muted); }
+    .checklist label { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, summary:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .two-column, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+      .eyebrow { font-size: 0.65rem; letter-spacing: 0.08em; }
+      .box { padding: 21px; }
+      .section-title { align-items: flex-start; }
+    }
+
+    @media print {
+      body { color: #000; background: #fff; }
+      .skip-link { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .practice-card, .box, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .section-title { break-after: avoid; }
+      .table-wrapper { overflow: visible; }
+      table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .section-number { border: 1px solid #136d73; color: #136d73; background: #fff; }
+      .practice-card details > p { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Structure • Reactions • Membranes</p>
+      <h1>Lipids &amp; Cell Membranes Spotter Guide</h1>
+      <p class="header-subtitle">Course Competency 8: Correlate the structure to the functions of key lipids</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Fatty Acids</span>
+        <span>Triglycerides</span>
+        <span>Phospholipids</span>
+        <span>Steroids</span>
+        <span>Membranes</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you tell the lipid classes apart on sight, predict how their structure
+      changes their properties, write the common reactions, and explain how a
+      membrane is built?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        Lipids are defined by <strong>solubility</strong>, not by one shared structure. They dissolve in
+        nonpolar solvents and not in water. To classify one, look for the
+        functional groups you already know from organic chemistry: carboxylic
+        acids, esters, alcohols, phosphate groups, and C=C double bonds. Then ask
+        what that group arrangement lets the molecule do.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="identify-heading">
+      <h2 class="section-title" id="identify-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        Can I Discriminate Among Lipids?
+      </h2>
+      <span class="criterion">Criterion 9.1 • Discriminate among common lipids</span>
+      <p class="section-intro">
+        Start by looking for a carboxylic acid head, a glycerol backbone, a
+        phosphate, or a fused four-ring system.
+      </p>
+
+      <!--
+        ADDING YOUR IMAGES
+        Replace the placeholder-text div inside an image-slot with:
+        <img src="images/triglyceride.png" alt="Glycerol backbone with three fatty acid chains attached by ester bonds." loading="lazy">
+      -->
+
+      <div class="image-grid">
+
+        <article class="card fatty-acid">
+          <p class="card-label">Spotter 01 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Saturated Fatty Acid<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Saturated Fatty Acid</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A carboxylic acid (&ndash;COOH) on a long, straight chain with only C&ndash;C single bonds.</p>
+          <p class="note"><span class="clue-label">Property</span>
+            Chains pack tightly, so these are higher-melting and usually solid at room temperature (stearic acid, C18).</p>
+        </article>
+
+        <article class="card fatty-acid">
+          <p class="card-label">Spotter 02 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Unsaturated Fatty Acid<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Unsaturated Fatty Acid</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            One or more C=C double bonds. Natural ones are usually <em>cis</em>, which puts a kink in the chain.</p>
+          <p class="note"><span class="clue-label">Property</span>
+            Kinks prevent tight packing, so these have lower melting points and are liquid oils (oleic, linoleic acid).</p>
+        </article>
+
+        <article class="card storage">
+          <p class="card-label">Spotter 03 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Triglyceride<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Triacylglycerol (Triglyceride)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A three-carbon glycerol backbone with three fatty acids attached through <strong>ester</strong> bonds.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Long-term energy storage, insulation, and cushioning in adipose tissue.</p>
+        </article>
+
+        <article class="card membrane">
+          <p class="card-label">Spotter 04 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Glycerophospholipid<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Glycerophospholipid</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Glycerol with <strong>two</strong> fatty acids and a phosphate linked to a polar group (such as choline) as a charged head.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Amphipathic: a polar head and two nonpolar tails. This is the main membrane lipid.</p>
+        </article>
+
+        <article class="card membrane">
+          <p class="card-label">Spotter 05 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Sphingolipid<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Sphingolipid</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A sphingosine backbone (an amino alcohol) with one fatty acid on an amide bond. The head group may be phosphocholine (sphingomyelin) or a sugar (glycolipid).</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Myelin sheath insulation (sphingomyelin) and cell recognition (glycolipids).</p>
+        </article>
+
+        <article class="card steroid">
+          <p class="card-label">Spotter 06 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Cholesterol<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Steroid (Cholesterol)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Four fused rings (three six-membered, one five-membered) with a small &ndash;OH group and <strong>no fatty acid chains</strong>.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Membrane fluidity buffer. Precursor of bile salts, steroid hormones, and vitamin D.</p>
+        </article>
+
+        <article class="card other">
+          <p class="card-label">Spotter 07 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Wax<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Wax</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            An ester of one long-chain fatty acid and one long-chain alcohol. Very nonpolar.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Waterproof coatings on skin, fur, feathers, and leaves (beeswax, lanolin).</p>
+        </article>
+
+        <article class="card other">
+          <p class="card-label">Spotter 08 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Eicosanoid<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Eicosanoid (Prostaglandin)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A 20-carbon fatty acid derivative, made from arachidonic acid, often with a five-membered ring.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Local signaling in inflammation, pain, fever, and clotting. NSAIDs such as aspirin block their synthesis.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="comparison-heading">
+      <h2 class="section-title" id="comparison-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        Can I Connect Structure to Function?
+      </h2>
+      <span class="criterion">Criterion 9.2 • Relate structural differences to biological significance</span>
+      <p class="section-intro">
+        The same few parts (fatty acids, glycerol, phosphate, rings) are
+        combined in different ways, and each combination suits a different job.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="comparison-heading" tabindex="0">
+        <table aria-label="Lipid classification table">
+          <thead>
+            <tr>
+              <th scope="col">Lipid</th>
+              <th scope="col">Key Structural Clues</th>
+              <th scope="col">Polarity</th>
+              <th scope="col">Major Function</th>
+              <th scope="col">Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Fatty acids</th><td>Long chain with a &ndash;COOH group; saturated or unsaturated</td><td>Mostly nonpolar, with a polar head</td><td>Fuel; building blocks for other lipids</td><td>Palmitic, oleic, linoleic acid</td></tr>
+            <tr><th scope="row">Triglycerides</th><td>Glycerol + 3 fatty acids (3 esters)</td><td>Nonpolar</td><td>Energy storage, insulation</td><td>Butter, olive oil, body fat</td></tr>
+            <tr><th scope="row">Phospholipids</th><td>Glycerol + 2 fatty acids + phosphate head</td><td>Amphipathic</td><td>Membrane bilayer</td><td>Phosphatidylcholine, lecithin</td></tr>
+            <tr><th scope="row">Sphingolipids</th><td>Sphingosine + 1 fatty acid + head group</td><td>Amphipathic</td><td>Myelin, cell recognition</td><td>Sphingomyelin, cerebrosides</td></tr>
+            <tr><th scope="row">Steroids</th><td>Four fused rings, no fatty acids</td><td>Mostly nonpolar</td><td>Membrane fluidity, hormones, bile salts</td><td>Cholesterol, estrogen, testosterone, cortisol</td></tr>
+            <tr><th scope="row">Waxes</th><td>Long-chain fatty acid ester of long-chain alcohol</td><td>Very nonpolar</td><td>Protective waterproofing</td><td>Beeswax, lanolin</td></tr>
+            <tr><th scope="row">Eicosanoids</th><td>20-carbon, arachidonic-acid derived</td><td>Mostly nonpolar, with a polar head</td><td>Local signaling</td><td>Prostaglandins, thromboxanes, leukotrienes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-column">
+      <section class="box clues-box" aria-labelledby="clues-heading">
+        <h2 id="clues-heading">Structural Clues</h2>
+        <ul>
+          <li>A phosphate on a glycerol with two chains means a <strong>phospholipid</strong>.</li>
+          <li>Three ester bonds on one glycerol means a <strong>triglyceride</strong>.</li>
+          <li>Fused rings and no chains means a <strong>steroid</strong>.</li>
+          <li>A kink from a <em>cis</em> C=C bond means lower melting point and more fluidity.</li>
+          <li>A longer, saturated chain means a higher melting point.</li>
+        </ul>
+      </section>
+
+      <section class="box health-box" aria-labelledby="health-heading">
+        <h2 id="health-heading">Why Health Professionals Care</h2>
+        <ul>
+          <li>Trans fats and high LDL cholesterol are linked to atherosclerosis.</li>
+          <li>Bile salts (from cholesterol) emulsify dietary fat for digestion.</li>
+          <li>Lung surfactant is a phospholipid mixture. Premature infants who lack it develop respiratory distress.</li>
+          <li>Aspirin and ibuprofen reduce inflammation by blocking prostaglandin synthesis.</li>
+          <li>Vitamins A, D, E, and K are fat-soluble and can accumulate in tissue.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- SECTION 3: REACTIONS -->
+    <section class="guide-section" aria-labelledby="reactions-heading">
+      <h2 class="section-title" id="reactions-heading">
+        <span class="section-number" aria-hidden="true">03</span>
+        Can I Predict Lipid Reactions?
+      </h2>
+      <span class="criterion">Criterion 9.3 • Illustrate common reactions of lipids</span>
+      <p class="section-intro">
+        These are the carboxylic acid, ester, and alkene reactions from organic
+        chemistry applied to lipids.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="reactions-heading" tabindex="0">
+        <table aria-label="Lipid reactions table">
+          <thead>
+            <tr>
+              <th scope="col">Reaction</th>
+              <th scope="col">Reactants</th>
+              <th scope="col">Products</th>
+              <th scope="col">Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Esterification</th><td>Fatty acid + alcohol (acid catalyst)</td><td>Ester + water</td><td>How triglycerides and waxes form.</td></tr>
+            <tr><th scope="row">Acid hydrolysis</th><td>Triglyceride + water (acid or lipase)</td><td>Glycerol + 3 fatty acids</td><td>Fat digestion and mobilization of stored fat.</td></tr>
+            <tr><th scope="row">Saponification</th><td>Triglyceride + strong base (NaOH or KOH)</td><td>Glycerol + 3 fatty acid salts (soap)</td><td>Soap making. The salts form micelles that trap oils.</td></tr>
+            <tr><th scope="row">Hydrogenation</th><td>Unsaturated fat + H<sub>2</sub> (metal catalyst)</td><td>More saturated fat</td><td>Turns oils into solid fats. Partial hydrogenation can create trans fats.</td></tr>
+            <tr><th scope="row">Oxidation</th><td>C=C bonds + O<sub>2</sub></td><td>Aldehydes and short-chain acids</td><td>Causes rancidity (odor and taste).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MEMBRANES -->
+    <section class="guide-section" aria-labelledby="membrane-heading">
+      <h2 class="section-title" id="membrane-heading">
+        <span class="section-number" aria-hidden="true">04</span>
+        Can I Explain Cell Membranes?
+      </h2>
+      <span class="criterion">Criterion 9.4 • Structure and function of cellular membranes</span>
+      <p class="section-intro">
+        A membrane is a self-assembling lipid bilayer with proteins embedded in it.
+        Its parts match the fluid mosaic model.
+      </p>
+
+      <div class="image-grid">
+        <article class="card membrane">
+          <p class="card-label">Spotter 09 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Phospholipid Bilayer<span>Cross-section placeholder</span></div></div>
+          <h3 class="term">Phospholipid Bilayer</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Polar heads facing water on both surfaces, with nonpolar tails packed in the center. This forms spontaneously because of the hydrophobic effect.</p>
+        </article>
+
+        <article class="card membrane">
+          <p class="card-label">Spotter 10 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Integral Protein<span>Transmembrane placeholder</span></div></div>
+          <h3 class="term">Integral Proteins</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Proteins that span the bilayer, with nonpolar amino acids in contact with the tails. They act as channels, carriers, and receptors.</p>
+        </article>
+
+        <article class="card membrane">
+          <p class="card-label">Spotter 11 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Peripheral Protein<span>Surface placeholder</span></div></div>
+          <h3 class="term">Peripheral Proteins</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Proteins attached to the surface by weaker polar or ionic interactions. They do not enter the hydrophobic core and are removed more easily.</p>
+        </article>
+
+        <article class="card steroid">
+          <p class="card-label">Spotter 12 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Cholesterol in Membrane<span>Placeholder</span></div></div>
+          <h3 class="term">Cholesterol Wedge</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Cholesterol tucked between phospholipid tails. It stiffens fluid regions and keeps cold, tightly packed regions from solidifying.</p>
+        </article>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="transport-heading">
+          <h2 id="transport-heading">Moving Across the Membrane</h2>
+          <ul>
+            <li><strong>Simple diffusion:</strong> small nonpolar molecules (O<sub>2</sub>, CO<sub>2</sub>, steroids) move down their gradient with no energy or protein.</li>
+            <li><strong>Facilitated diffusion:</strong> polar or charged molecules move down their gradient through channels or carriers, with no ATP.</li>
+            <li><strong>Active transport:</strong> molecules move against their gradient using ATP (the Na<sup>+</sup>/K<sup>+</sup> pump).</li>
+            <li><strong>Osmosis:</strong> water moves toward the side with the higher solute concentration.</li>
+          </ul>
+        </section>
+
+        <section class="box health-box" aria-labelledby="fluidity-heading">
+          <h2 id="fluidity-heading">What Changes Fluidity?</h2>
+          <ul>
+            <li>More unsaturated (kinked) tails make the membrane more fluid.</li>
+            <li>Longer, saturated tails make it more rigid.</li>
+            <li>Cholesterol buffers both extremes.</li>
+            <li>Membranes are asymmetric. Glycolipids and glycoproteins face the outside for cell recognition.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHALLENGE -->
+    <section class="guide-section" aria-labelledby="spotter-heading">
+      <h2 class="section-title" id="spotter-heading">
+        <span class="section-number" aria-hidden="true">05</span>
+        Lipid Spotter Challenge
+      </h2>
+      <p class="section-intro">Explain your identification using evidence from the structure.</p>
+
+      <div class="box challenge-box">
+        <h3>Use Visual Evidence</h3>
+        <ol>
+          <li>Name the lipid class.</li>
+          <li>List two structural clues, including the functional groups.</li>
+          <li>Predict polarity and solubility.</li>
+          <li>Explain one biological function.</li>
+          <li>Explain why another lipid class is less appropriate.</li>
+        </ol>
+
+        <div class="report-example">
+          <h4>Example Identification</h4>
+          <p>
+            “This molecule is a phospholipid. It has a glycerol backbone with two
+            fatty acid chains and a phosphate group attached to a polar head. It
+            is amphipathic, so it forms bilayers in water and builds cell
+            membranes. A triglyceride is less likely because it has three fatty
+            acids and no phosphate head.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRACTICE -->
+    <section class="guide-section" aria-labelledby="practice-heading">
+      <h2 class="section-title" id="practice-heading">
+        <span class="section-number" aria-hidden="true">06</span>
+        Quick Identification Practice
+      </h2>
+      <p class="section-intro">Make your prediction before revealing each answer.</p>
+
+      <div class="practice-grid">
+        <article class="practice-card">
+          <h3>Practice 1</h3>
+          <p>A molecule has glycerol, three long hydrocarbon chains, and three ester bonds.</p>
+          <details><summary>Reveal answer</summary><p>Triglyceride. It is nonpolar and used for energy storage.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 2</h3>
+          <p>A molecule has four fused rings, a single &ndash;OH group, and no fatty acid chains.</p>
+          <details><summary>Reveal answer</summary><p>Steroid, most likely cholesterol. It modulates membrane fluidity and is a hormone precursor.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 3</h3>
+          <p>Why is olive oil liquid but butter solid at room temperature?</p>
+          <details><summary>Reveal answer</summary><p>Olive oil has more <em>cis</em> unsaturated chains. The kinks prevent tight packing, so it has a lower melting point. Butter is rich in saturated chains that pack tightly.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 4</h3>
+          <p>A triglyceride is heated with NaOH. What forms?</p>
+          <details><summary>Reveal answer</summary><p>Saponification. It gives glycerol plus three fatty acid sodium salts (soap).</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 5</h3>
+          <p>A transmembrane protein has a stretch of nonpolar amino acids. Where does that stretch sit?</p>
+          <details><summary>Reveal answer</summary><p>In the hydrophobic core of the bilayer, among the fatty acid tails. It is an integral protein.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 6</h3>
+          <p>Glucose enters a cell down its gradient through a carrier protein, using no ATP. What is this called?</p>
+          <details><summary>Reveal answer</summary><p>Facilitated diffusion (passive transport). Active transport would require ATP and move against the gradient.</p></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMMON MISTAKES -->
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Thinking lipids are polymers. They are not built from repeating monomers.</li>
+        <li>Calling cholesterol a fat. It is a steroid with no fatty acid chains.</li>
+        <li>Counting three fatty acids on a phospholipid. It has two, plus a phosphate head.</li>
+        <li>Mixing up saturated (no C=C) and unsaturated (has C=C) fats.</li>
+        <li>Forgetting that saponification uses a base and gives fatty acid <em>salts</em>, not free acids.</li>
+        <li>Placing the polar heads inward. They face the water on both sides.</li>
+        <li>Assuming facilitated diffusion needs ATP. It does not.</li>
+      </ul>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <p class="checklist-intro">Check each skill you feel ready to demonstrate.</p>
+
+      <label><input type="checkbox" name="review-discriminate"><span>I can discriminate among fatty acids, triglycerides, phospholipids, sphingolipids, steroids, waxes, and eicosanoids (9.1).</span></label>
+      <label><input type="checkbox" name="review-saturation"><span>I can explain how saturation and <em>cis</em> double bonds affect melting point (9.2).</span></label>
+      <label><input type="checkbox" name="review-function"><span>I can relate each lipid's structure to its biological role (9.2).</span></label>
+      <label><input type="checkbox" name="review-reactions"><span>I can draw or predict esterification, hydrolysis, saponification, hydrogenation, and oxidation (9.3).</span></label>
+      <label><input type="checkbox" name="review-bilayer"><span>I can describe the bilayer and the fluid mosaic model (9.4).</span></label>
+      <label><input type="checkbox" name="review-transport"><span>I can compare diffusion, facilitated diffusion, active transport, and osmosis (9.4).</span></label>
+      <label><input type="checkbox" name="review-evidence"><span>I can justify my identification using structural evidence.</span></label>
+
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Lipids &amp; Cell Membranes Spotter Guide<br>
+        Course Competency 8: Key Lipids (Intro to Biochemistry)<br>
+        Created for Megan Kundinger
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
