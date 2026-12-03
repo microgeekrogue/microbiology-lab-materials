@@ -339,4 +339,383 @@
 
       <div class="tool" style="margin-top:0" aria-labelledby="t7h">
         <h3 id="t7h">Tool 7: Target Explorer</h3>
-        <p class="tool-desc">The true mass of a standard is <strong>10.00 g</strong>. Choose
+        <p class="tool-desc">The true mass of a standard is <strong>10.00 g</strong>. Choose a set of four measurements and compare the mean, range, and percent error.</p>
+        <div class="chip-row" role="group" aria-label="Choose a data set">
+          <button class="btn secondary" type="button" data-ap="both">Accurate &amp; precise</button>
+          <button class="btn secondary" type="button" data-ap="precise">Precise, not accurate</button>
+          <button class="btn secondary" type="button" data-ap="accurate">Accurate on average, not precise</button>
+          <button class="btn secondary" type="button" data-ap="neither">Neither</button>
+        </div>
+        <div class="target-wrap">
+          <svg id="ap-svg" viewBox="0 0 200 200" role="img" aria-label="Target with measurement dots"></svg>
+          <div>
+            <ul class="stat-list" id="ap-values" aria-label="Measurements"></ul>
+            <div class="output" id="ap-out" aria-live="polite">Choose a data set.</div>
+          </div>
+        </div>
+        <p class="tool-desc" style="margin:12px 0 0">Study cut-offs: a range of 0.10 g or less is precise, and a mean within 1% of the true value is accurate. Your instructor may use different cut-offs.</p>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h">
+        <h3 id="q1h">Tool 8: Classify the Results</h3>
+        <div id="quiz-ap"></div>
+      </div>
+
+      <div class="image-grid" style="margin-top:22px">
+        <article class="card c-red"><p class="card-label">Error Type</p><h3 class="term">Systematic Error</h3><p class="note"><span class="clue-label">Look for</span>The same push in one direction every time (an un-zeroed balance, a miscalibrated thermometer).</p><p class="note"><span class="clue-label">Effect</span>Hurts <strong>accuracy</strong>. Repeating does not fix it. Calibrate or tare instead.</p></article>
+        <article class="card c-red"><p class="card-label">Error Type</p><h3 class="term">Random Error</h3><p class="note"><span class="clue-label">Look for</span>Scatter in both directions (reading a meniscus slightly differently each time).</p><p class="note"><span class="clue-label">Effect</span>Hurts <strong>precision</strong>. Averaging more trials reduces it.</p></article>
+        <article class="card c-red"><p class="card-label">Calculation</p><h3 class="term">Percent Error</h3><p class="note"><span class="clue-label">Formula</span>|measured &minus; accepted| &divide; accepted &times; 100%</p><p class="note"><span class="clue-label">Use</span>Measures accuracy. Smaller is better, and it is never negative.</p></article>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="guide-section" aria-labelledby="s5">
+      <h2 class="section-title" id="s5"><span class="section-number" aria-hidden="true">05</span>Can I Choose and Read the Right Tool?</h2>
+      <span class="criterion">Skill • Match tools to the needed precision</span>
+      <p class="section-intro">Record every digit you can read for certain, plus <strong>one estimated digit</strong>. The instrument&rsquo;s scale sets how many digits you report.</p>
+      <div class="table-wrapper" role="region" aria-labelledby="s5" tabindex="0">
+        <table aria-label="Measurement tools">
+          <thead><tr><th scope="col">Tool</th><th scope="col">Measures</th><th scope="col">Typical Precision</th><th scope="col">Tips</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Analytical balance</th><td>Mass</td><td>&plusmn; 0.0001 g</td><td>Tare first; close the draft doors.</td></tr>
+            <tr><th scope="row">Top-loading balance</th><td>Mass</td><td>&plusmn; 0.01 g</td><td>Use a weigh boat; never weigh on the pan.</td></tr>
+            <tr><th scope="row">Buret</th><td>Volume delivered</td><td>&plusmn; 0.01 mL</td><td>Read the meniscus bottom at eye level.</td></tr>
+            <tr><th scope="row">Volumetric pipette / flask</th><td>One exact volume</td><td>High</td><td>Use for accurate solutions and standards.</td></tr>
+            <tr><th scope="row">Graduated cylinder</th><td>Volume</td><td>&plusmn; 0.1 to 1 mL</td><td>Use the smallest cylinder that fits.</td></tr>
+            <tr><th scope="row">Beaker / flask</th><td>Rough volume</td><td>Low (about 5%)</td><td>For holding and mixing, not measuring.</td></tr>
+            <tr><th scope="row">Thermometer</th><td>Temperature</td><td>&plusmn; 0.1 to 1 &deg;C</td><td>Keep the bulb off the glass; wait for a steady reading.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:12px 4px 0;color:var(--muted);font-size:0.85rem">Precision values are typical examples. Check the markings on your own equipment.</p>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="guide-section" aria-labelledby="s6">
+      <h2 class="section-title" id="s6"><span class="section-number" aria-hidden="true">06</span>Can I Solve a Multi-Step Problem?</h2>
+      <span class="criterion">Skill • Problem solving for allied health calculations</span>
+      <div class="two-column" style="margin-top:0">
+        <section class="box clues-box" aria-labelledby="strat"><h3 id="strat">The Six-Step Routine</h3>
+          <ol>
+            <li><strong>Identify</strong> what is given (with units) and what is asked.</li>
+            <li><strong>Estimate</strong> a rough answer first.</li>
+            <li><strong>Choose</strong> a formula or conversion factors.</li>
+            <li><strong>Arrange</strong> units so they cancel to the target.</li>
+            <li><strong>Calculate</strong> and round with the correct sig figs.</li>
+            <li><strong>Check</strong> units, size, and sense.</li>
+          </ol></section>
+        <section class="box" aria-labelledby="form"><h3 id="form">Formulas to Know</h3>
+          <ul>
+            <li>Density = mass &divide; volume (g/mL)</li>
+            <li>Dose = ordered dose per kg &times; patient mass (kg)</li>
+            <li>Volume to give = (needed &divide; on hand) &times; volume on hand</li>
+            <li>Drip rate (gtt/min) = mL &times; drop factor (gtt/mL) &divide; minutes</li>
+            <li>% (w/v) = g of solute &divide; 100 mL of solution</li>
+            <li>Molarity (M) = moles &divide; liters of solution</li>
+          </ul></section>
+      </div>
+      <div class="box health-box" style="margin-top:20px" aria-labelledby="safe-h">
+        <h2 id="safe-h">Medication Safety Note</h2>
+        <p>Significant figures keep a trailing zero in lab work (2.50 g), but safe medication orders <strong>avoid</strong> trailing zeros (write 5 mg, not 5.0 mg, which can be misread as 50 mg) and <strong>always use a leading zero</strong> (0.5 mg, not .5 mg). Follow your clinical site&rsquo;s rules in patient care and use sig fig rules in lab reports.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="guide-section" aria-labelledby="s7">
+      <h2 class="section-title" id="s7"><span class="section-number" aria-hidden="true">07</span>Practice Problems</h2>
+      <p class="section-intro">Type a number (no units) and press Check. Close answers are accepted. Use the worked solution afterward.</p>
+      <div class="score-bar" aria-live="polite"><strong id="score-text">0 of 11 correct</strong><div class="progress" aria-hidden="true"><div id="score-bar"></div></div></div>
+      <div class="practice-grid" id="problems"></div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Counting leading zeros as significant (0.0045 has 2, not 4).</li>
+        <li>Mixing up the rules: sig figs for multiply and divide, decimal places for add and subtract.</li>
+        <li>Rounding in the middle of a multi-step problem.</li>
+        <li>Flipping a conversion factor so units do not cancel.</li>
+        <li>Dropping units partway through the work.</li>
+        <li>Giving small numbers a positive exponent in scientific notation.</li>
+        <li>Calling a result accurate just because the trials agree.</li>
+        <li>Letting exact conversions (1 kg = 1000 g) limit the sig figs.</li>
+        <li>Confusing mg and &micro;g in dose problems.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 8 skills checked</strong>
+      <div class="progress" aria-hidden="true" style="margin:6px 0 14px"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can count significant figures in any number.</span></label>
+      <label class="item"><input type="checkbox"><span>I can round answers correctly after adding, subtracting, multiplying, and dividing.</span></label>
+      <label class="item"><input type="checkbox"><span>I can convert to and from scientific notation.</span></label>
+      <label class="item"><input type="checkbox"><span>I can use metric prefixes (kilo, milli, micro, and so on).</span></label>
+      <label class="item"><input type="checkbox"><span>I can set up and solve multi-step dimensional analysis problems.</span></label>
+      <label class="item"><input type="checkbox"><span>I can distinguish accuracy from precision and systematic from random error.</span></label>
+      <label class="item"><input type="checkbox"><span>I can pick and read the right measuring tool.</span></label>
+      <label class="item"><input type="checkbox"><span>I can solve dose, density, percent, and temperature problems.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Measurement &amp; Problem Solving Spotter Guide<br>Foundation Skills (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+
+      function fmtSci(str) {
+        if (str.indexOf('e') === -1) { return str; }
+        var p = str.split('e');
+        return p[0] + ' \u00d7 10<sup>' + parseInt(p[1], 10) + '</sup>';
+      }
+      function roundToPlace(x, d) { var f = Math.pow(10, d); return Math.round(x * f) / f; }
+      function setOut(el, html, err) { el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+      function toStandard(n) { return n.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 }); }
+
+      function analyze(str) {
+        var s = String(str).trim().replace(/,/g, '').replace(/\s+/g, '');
+        if (!s) { return null; }
+        var m = s.match(/^([+-]?)(\d*\.?\d*)(?:[eE]([+-]?\d+))?$/);
+        if (!m || !/\d/.test(m[2])) { return { error: 'Enter a number such as 0.00450, 1200, or 4.50e-3.' }; }
+        var sign = m[1], mant = m[2], exp = m[3], hasDot = mant.indexOf('.') !== -1, ch = mant.split(''), first = -1, last = -1, i;
+        for (i = 0; i < ch.length; i++) { if (ch[i] >= '1' && ch[i] <= '9') { first = i; break; } }
+        var value = Number(sign + mant + (exp ? 'e' + exp : ''));
+        if (first === -1) { return { zero: true, value: value }; }
+        for (i = ch.length - 1; i >= 0; i--) {
+          if (hasDot ? /\d/.test(ch[i]) : (ch[i] >= '1' && ch[i] <= '9')) { last = i; break; }
+        }
+        var count = 0, html = '';
+        for (i = 0; i < ch.length; i++) {
+          if (ch[i] === '.') { html += '<span class="nonsig">.</span>'; continue; }
+          if (i >= first && i <= last) { count++; html += '<span class="sig">' + ch[i] + '</span>'; }
+          else { html += '<span class="nonsig">' + ch[i] + '</span>'; }
+        }
+        var md = hasDot ? mant.length - mant.indexOf('.') - 1 : 0;
+        return { count: count, html: (sign ? '<span class="nonsig">' + sign + '</span>' : '') + html + (exp ? '<span class="nonsig">e' + exp + '</span>' : ''), ambiguous: !hasDot && /0$/.test(mant), decimals: md - (exp ? parseInt(exp, 10) : 0), value: value };
+      }
+
+      function chipFill(sel, attr, inputId, runId) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+          b.addEventListener('click', function () { $(inputId).value = b.getAttribute(attr); $(runId).click(); });
+        });
+      }
+
+      /* Tool 1 */
+      $('sf-run').addEventListener('click', function () {
+        var r = analyze($('sf-input').value), out = $('sf-out');
+        if (!r) { setOut(out, 'Enter a number to see its significant figures.', true); return; }
+        if (r.error) { setOut(out, r.error, true); return; }
+        if (r.zero) { setOut(out, '<p>Zero has no nonzero digits. Its significant figures depend on the instrument that measured it.</p>', false); return; }
+        var msg = '<div class="digits">' + r.html + '</div><p><strong>' + r.count + ' significant figure' + (r.count === 1 ? '' : 's') + '</strong></p>';
+        if (r.ambiguous) { msg += '<p>Trailing zeros with no decimal point are ambiguous. This tool assumes they are <em>not</em> significant. Use scientific notation or a decimal point to show your intent.</p>'; }
+        setOut(out, msg, false);
+      });
+      $('sf-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('sf-run').click(); } });
+      chipFill('[data-sf]', 'data-sf', 'sf-input', 'sf-run');
+
+      /* Tool 2 */
+      $('rd-run').addEventListener('click', function () {
+        var r = analyze($('rd-value').value), n = parseInt($('rd-n').value, 10), out = $('rd-out');
+        if (!r || r.error) { setOut(out, 'Enter a valid number.', true); return; }
+        if (!(n >= 1 && n <= 15)) { setOut(out, 'Choose 1 to 15 significant figures.', true); return; }
+        var s = r.value.toPrecision(n);
+        setOut(out, '<p>' + r.value + ' rounded to <strong>' + n + '</strong> sig fig' + (n === 1 ? '' : 's') + ':</p><p style="font-size:1.4rem"><strong>' + fmtSci(s) + '</strong></p><p>Scientific notation: ' + fmtSci(r.value.toExponential(n - 1)) + '</p>', false);
+      });
+
+      /* Tool 3 */
+      $('calc-run').addEventListener('click', function () {
+        var a = analyze($('calc-a').value), b = analyze($('calc-b').value), op = $('calc-op').value, out = $('calc-out');
+        if (!a || !b || a.error || b.error || a.zero || b.zero) { setOut(out, 'Enter two nonzero numbers.', true); return; }
+        var x = a.value, y = b.value, raw, msg;
+        if (op === '+' || op === '-') {
+          raw = op === '+' ? x + y : x - y;
+          var d = Math.min(a.decimals, b.decimals);
+          msg = '<p>Add/subtract rule: round to the fewest <strong>decimal places</strong>.</p><p>Decimal places: ' + a.decimals + ' and ' + b.decimals + ' &rarr; keep ' + d + '.</p><p>Calculator: ' + Number(raw.toPrecision(12)) + '</p><p style="font-size:1.4rem">Answer: <strong>' + roundToPlace(raw, d).toFixed(Math.max(d, 0)) + '</strong></p>';
+        } else {
+          if (op === '/' && y === 0) { setOut(out, 'Cannot divide by zero.', true); return; }
+          raw = op === '*' ? x * y : x / y;
+          var n = Math.min(a.count, b.count);
+          msg = '<p>Multiply/divide rule: round to the fewest <strong>significant figures</strong>.</p><p>Sig figs: ' + a.count + ' and ' + b.count + ' &rarr; keep ' + n + '.</p><p>Calculator: ' + Number(raw.toPrecision(12)) + '</p><p style="font-size:1.4rem">Answer: <strong>' + fmtSci(raw.toPrecision(n)) + '</strong></p>';
+        }
+        setOut(out, msg, false);
+      });
+
+      /* Tool 4 */
+      $('sn-run').addEventListener('click', function () {
+        var raw = $('sn-input').value.trim(), out = $('sn-out');
+        if (!raw) { setOut(out, 'Enter a number to convert.', true); return; }
+        var norm = raw.replace(/\s*[x\u00d7*]\s*10\s*\^?\s*/i, 'e'), r = analyze(norm);
+        if (!r || r.error) { setOut(out, 'Enter a number such as 0.000450 or 4.5e-4.', true); return; }
+        if (r.zero) { setOut(out, '<p>0 = 0 &times; 10<sup>0</sup></p>', false); return; }
+        var sci = fmtSci(r.value.toExponential(r.count - 1)), msg;
+        if (/e/i.test(norm)) { msg = '<p>Scientific notation: <strong>' + sci + '</strong></p><p>Standard form: <strong>' + toStandard(r.value) + '</strong></p>'; }
+        else {
+          msg = '<p>Standard form: <strong>' + raw + '</strong></p><p>Scientific notation: <strong>' + sci + '</strong></p>';
+          if (r.ambiguous) { msg += '<p>Trailing zeros were treated as not significant. If they are, write more digits in the coefficient (for example, 1.20 &times; 10<sup>3</sup>).</p>'; }
+        }
+        setOut(out, msg + '<p>' + r.count + ' significant figure' + (r.count === 1 ? '' : 's') + '.</p>', false);
+      });
+      $('sn-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('sn-run').click(); } });
+      chipFill('[data-sn]', 'data-sn', 'sn-input', 'sn-run');
+
+      /* Tool 5 */
+      var UNITS = {
+        mass: { u: { kg: 1000, g: 1, mg: 0.001, '\u00b5g': 1e-6, lb: 453.59237, oz: 28.349523125 }, def: ['mg', 'g'] },
+        volume: { u: { L: 1, dL: 0.1, mL: 0.001, '\u00b5L': 1e-6, gal: 3.785411784, qt: 0.946352946, 'fl oz': 0.0295735295625 }, def: ['mL', 'L'] },
+        length: { u: { km: 1000, m: 1, cm: 0.01, mm: 0.001, '\u00b5m': 1e-6, nm: 1e-9, mi: 1609.344, ft: 0.3048, 'in': 0.0254 }, def: ['cm', 'm'] },
+        time: { u: { day: 86400, h: 3600, min: 60, s: 1, ms: 0.001 }, def: ['h', 'min'] }
+      };
+      function fillUnits() {
+        var cat = UNITS[$('cv-cat').value], html = '';
+        Object.keys(cat.u).forEach(function (k) { html += '<option value="' + k + '">' + k + '</option>'; });
+        $('cv-from').innerHTML = html; $('cv-to').innerHTML = html;
+        $('cv-from').value = cat.def[0]; $('cv-to').value = cat.def[1];
+      }
+      function fmtNum(x) { return fmtSci(String(Number(x.toPrecision(8)))); }
+      function convert() {
+        var cat = UNITS[$('cv-cat').value], from = $('cv-from').value, to = $('cv-to').value, r = analyze($('cv-val').value), out = $('cv-out');
+        if (!r || r.error || r.zero) { setOut(out, 'Enter a nonzero number for the value.', true); return; }
+        if (from === to) { setOut(out, 'Choose two different units.', true); return; }
+        var ratio = cat.u[from] / cat.u[to], res = (r.value * ratio).toPrecision(r.count), top, bottom;
+        if (ratio >= 1) { top = fmtNum(ratio) + ' ' + to; bottom = '1 <s>' + from + '</s>'; }
+        else { top = '1 ' + to; bottom = fmtNum(1 / ratio) + ' <s>' + from + '</s>'; }
+        setOut(out, '<div class="setup">' + $('cv-val').value.trim() + ' <s>' + from + '</s> \u00d7 <span class="frac"><span>' + top + '</span><span>' + bottom + '</span></span> = <strong>' + fmtSci(res) + ' ' + to + '</strong></div><p style="margin-top:10px">Your value has ' + r.count + ' significant figure' + (r.count === 1 ? '' : 's') + ', so the answer does too. These unit equalities are exact or defined.</p>', false);
+      }
+      $('cv-cat').addEventListener('change', function () { fillUnits(); convert(); });
+      $('cv-run').addEventListener('click', convert);
+      $('cv-val').addEventListener('keydown', function (e) { if (e.key === 'Enter') { convert(); } });
+      fillUnits(); convert();
+
+      /* Tool 6 */
+      function tc(x) { return String(Number(x.toFixed(2))); }
+      function tUpdate(src) {
+        var v = parseFloat($('t-' + src).value), c;
+        if (isNaN(v)) { return; }
+        c = src === 'c' ? v : (src === 'f' ? (v - 32) / 1.8 : v - 273.15);
+        if (src !== 'c') { $('t-c').value = tc(c); }
+        if (src !== 'f') { $('t-f').value = tc(c * 1.8 + 32); }
+        if (src !== 'k') { $('t-k').value = tc(c + 273.15); }
+        setOut($('t-out'), tc(c) + ' \u00b0C = ' + tc(c * 1.8 + 32) + ' \u00b0F = ' + tc(c + 273.15) + ' K', false);
+      }
+      ['c', 'f', 'k'].forEach(function (k) { $('t-' + k).addEventListener('input', function () { tUpdate(k); }); });
+
+      /* Tool 7 */
+      var TRUE_VAL = 10.00;
+      var AP = {
+        both: { vals: [10.01, 9.99, 10.00, 10.02], dots: [[98, 102], [103, 99], [100, 97], [102, 103]] },
+        precise: { vals: [11.52, 11.50, 11.51, 11.49], dots: [[140, 60], [144, 63], [138, 65], [142, 58]] },
+        accurate: { vals: [7.9, 12.1, 8.8, 11.2], dots: [[70, 75], [130, 120], [80, 125], [125, 70]] },
+        neither: { vals: [5.0, 8.9, 4.6, 8.5], dots: [[150, 40], [175, 95], [120, 170], [165, 150]] }
+      };
+      function showAP(key) {
+        var set = AP[key], vals = set.vals, sum = 0, mn = vals[0], mx = vals[0];
+        vals.forEach(function (v) { sum += v; if (v < mn) { mn = v; } if (v > mx) { mx = v; } });
+        var mean = sum / vals.length, range = mx - mn, pct = Math.abs(mean - TRUE_VAL) / TRUE_VAL * 100;
+        var precise = range <= 0.10 + 1e-9, accurate = pct <= 1;
+        var svg = '<circle cx="100" cy="100" r="95" fill="#fff" stroke="#8ea5b4" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="#edf7f6" stroke="#8ea5b4"/><circle cx="100" cy="100" r="45" fill="#fff" stroke="#8ea5b4"/><circle cx="100" cy="100" r="20" fill="#edf7f6" stroke="#8ea5b4"/><circle cx="100" cy="100" r="5" fill="#136d73"/>';
+        set.dots.forEach(function (d) { svg += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="6" fill="#9a3d4f" stroke="#fff" stroke-width="1.5"/>'; });
+        $('ap-svg').innerHTML = svg;
+        var list = '';
+        vals.forEach(function (v) { list += '<li>' + v.toFixed(2) + ' g</li>'; });
+        $('ap-values').innerHTML = list;
+        var verdict = (accurate && precise) ? 'Accurate and precise' : (precise ? 'Precise but not accurate' : (accurate ? 'Accurate on average but not precise' : 'Neither accurate nor precise'));
+        setOut($('ap-out'), '<p><strong>' + verdict + '</strong></p><p>Mean: ' + mean.toFixed(2) + ' g &nbsp;|&nbsp; Range: ' + range.toFixed(2) + ' g &nbsp;|&nbsp; Percent error: ' + pct.toFixed(1) + '%</p><p>' + (precise ? 'The values agree closely, so precision is high. ' : 'The values are scattered, so precision is low. ') + (accurate ? 'The mean is very close to the true value.' : 'The mean is far from the true value, which suggests a systematic error.') + '</p>', false);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) {
+          var on = b.getAttribute('data-ap') === key;
+          b.className = 'btn ' + (on ? 'active' : 'secondary'); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) {
+        b.addEventListener('click', function () { showAP(b.getAttribute('data-ap')); });
+      });
+      showAP('both');
+
+      /* Tool 8: classification quiz */
+      (function () {
+        var box = $('quiz-ap'), done = 0;
+        var OPTS = ['Accurate and precise', 'Precise, not accurate', 'Accurate on average, not precise', 'Neither'];
+        var items = [
+          { q: 'A thermometer reads 3.1, 3.0, and 3.2 \u00b0C in ice water (true value 0 \u00b0C).', a: OPTS[1], w: 'The readings agree (precise) but are about 3 \u00b0C too high (not accurate). That suggests a systematic error.' },
+          { q: 'Four titrations use 22.0, 28.0, 24.5, and 25.5 mL. The accepted value is 25.0 mL.', a: OPTS[2], w: 'The mean is 25.0 mL (accurate on average), but the results vary widely (not precise).' },
+          { q: 'A pipette delivers 10.00, 10.01, and 9.99 mL for a 10.00 mL setting.', a: OPTS[0], w: 'The values are close together and close to the true value.' },
+          { q: 'A scale gives 4.1, 6.9, 3.2, and 8.0 g for a 10.0 g standard.', a: OPTS[3], w: 'The values are scattered and their mean (5.6 g) is far from 10.0 g.' }
+        ];
+        function render() {
+          done = 0; var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            OPTS.forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.textContent = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      })();
+
+      /* Practice problems */
+      var PROBS = [
+        { q: 'Convert 2.5 L to milliliters.', u: 'mL', a: 2500, t: 1, s: '2.5 L \u00d7 (1000 mL / 1 L) = 2500 mL, or 2.5 \u00d7 10<sup>3</sup> mL (2 sig figs).' },
+        { q: 'A tablet contains 0.250 g of a drug. How many milligrams is that?', u: 'mg', a: 250, t: 0.5, s: '0.250 g \u00d7 (1000 mg / 1 g) = 250. mg (3 sig figs).' },
+        { q: 'A patient weighs 154 lb. Using 1 lb = 0.4536 kg, find the mass in kg (3 sig figs).', u: 'kg', a: 69.9, t: 0.1, s: '154 lb \u00d7 (0.4536 kg / 1 lb) = 69.85 kg \u2192 69.9 kg.' },
+        { q: 'The order is 15.0 mg/kg and the patient has a mass of 70.0 kg. What is the dose in mg?', u: 'mg', a: 1050, t: 5, s: '70.0 kg \u00d7 (15.0 mg / 1 kg) = 1050 mg = 1.05 \u00d7 10<sup>3</sup> mg (3 sig figs).' },
+        { q: 'A liquid medication has 125 mg in each 5.00 mL. The order is 300. mg. How many mL do you give?', u: 'mL', a: 12.0, t: 0.1, s: '300. mg \u00d7 (5.00 mL / 125 mg) = 12.0 mL.' },
+        { q: 'Give 1000. mL of IV fluid over 8.00 h with a drop factor of 15 gtt/mL. What is the drip rate in gtt/min?', u: 'gtt/min', a: 31, t: 0.6, s: '1000. mL \u00d7 (15 gtt / 1 mL) \u00d7 (1 h / 60 min) \u00d7 (1 / 8.00 h) = 31.25 \u2192 31 gtt/min (limited by 15, 2 sig figs).' },
+        { q: 'A 5.00 mL sample of a liquid has a mass of 6.35 g. What is its density?', u: 'g/mL', a: 1.27, t: 0.005, s: 'Density = 6.35 g \u00f7 5.00 mL = 1.27 g/mL (3 sig figs).' },
+        { q: 'Convert a body temperature of 98.6 \u00b0F to \u00b0C.', u: '\u00b0C', a: 37.0, t: 0.05, s: '(98.6 \u2212 32) \u00f7 1.8 = 37.0 \u00b0C.' },
+        { q: 'How many grams of NaCl are in 500. mL of 0.90% (w/v) saline?', u: 'g', a: 4.5, t: 0.05, s: '0.90 g per 100 mL: 500. mL \u00d7 (0.90 g / 100 mL) = 4.5 g (2 sig figs).' },
+        { q: 'Add 12.11 + 0.3 + 1.234 and report the answer with the correct decimal places.', u: '', a: 13.6, t: 0.05, s: 'The sum is 13.644. The fewest decimal places is 1 (from 0.3), so the answer is 13.6.' },
+        { q: 'A measured density is 1.05 g/mL and the accepted value is 1.00 g/mL. What is the percent error?', u: '%', a: 5, t: 0.1, s: '|1.05 \u2212 1.00| \u00f7 1.00 \u00d7 100 = 5%.' }
+      ];
+      var solved = {};
+      (function () {
+        var h = '';
+        PROBS.forEach(function (p, i) {
+          h += '<article class="practice-card"><h3>Problem ' + (i + 1) + '</h3><p>' + p.q + '</p><div class="field-row"><div class="field"><label for="ans-' + i + '">Answer' + (p.u ? ' (' + p.u + ')' : '') + '</label><input type="number" step="any" id="ans-' + i + '"></div><button type="button" class="btn" data-check="' + i + '">Check</button></div><p class="feedback" id="fb-' + i + '" aria-live="polite"></p><details><summary>Worked solution</summary><p>' + p.s + '</p></details></article>';
+        });
+        $('problems').innerHTML = h;
+      })();
+      function checkProb(i) {
+        var p = PROBS[i], v = parseFloat($('ans-' + i).value), fb = $('fb-' + i);
+        if (isNaN(v)) { fb.className = 'feedback bad'; fb.textContent = 'Enter a number first.'; return; }
+        if (Math.abs(v - p.a) <= p.t) {
+          fb.className = 'feedback good'; fb.textContent = '\u2713 Correct.'; solved[i] = true;
+        } else { fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Check units, setup, and rounding, then try again.'; }
+        var n = Object.keys(solved).length;
+        $('score-text').textContent = n + ' of ' + PROBS.length + ' correct';
+        $('score-bar').style.width = (n / PROBS.length * 100) + '%';
+      }
+      $('problems').addEventListener('click', function (e) { if (e.target.hasAttribute('data-check')) { checkProb(+e.target.getAttribute('data-check')); } });
+      $('problems').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('ans-') === 0) { checkProb(+e.target.id.slice(4)); }
+      });
+
+      /* Checklist */
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
