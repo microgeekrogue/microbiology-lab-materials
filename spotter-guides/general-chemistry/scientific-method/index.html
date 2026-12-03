@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A visual spotter guide for chemistry lab safety: PPE, safety equipment, correct procedures, chemical safety, and regulatory guidelines.">
-  <title>Laboratory Safety Spotter Guide | Megan Kundinger</title>
+  <meta name="description" content="A visual spotter guide for applying the scientific method, recording qualitative and quantitative data, and drawing conclusions from observations.">
+  <title>Scientific Method Spotter Guide | Megan Kundinger</title>
 
   <style>
     :root {
@@ -45,31 +45,34 @@
     .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
     .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
 
-    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
     .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
-    .ppe { --card-accent: #136d73; }
-    .equip { --card-accent: #315f96; }
-    .fire { --card-accent: #9a3d4f; }
-    .chem { --card-accent: #956016; }
+    .plan { --card-accent: #136d73; }
+    .do { --card-accent: #956016; }
+    .think { --card-accent: #72508d; }
+    .share { --card-accent: #315f96; }
+    .qual { --card-accent: #9a3d4f; }
+    .quant { --card-accent: #315f96; }
 
     .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-    .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
-    .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
-    .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
-    .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
-    .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .step-badge { display: grid; place-items: center; width: 52px; height: 52px; margin: 4px 18px 0; border-radius: 14px; color: #fff; background: var(--card-accent); font-size: 1.25rem; font-weight: 700; }
+    .term { margin: 16px 18px 10px; color: var(--navy); font-size: 1.12rem; }
     .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
     .note:last-child { padding-bottom: 22px; }
     .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 18px 20px; }
+    .chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: #f3f7fa; font-size: 0.8rem; }
 
     .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-    table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.93rem; }
+    table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 0.93rem; }
     th, td { padding: 15px 17px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     thead th { color: #fff; background: var(--navy); font-size: 0.82rem; letter-spacing: 0.025em; }
     tbody th { width: 20%; color: var(--teal); }
     tbody tr:nth-child(even) { background: #f3f7fa; }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
     td.fill-in { height: 52px; background: repeating-linear-gradient(transparent, transparent 25px, #cfdbe3 26px); }
+    .num { font-variant-numeric: tabular-nums; }
+    .table-caption { margin: 12px 4px 0; color: var(--muted); font-size: 0.85rem; }
 
     .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
     .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -78,23 +81,18 @@
     .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
     .challenge-box { border: 2px solid #b7d8d5; }
 
-    /* Hazard pictograms and NFPA diamond */
-    .picto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 22px 12px; }
-    .picto { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 0.8rem; }
-    .picto-diamond { display: grid; place-items: center; width: 62px; height: 62px; border: 4px solid #c0392b; background: #fff; transform: rotate(45deg); margin: 10px 0 4px; }
-    .picto-diamond span { transform: rotate(-45deg); color: #222; font-size: 0.6rem; font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; }
-    .picto strong { color: var(--navy); display: block; }
-    .nfpa { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 150px; height: 150px; margin: 24px auto 38px; transform: rotate(45deg); border: 2px solid #222; }
-    .nfpa div { display: grid; place-items: center; border: 1px solid #222; font-weight: 700; }
-    .nfpa div span { transform: rotate(-45deg); font-size: 0.7rem; text-align: center; line-height: 1.1; }
-    .nfpa .n-red { background: #d93f2f; color: #fff; }
-    .nfpa .n-blue { background: #2f6fb5; color: #fff; }
-    .nfpa .n-yellow { background: #f2cf3a; color: #222; }
-    .nfpa .n-white { background: #fff; color: #222; }
-
     .report-example { margin: 23px 0 0; padding: 20px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
     .report-example h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; }
     .report-example p { font-style: italic; }
+    .report-example.weak { border-left-color: #b4513f; background: #fdf0ed; }
+
+    /* Bar chart */
+    .chart { display: grid; gap: 14px; padding: 6px 0 0; }
+    .bar-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 12px; font-size: 0.9rem; }
+    .bar-track { height: 26px; border-radius: 6px; background: #e6eef3; overflow: hidden; }
+    .bar { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #136d73, #3a9aa0); }
+    .bar-row strong { color: var(--navy); }
+    .axis-note { margin: 12px 0 0; color: var(--muted); font-size: 0.82rem; }
 
     .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .practice-card { display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -124,6 +122,7 @@
       .eyebrow { font-size: 0.65rem; letter-spacing: 0.08em; }
       .box { padding: 21px; }
       .section-title { align-items: flex-start; }
+      .bar-row { grid-template-columns: 70px 1fr 56px; gap: 8px; }
     }
 
     @media print {
@@ -139,7 +138,7 @@
       table { min-width: 0; }
       thead th { color: #18344c; background: #fff; }
       .section-number { border: 1px solid #136d73; color: #136d73; background: #fff; }
-      .nfpa div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .step-badge, .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -150,166 +149,154 @@
   <main class="spotter-guide" id="main-content">
 
     <header class="header">
-      <p class="eyebrow">Protect • Prepare • Respond</p>
-      <h1>Laboratory Safety Spotter Guide</h1>
+      <p class="eyebrow">Ask • Test • Record • Conclude</p>
+      <h1>Scientific Method Spotter Guide</h1>
       <p class="header-subtitle">Course Competency 1: Use appropriate scientific equipment, methods, and safety precautions</p>
       <div class="header-tags" aria-label="Guide topics">
-        <span>PPE</span>
-        <span>Safety Equipment</span>
-        <span>Lab Procedures</span>
-        <span>Chemical Safety</span>
-        <span>Regulations</span>
+        <span>Hypothesis</span>
+        <span>Variables</span>
+        <span>Qualitative Data</span>
+        <span>Quantitative Data</span>
+        <span>Conclusions</span>
       </div>
     </header>
 
     <p class="intro">
-      Can you recognize the PPE and safety equipment in a chemistry lab, choose
-      the right one for a hazard, and point to the rules that require it?
+      Can you plan a fair test, record what you see and measure in a clear
+      data table, and draw a conclusion that the evidence actually supports?
     </p>
 
     <aside class="callout" aria-labelledby="mindset-heading">
       <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
       <p>
-        Safety works in layers. First <strong>identify the hazard</strong>, then use
-        <strong>engineering controls</strong> (fume hood, ventilation), then
-        <strong>procedures</strong> (how you work), and finally <strong>PPE</strong> as your last
-        line of defense. Locate the exits, eyewash, shower, and fire
-        extinguisher <em>before</em> you open any chemical.
+        The scientific method is a <strong>cycle</strong>, not a checklist. Each
+        experiment answers one question and usually raises another. A good
+        scientist records what happened first, and decides what it means
+        second. Keep <em>observations</em> (what you saw or measured) separate from
+        <em>inferences</em> (what you think it means).
       </p>
     </aside>
 
-    <!-- SECTION 1 -->
-    <section class="guide-section" aria-labelledby="identify-heading">
-      <h2 class="section-title" id="identify-heading">
+    <!-- SECTION 1: STEPS -->
+    <section class="guide-section" aria-labelledby="steps-heading">
+      <h2 class="section-title" id="steps-heading">
         <span class="section-number" aria-hidden="true">01</span>
-        Can I Identify PPE and Safety Equipment?
+        Can I Apply the Steps?
       </h2>
-      <span class="criterion">Criteria 1.1, 1.2 • Identify hazards, safety equipment, and PPE</span>
       <p class="section-intro">
-        Match each item to what it protects against and when it is used.
+        Each step has a job. Use the &ldquo;Ask yourself&rdquo; question to check that you did it.
       </p>
-
-      <!--
-        ADDING YOUR IMAGES
-        Replace the placeholder-text div inside an image-slot with:
-        <img src="images/goggles.png" alt="Splash-rated chemical safety goggles." loading="lazy">
-      -->
 
       <div class="image-grid">
 
-        <article class="card ppe">
-          <p class="card-label">Spotter 01 • PPE</p>
-          <div class="image-slot"><div class="placeholder-text">Splash Goggles<span>Image placeholder</span></div></div>
-          <h3 class="term">Chemical Splash Goggles</h3>
+        <article class="card plan">
+          <p class="card-label">Step 1 • Plan</p>
+          <div class="step-badge" aria-hidden="true">1</div>
+          <h3 class="term">Observe and Ask a Question</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            A tight seal around the eyes, with indirect vents.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Any time liquids are handled, heated, or mixed. Ordinary glasses or open-sided safety glasses do not seal out splashes.</p>
+            A specific, answerable question based on something you noticed. Example: &ldquo;Does temperature change how fast catalase breaks down hydrogen peroxide?&rdquo;</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            Can I answer this by measuring something?</p>
         </article>
 
-        <article class="card ppe">
-          <p class="card-label">Spotter 02 • PPE</p>
-          <div class="image-slot"><div class="placeholder-text">Face Shield<span>Image placeholder</span></div></div>
-          <h3 class="term">Face Shield</h3>
+        <article class="card plan">
+          <p class="card-label">Step 2 • Plan</p>
+          <div class="step-badge" aria-hidden="true">2</div>
+          <h3 class="term">Research Background</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            A clear panel covering the full face.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Worn <strong>with</strong> goggles for large splash risks such as pouring concentrated acids or bases. It does not replace goggles.</p>
+            What is already known: textbook, course notes, reliable sources.</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            What do I already know about enzymes, pH, or temperature that applies?</p>
         </article>
 
-        <article class="card ppe">
-          <p class="card-label">Spotter 03 • PPE</p>
-          <div class="image-slot"><div class="placeholder-text">Gloves<span>Image placeholder</span></div></div>
-          <h3 class="term">Chemical-Resistant Gloves</h3>
+        <article class="card plan">
+          <p class="card-label">Step 3 • Plan</p>
+          <div class="step-badge" aria-hidden="true">3</div>
+          <h3 class="term">Form a Hypothesis</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            Nitrile gloves are common for general lab work.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Check that the glove material resists the chemical. No glove protects against everything. Remove them before touching phones, doors, or your face.</p>
+            A testable, falsifiable explanation. A useful form: &ldquo;If &hellip; then &hellip; because &hellip;&rdquo;</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            Could my data show this is wrong?</p>
         </article>
 
-        <article class="card ppe">
-          <p class="card-label">Spotter 04 • PPE</p>
-          <div class="image-slot"><div class="placeholder-text">Lab Coat &amp; Attire<span>Image placeholder</span></div></div>
-          <h3 class="term">Lab Coat and Proper Attire</h3>
+        <article class="card do">
+          <p class="card-label">Step 4 • Do</p>
+          <div class="step-badge" aria-hidden="true">4</div>
+          <h3 class="term">Design and Run the Experiment</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            A buttoned lab coat, long pants, closed-toe shoes, and hair tied back.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Protects skin and clothing. Avoid open-toe shoes, loose sleeves, and dangling jewelry.</p>
+            One variable changed at a time, a control group, repeated trials, safe procedures, and the right equipment.</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            Is the test fair and repeatable?</p>
         </article>
 
-        <article class="card equip">
-          <p class="card-label">Spotter 05 • Equipment</p>
-          <div class="image-slot"><div class="placeholder-text">Eyewash Station<span>Image placeholder</span></div></div>
-          <h3 class="term">Eyewash Station</h3>
+        <article class="card do">
+          <p class="card-label">Step 5 • Do</p>
+          <div class="step-badge" aria-hidden="true">5</div>
+          <h3 class="term">Record Data</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            Bright green or marked signage, with a clear path and caps that cover the nozzles.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Hold the eyelids open and flush for a full <strong>15 minutes</strong>. Then seek medical care.</p>
+            Both qualitative observations and quantitative measurements, with units, in an organized table.</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            Could someone else repeat my work from my notes?</p>
         </article>
 
-        <article class="card equip">
-          <p class="card-label">Spotter 06 • Equipment</p>
-          <div class="image-slot"><div class="placeholder-text">Safety Shower<span>Image placeholder</span></div></div>
-          <h3 class="term">Safety Shower</h3>
+        <article class="card think">
+          <p class="card-label">Step 6 • Think</p>
+          <div class="step-badge" aria-hidden="true">6</div>
+          <h3 class="term">Analyze the Data</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            A pull handle overhead and a clear floor area below.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            For large chemical spills on the body or clothing on fire. Remove contaminated clothing while flushing.</p>
+            Averages, graphs, patterns, and unusual values (outliers).</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            What trend do the numbers show?</p>
         </article>
 
-        <article class="card equip">
-          <p class="card-label">Spotter 07 • Equipment</p>
-          <div class="image-slot"><div class="placeholder-text">Fume Hood<span>Image placeholder</span></div></div>
-          <h3 class="term">Fume Hood</h3>
+        <article class="card think">
+          <p class="card-label">Step 7 • Think</p>
+          <div class="step-badge" aria-hidden="true">7</div>
+          <h3 class="term">Draw a Conclusion</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            An enclosed workspace with a sliding sash and an airflow indicator.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            For volatile, toxic, or odorous chemicals. Keep the sash low and work well inside the hood.</p>
+            A statement that the data <strong>support</strong> or <strong>do not support</strong> the hypothesis, with evidence and reasoning.</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            Does my evidence actually justify this claim?</p>
         </article>
 
-        <article class="card fire">
-          <p class="card-label">Spotter 08 • Fire Safety</p>
-          <div class="image-slot"><div class="placeholder-text">Fire Extinguisher<span>Image placeholder</span></div></div>
-          <h3 class="term">Fire Extinguisher and Fire Blanket</h3>
+        <article class="card share">
+          <p class="card-label">Step 8 • Share</p>
+          <div class="step-badge" aria-hidden="true">8</div>
+          <h3 class="term">Communicate and Refine</h3>
           <p class="note"><span class="clue-label">Look for</span>
-            A class label (A, B, C, or ABC) and a pin with a pull tag.</p>
-          <p class="note"><span class="clue-label">Use</span>
-            Remember <strong>PASS</strong>: Pull, Aim, Squeeze, Sweep. Only fight a small fire with an exit behind you.</p>
+            A clear report, limits and sources of error, and a new question for the next experiment.</p>
+          <p class="note"><span class="clue-label">Ask yourself</span>
+            What would I change or test next?</p>
         </article>
 
       </div>
     </section>
 
-    <!-- SECTION 2: SELECT EQUIPMENT -->
-    <section class="guide-section" aria-labelledby="select-heading">
-      <h2 class="section-title" id="select-heading">
+    <!-- SECTION 2: VARIABLES -->
+    <section class="guide-section" aria-labelledby="variables-heading">
+      <h2 class="section-title" id="variables-heading">
         <span class="section-number" aria-hidden="true">02</span>
-        Can I Select the Correct Equipment?
+        Can I Identify the Variables?
       </h2>
-      <span class="criterion">Criteria 1.1, 1.2 • Choose equipment that matches the hazard</span>
       <p class="section-intro">
-        Read the situation, name the hazard, and match it to the right response.
+        A fair test changes one thing, measures one response, and keeps everything else the same.
       </p>
 
-      <div class="table-wrapper" role="region" aria-labelledby="select-heading" tabindex="0">
-        <table aria-label="Matching situations to safety equipment">
+      <div class="table-wrapper" role="region" aria-labelledby="variables-heading" tabindex="0">
+        <table aria-label="Experimental variables">
           <thead>
             <tr>
-              <th scope="col">Situation</th>
-              <th scope="col">Correct Equipment or Response</th>
-              <th scope="col">Why</th>
+              <th scope="col">Term</th>
+              <th scope="col">Meaning</th>
+              <th scope="col">Example: Catalase and Temperature</th>
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Splash in the eye</th><td>Eyewash station, 15 minutes, lids held open</td><td>Dilutes and removes the chemical quickly; get medical help.</td></tr>
-            <tr><th scope="row">Corrosive chemical on body or clothing</th><td>Safety shower; remove contaminated clothing</td><td>Large-area flushing limits burns.</td></tr>
-            <tr><th scope="row">Working with volatile or toxic vapors</th><td>Fume hood</td><td>Engineering control that pulls vapors away from you.</td></tr>
-            <tr><th scope="row">Small fire in a beaker</th><td>Cover with a watch glass or use an extinguisher</td><td>Removes oxygen from the fire.</td></tr>
-            <tr><th scope="row">Clothing on fire</th><td>Stop, drop, and roll; fire blanket or safety shower</td><td>Smothers or drenches the flames.</td></tr>
-            <tr><th scope="row">Small acid or base spill</th><td>Spill kit; neutralize and absorb as instructed</td><td>Contains the spill and reduces its reactivity.</td></tr>
-            <tr><th scope="row">Heating a test tube</th><td>Test tube holder or tongs; tube pointed away from people</td><td>Prevents burns and splattering. Used for Benedict&rsquo;s test.</td></tr>
-            <tr><th scope="row">Broken glass</th><td>Brush and dustpan; designated glass waste box</td><td>Avoids cuts and keeps sharps out of regular trash.</td></tr>
-            <tr><th scope="row">Pouring concentrated acid</th><td>Goggles + face shield, gloves, lab coat; add acid slowly to water</td><td>Protects against splashes and heat generation.</td></tr>
+            <tr><th scope="row">Independent variable</th><td>What you deliberately change</td><td>Temperature of the mixture (5, 22, 37, 60 &deg;C)</td></tr>
+            <tr><th scope="row">Dependent variable</th><td>What you measure as the response</td><td>Height of foam (mm) after 60 seconds</td></tr>
+            <tr><th scope="row">Controlled variables (constants)</th><td>What you keep the same in every trial</td><td>Volume and concentration of H<sub>2</sub>O<sub>2</sub>, mass of tissue, tube size, time</td></tr>
+            <tr><th scope="row">Control group</th><td>A comparison with no treatment, or a baseline</td><td>Tube with H<sub>2</sub>O<sub>2</sub> and no catalase source</td></tr>
+            <tr><th scope="row">Replicates</th><td>Repeated trials under the same conditions</td><td>Three trials at each temperature</td></tr>
           </tbody>
         </table>
       </div>
@@ -317,324 +304,273 @@
 
     <div class="two-column">
       <section class="box clues-box" aria-labelledby="clues-heading">
-        <h2 id="clues-heading">Fire Extinguisher Classes</h2>
+        <h2 id="clues-heading">Strong Hypothesis Clues</h2>
         <ul>
-          <li><strong>Class A:</strong> ordinary combustibles (paper, wood, cloth).</li>
-          <li><strong>Class B:</strong> flammable liquids and gases.</li>
-          <li><strong>Class C:</strong> energized electrical equipment.</li>
-          <li><strong>Class D:</strong> combustible metals.</li>
-          <li><strong>ABC:</strong> multipurpose dry chemical, common in labs.</li>
-          <li>Never use water on a flammable-liquid or electrical fire.</li>
+          <li>It names the independent and dependent variables.</li>
+          <li>It makes a specific prediction you can measure.</li>
+          <li>It includes a reason, usually from your background research.</li>
+          <li>It can be shown wrong by data.</li>
+          <li>Example: <em>&ldquo;If temperature increases from 5 &deg;C to 37 &deg;C, catalase activity will increase because molecules move faster, but above 37 &deg;C activity will drop because the enzyme denatures.&rdquo;</em></li>
         </ul>
       </section>
 
       <section class="box health-box" aria-labelledby="health-heading">
         <h2 id="health-heading">Why Health Professionals Care</h2>
         <ul>
-          <li>Healthcare settings use the same hazard labels and SDS system for disinfectants and lab reagents.</li>
-          <li>Spill, splash, and exposure response is part of clinical lab and nursing safety training.</li>
-          <li>Glove choice, hand hygiene, and eye protection apply to patient care as well as chemistry.</li>
-          <li>Correct reporting of incidents protects coworkers and patients.</li>
+          <li>Clinical decisions rely on evidence from controlled studies.</li>
+          <li>Accurate records with units protect patients (doses, lab values, vital signs).</li>
+          <li>Telling observation from interpretation is the same skill used in charting.</li>
+          <li>Understanding &ldquo;supports&rdquo; versus &ldquo;proves&rdquo; helps you read health news critically.</li>
         </ul>
       </section>
     </div>
 
-    <!-- SECTION 3: PROCEDURES -->
-    <section class="guide-section" aria-labelledby="procedures-heading">
-      <h2 class="section-title" id="procedures-heading">
+    <!-- SECTION 3: QUAL VS QUANT -->
+    <section class="guide-section" aria-labelledby="data-heading">
+      <h2 class="section-title" id="data-heading">
         <span class="section-number" aria-hidden="true">03</span>
-        Can I Follow Correct Lab Procedures?
+        Can I Record Qualitative and Quantitative Data?
       </h2>
-      <span class="criterion">Criterion 1.3 • Follow all laboratory practice expectations within your college</span>
+      <span class="criterion">Practice skill • Record qualitative and quantitative data</span>
       <p class="section-intro">
-        Safe work has a rhythm: prepare before you start, work carefully, then clean up and report.
+        Use both. Numbers show how much, and descriptions capture what numbers miss.
       </p>
 
-      <div class="two-column" style="margin-top:0">
-        <section class="box" aria-labelledby="before-heading">
-          <h3 id="before-heading">Before and During</h3>
-          <ul>
-            <li>Read the procedure and note the hazards before starting.</li>
-            <li>Put on goggles, lab coat, and gloves. Tie back long hair.</li>
-            <li>Locate exits, the eyewash, shower, and extinguisher.</li>
-            <li>Check every container label. Never use an unlabeled chemical.</li>
-            <li>Add <strong>acid to water</strong>, slowly, never the reverse.</li>
-            <li>Waft vapors toward your nose when told to smell something. Never taste chemicals.</li>
-            <li>Use a pipette bulb or pipette aid. Never pipette by mouth.</li>
-            <li>Keep flames and hot plates away from flammable liquids.</li>
-          </ul>
-        </section>
-
-        <section class="box" aria-labelledby="after-heading">
-          <h3 id="after-heading">After and Always</h3>
-          <ul>
-            <li>No food, drink, gum, or makeup in the lab.</li>
-            <li>Dispose of waste only in the correct labeled container.</li>
-            <li>Return chemicals and equipment to their place and wipe the bench.</li>
-            <li>Remove gloves and wash hands with soap before leaving.</li>
-            <li>Report every spill, break, injury, or near miss to your instructor right away.</li>
-            <li>Do not work alone or run unauthorized experiments.</li>
-            <li>Do not return unused chemicals to stock bottles.</li>
-          </ul>
-        </section>
-      </div>
-    </section>
-
-    <!-- SECTION 4: CHEMICAL SAFETY -->
-    <section class="guide-section" aria-labelledby="chemical-heading">
-      <h2 class="section-title" id="chemical-heading">
-        <span class="section-number" aria-hidden="true">04</span>
-        Can I Read Chemical Hazard Information?
-      </h2>
-      <span class="criterion">Criterion 1.1 • Identify hazards</span>
-      <p class="section-intro">
-        Labels, pictograms, and Safety Data Sheets (SDS) tell you what the hazard is and how to respond.
-      </p>
-
-      <div class="box">
-        <h3>GHS Hazard Pictograms</h3>
-        <div class="picto-grid" role="list">
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>FLAME</span></div><div><strong>Flammable</strong>Fire hazard</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>FLAME / CIRCLE</span></div><div><strong>Oxidizer</strong>May intensify fire</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>EXPLODING BOMB</span></div><div><strong>Explosive</strong>Reactive hazard</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>CORROSION</span></div><div><strong>Corrosive</strong>Burns skin, eyes, metals</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>GAS CYLINDER</span></div><div><strong>Gas under pressure</strong>May explode if heated</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>SKULL &amp; CROSSBONES</span></div><div><strong>Acute toxicity</strong>Fatal or toxic</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>EXCLAMATION MARK</span></div><div><strong>Irritant</strong>Less severe hazards</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>HEALTH HAZARD</span></div><div><strong>Serious health hazard</strong>Carcinogen, organ damage</div></div>
-          <div class="picto" role="listitem"><div class="picto-diamond"><span>ENVIRONMENT</span></div><div><strong>Environmental hazard</strong>Toxic to aquatic life</div></div>
-        </div>
-        <p style="margin-top:20px;color:var(--muted);font-size:0.9rem;">
-          Each pictogram has a red diamond border on a white background. This guide labels them with words, so
-          match each word label to the actual symbol on your lab&rsquo;s chemical labels.
-        </p>
-      </div>
-
-      <div class="two-column">
-        <section class="box clues-box" aria-labelledby="label-heading">
-          <h2 id="label-heading">Parts of a GHS Label</h2>
-          <ul>
-            <li><strong>Product identifier</strong> (chemical name).</li>
-            <li><strong>Signal word:</strong> &ldquo;Danger&rdquo; (more severe) or &ldquo;Warning&rdquo;.</li>
-            <li><strong>Pictograms</strong> showing the hazard types.</li>
-            <li><strong>Hazard statements</strong> describing the hazard.</li>
-            <li><strong>Precautionary statements</strong> on prevention, response, storage, and disposal.</li>
-            <li><strong>Supplier information</strong> (name, address, phone).</li>
-          </ul>
-        </section>
-
-        <section class="box" aria-labelledby="nfpa-heading">
-          <h2 id="nfpa-heading">NFPA 704 Diamond</h2>
-          <div class="nfpa" role="img" aria-label="NFPA diamond: blue left is health, red top is flammability, yellow right is instability, white bottom is special hazards.">
-            <div class="n-red"><span>Flammability</span></div>
-            <div class="n-yellow"><span>Instability</span></div>
-            <div class="n-blue"><span>Health</span></div>
-            <div class="n-white"><span>Special</span></div>
+      <div class="image-grid">
+        <article class="card qual">
+          <p class="card-label">Qualitative • Descriptions</p>
+          <h3 class="term">Qualitative Data</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Words that describe qualities you observe with your senses (safely) or by comparison.</p>
+          <div class="chip-row" aria-label="Qualitative examples">
+            <span class="chip">Blue solution turned green</span>
+            <span class="chip">Cloudy precipitate formed</span>
+            <span class="chip">Bubbles rose steadily</span>
+            <span class="chip">Pungent odor (wafted)</span>
+            <span class="chip">Oily layer on top</span>
           </div>
-          <p style="color:var(--muted);font-size:0.9rem;">
-            Numbers from 0 (minimal) to 4 (severe) appear in the blue, red, and yellow sections. The white section holds symbols such as W (reacts with water) or OX (oxidizer). Check your instructor for the exact layout used in your lab.
-          </p>
+        </article>
+
+        <article class="card quant">
+          <p class="card-label">Quantitative • Measurements</p>
+          <h3 class="term">Quantitative Data</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Numbers with <strong>units</strong> from a measuring tool.</p>
+          <div class="chip-row" aria-label="Quantitative examples">
+            <span class="chip">4.52 g</span>
+            <span class="chip">25.0 mL</span>
+            <span class="chip">37.0 &deg;C</span>
+            <span class="chip">pH 7.4</span>
+            <span class="chip">34 mm of foam</span>
+            <span class="chip">180 seconds</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="two-column" style="margin-top:24px">
+        <section class="box" aria-labelledby="record-heading">
+          <h3 id="record-heading">Good Recording Habits</h3>
+          <ul>
+            <li>Record data <strong>immediately</strong> in your lab notebook, in pen. Do not recopy later.</li>
+            <li>Write units on every measurement.</li>
+            <li>Read liquid volumes at the bottom of the meniscus, at eye level.</li>
+            <li>Record all certain digits plus one estimated digit from the instrument.</li>
+            <li>Cross out mistakes with one line. Never erase or scribble.</li>
+            <li>Label tables with a title, column headings, and units.</li>
+            <li>Note unexpected events, such as a spill or a skipped step.</li>
+          </ul>
+        </section>
+
+        <section class="box" aria-labelledby="obs-heading">
+          <h3 id="obs-heading">Observation vs. Inference</h3>
+          <ul>
+            <li><strong>Observation:</strong> &ldquo;The solution turned brick red after heating.&rdquo;</li>
+            <li><strong>Inference:</strong> &ldquo;A reducing sugar is present.&rdquo;</li>
+            <li>Record observations in the data section and inferences in the conclusion.</li>
+            <li>A test tube that feels warm is an observation. &ldquo;The reaction is exothermic&rdquo; is an inference from it.</li>
+          </ul>
         </section>
       </div>
+    </section>
 
-      <div class="table-wrapper" role="region" aria-labelledby="chemical-heading" tabindex="0" style="margin-top:24px">
-        <table aria-label="Safety Data Sheet sections to know">
+    <!-- SECTION 4: SAMPLE DATA -->
+    <section class="guide-section" aria-labelledby="sample-heading">
+      <h2 class="section-title" id="sample-heading">
+        <span class="section-number" aria-hidden="true">04</span>
+        Can I Read a Data Table and Graph?
+      </h2>
+      <p class="section-intro">
+        Practice data for the catalase experiment. Foam height after 60 seconds, three trials per temperature.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="sample-heading" tabindex="0">
+        <table aria-label="Effect of temperature on catalase activity">
           <thead>
-            <tr><th scope="col">SDS Section</th><th scope="col">What It Tells You</th></tr>
+            <tr>
+              <th scope="col">Temperature (&deg;C)</th>
+              <th scope="col">Trial 1 (mm)</th>
+              <th scope="col">Trial 2 (mm)</th>
+              <th scope="col">Trial 3 (mm)</th>
+              <th scope="col">Average (mm)</th>
+              <th scope="col">Qualitative Observation</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">1: Identification</th><td>Product name, supplier, emergency phone number.</td></tr>
-            <tr><th scope="row">2: Hazard identification</th><td>Hazard classes, signal word, pictograms, and statements.</td></tr>
-            <tr><th scope="row">4: First-aid measures</th><td>What to do after eye, skin, inhalation, or swallowing exposure.</td></tr>
-            <tr><th scope="row">5: Fire-fighting measures</th><td>Suitable extinguishers and special hazards.</td></tr>
-            <tr><th scope="row">6: Accidental release</th><td>Spill cleanup steps and precautions.</td></tr>
-            <tr><th scope="row">7: Handling and storage</th><td>Safe handling and incompatible materials.</td></tr>
-            <tr><th scope="row">8: Exposure controls / PPE</th><td>Exposure limits, engineering controls, and required PPE.</td></tr>
-            <tr><th scope="row">13: Disposal</th><td>Waste disposal considerations.</td></tr>
+            <tr><th scope="row">5</th><td class="num">7</td><td class="num">8</td><td class="num">9</td><td class="num"><strong>8.0</strong></td><td>A few small bubbles, slow rise</td></tr>
+            <tr><th scope="row">22</th><td class="num">20</td><td class="num">22</td><td class="num">21</td><td class="num"><strong>21.0</strong></td><td>Steady bubbling, moderate foam</td></tr>
+            <tr><th scope="row">37</th><td class="num">33</td><td class="num">35</td><td class="num">34</td><td class="num"><strong>34.0</strong></td><td>Vigorous foaming, tube felt slightly warm</td></tr>
+            <tr><th scope="row">60</th><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num"><strong>2.0</strong></td><td>Almost no bubbles, tissue turned pale gray</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="table-caption">Practice data for study use only, not real lab measurements. Average = sum of trials &divide; number of trials (for example, (33 + 35 + 34) &divide; 3 = 34.0).</p>
+
+      <div class="box" style="margin-top:22px">
+        <h3>Average Foam Height by Temperature</h3>
+        <div class="chart" role="img" aria-label="Bar chart: 5 degrees 8.0 mm, 22 degrees 21.0 mm, 37 degrees 34.0 mm, 60 degrees 2.0 mm.">
+          <div class="bar-row"><span>5 &deg;C</span><div class="bar-track"><div class="bar" style="width:23.5%"></div></div><strong>8.0 mm</strong></div>
+          <div class="bar-row"><span>22 &deg;C</span><div class="bar-track"><div class="bar" style="width:61.8%"></div></div><strong>21.0 mm</strong></div>
+          <div class="bar-row"><span>37 &deg;C</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><strong>34.0 mm</strong></div>
+          <div class="bar-row"><span>60 &deg;C</span><div class="bar-track"><div class="bar" style="width:5.9%"></div></div><strong>2.0 mm</strong></div>
+        </div>
+        <p class="axis-note">In a graph, the independent variable (temperature) goes on the x-axis and the dependent variable (foam height) on the y-axis. Always label axes with units.</p>
+      </div>
     </section>
 
-    <!-- SECTION 5: REGULATIONS -->
-    <section class="guide-section" aria-labelledby="regs-heading">
-      <h2 class="section-title" id="regs-heading">
+    <!-- SECTION 5: CONCLUSIONS -->
+    <section class="guide-section" aria-labelledby="conclusion-heading">
+      <h2 class="section-title" id="conclusion-heading">
         <span class="section-number" aria-hidden="true">05</span>
-        Can I Locate the Regulatory Guidelines?
+        Can I Draw a Conclusion From the Evidence?
       </h2>
-      <span class="criterion">Criterion 1.3 • Locate regulatory guidelines</span>
+      <span class="criterion">Practice skill • Draw conclusions from observations</span>
       <p class="section-intro">
-        Know which document covers which question. Your college&rsquo;s own lab rules and Chemical Hygiene Plan apply on top of these.
+        Use the <strong>Claim&ndash;Evidence&ndash;Reasoning</strong> pattern, then name one limit.
       </p>
-
-      <div class="table-wrapper" role="region" aria-labelledby="regs-heading" tabindex="0">
-        <table aria-label="Regulatory guidelines for lab safety">
-          <thead>
-            <tr>
-              <th scope="col">Guideline</th>
-              <th scope="col">Issued By</th>
-              <th scope="col">What It Covers</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450">29 CFR 1910.1450</a><br>Laboratory Standard</th>
-              <td>OSHA</td>
-              <td>Requires a written <strong>Chemical Hygiene Plan</strong> with standard operating procedures, control measures, fume hood checks, training, and a Chemical Hygiene Officer. The plan must be reviewed at least annually.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200">29 CFR 1910.1200</a><br>Hazard Communication</th>
-              <td>OSHA</td>
-              <td>Container labels, 16-section Safety Data Sheets, and worker training on chemical hazards. See also OSHA&rsquo;s <a href="https://www.osha.gov/Publications/OSHA3636.pdf">labels and pictograms</a> guide.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151">29 CFR 1910.151</a><br>Medical Services and First Aid</th>
-              <td>OSHA</td>
-              <td>Requires suitable facilities for quick drenching or flushing of the eyes and body where corrosive materials are used.</td>
-            </tr>
-            <tr>
-              <th scope="row">ANSI/ISEA Z358.1</th>
-              <td>ANSI / ISEA</td>
-              <td>Performance and placement standard for eyewashes and showers: reachable in about <strong>10 seconds</strong> (roughly 55 feet) on the same level, tepid fluid (60&ndash;100&deg;F), eyewash flow of at least 0.4 gal/min for <strong>15 minutes</strong>, shower flow of 20 gal/min.</td>
-            </tr>
-            <tr>
-              <th scope="row">29 CFR 1910.132 and related PPE rules</th>
-              <td>OSHA</td>
-              <td>General requirements for assessing hazards and providing and using PPE such as eye, face, and hand protection.</td>
-            </tr>
-            <tr>
-              <th scope="row">NFPA 704</th>
-              <td>NFPA</td>
-              <td>The color-coded diamond for health, flammability, and instability hazards, mainly used for emergency responders.</td>
-            </tr>
-            <tr>
-              <th scope="row">Hazardous waste rules (RCRA)</th>
-              <td>U.S. EPA</td>
-              <td>Governs how chemical waste is identified, stored, and disposed of. Your school sets the local procedure.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- LOCATE IT: LAB MAP -->
-    <section class="guide-section" aria-labelledby="map-heading">
-      <h2 class="section-title" id="map-heading">
-        <span class="section-number" aria-hidden="true">06</span>
-        Locate It: My Lab Safety Map
-      </h2>
-      <p class="section-intro">
-        Print this page and fill in the locations in your own lab on the first day. Responses are not saved by this page.
-      </p>
-
-      <div class="table-wrapper" role="region" aria-labelledby="map-heading" tabindex="0">
-        <table aria-label="Fill-in table for lab safety equipment locations">
-          <thead>
-            <tr><th scope="col">Item</th><th scope="col">Where It Is in My Lab</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Nearest exit and backup exit</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Eyewash station</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Safety shower</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Fire extinguisher and fire blanket</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Spill kit</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">First-aid kit</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Fire alarm pull station</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">SDS binder or online location</th><td class="fill-in"></td></tr>
-            <tr><th scope="row">Glass and chemical waste containers</th><td class="fill-in"></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- CHALLENGE -->
-    <section class="guide-section" aria-labelledby="spotter-heading">
-      <h2 class="section-title" id="spotter-heading">
-        <span class="section-number" aria-hidden="true">07</span>
-        Lab Safety Spotter Challenge
-      </h2>
-      <p class="section-intro">Run a quick hazard assessment before any experiment.</p>
 
       <div class="box challenge-box">
-        <h3>Use the Hazard Check</h3>
+        <h3>Write It in Four Parts</h3>
         <ol>
-          <li>Name the chemicals and the procedure steps (heating, mixing, pouring).</li>
-          <li>Read the label and SDS to identify each hazard.</li>
-          <li>Choose the controls: fume hood, procedure change, or both.</li>
-          <li>Choose the PPE that matches each hazard.</li>
-          <li>Plan the emergency response and waste disposal.</li>
+          <li><strong>Claim:</strong> state whether the data support or do not support the hypothesis.</li>
+          <li><strong>Evidence:</strong> cite specific numbers and observations, including units.</li>
+          <li><strong>Reasoning:</strong> connect the evidence to the science (enzyme structure, denaturation).</li>
+          <li><strong>Limit or next step:</strong> note error sources and what to test next.</li>
         </ol>
 
         <div class="report-example">
-          <h4>Example Hazard Check</h4>
+          <h4>Strong Conclusion</h4>
           <p>
-            “For Benedict&rsquo;s test I will heat tubes in a boiling water bath and
-            handle copper-containing reagent. The hazards are burns from hot
-            water and glass, and irritation from the reagent. I will wear
-            goggles, gloves, and a lab coat, use a test tube holder, point
-            tubes away from people, and dispose of the reagent in the labeled
-            waste container. If hot liquid or reagent splashes my eyes, I will use the eyewash
-            for 15 minutes and tell my instructor.”
+            “The data support the hypothesis. Average foam height rose from
+            8.0 mm at 5 &deg;C to 34.0 mm at 37 &deg;C, then fell to 2.0 mm at 60 &deg;C. Higher
+            temperature speeds molecular motion, which can explain the increase, and
+            the sharp drop at 60 &deg;C is consistent with the enzyme denaturing, since
+            the tissue also turned pale gray. Trials at each temperature agreed
+            closely (within 2 mm). A limitation is that only four temperatures
+            were tested, so the exact optimum is unknown. A next test could use
+            30, 40, and 50 &deg;C.”
           </p>
         </div>
+
+        <div class="report-example weak">
+          <h4>Weak Conclusion</h4>
+          <p>
+            “The experiment proved that heat is bad for enzymes.”
+          </p>
+        </div>
+
+        <p style="margin-top:14px;color:var(--muted);font-size:0.92rem;">
+          The weak version uses &ldquo;proved,&rdquo; gives no numbers, ignores the increase from
+          5 to 37 &deg;C, and offers no reasoning. Data <em>support</em> or <em>fail to support</em> a
+          hypothesis. They rarely &ldquo;prove&rdquo; anything.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TRY IT -->
+    <section class="guide-section" aria-labelledby="blank-heading">
+      <h2 class="section-title" id="blank-heading">
+        <span class="section-number" aria-hidden="true">06</span>
+        Try It: My Own Data Table
+      </h2>
+      <p class="section-intro">
+        Print this page and use the table for your next lab. Responses are not saved by this page.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="blank-heading" tabindex="0">
+        <table aria-label="Blank data recording table">
+          <thead>
+            <tr>
+              <th scope="col">Sample or Condition</th>
+              <th scope="col">Quantitative Data (with units)</th>
+              <th scope="col">Qualitative Observation</th>
+              <th scope="col">Notes / Problems</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Negative control</th><td class="fill-in"></td><td class="fill-in"></td><td class="fill-in"></td></tr>
+            <tr><th scope="row">Positive control</th><td class="fill-in"></td><td class="fill-in"></td><td class="fill-in"></td></tr>
+            <tr><th scope="row">Sample 1</th><td class="fill-in"></td><td class="fill-in"></td><td class="fill-in"></td></tr>
+            <tr><th scope="row">Sample 2</th><td class="fill-in"></td><td class="fill-in"></td><td class="fill-in"></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <!-- PRACTICE -->
     <section class="guide-section" aria-labelledby="practice-heading">
       <h2 class="section-title" id="practice-heading">
-        <span class="section-number" aria-hidden="true">08</span>
+        <span class="section-number" aria-hidden="true">07</span>
         Quick Identification Practice
       </h2>
-      <p class="section-intro">Make your choice before revealing each answer.</p>
+      <p class="section-intro">Decide before revealing each answer.</p>
 
       <div class="practice-grid">
         <article class="practice-card">
           <h3>Practice 1</h3>
-          <p>A student splashes sodium hydroxide solution in an eye. What is the first action?</p>
-          <details><summary>Reveal answer</summary><p>Go to the eyewash right away, hold the eyelids open, flush for 15 minutes, and tell the instructor.</p></details>
+          <p>Classify each: (a) &ldquo;The liquid is yellow.&rdquo; (b) &ldquo;The mass is 12.40 g.&rdquo; (c) &ldquo;The temperature is 37.0 &deg;C.&rdquo;</p>
+          <details><summary>Reveal answer</summary><p>(a) qualitative, (b) quantitative, (c) quantitative.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 2</h3>
-          <p>Which pictogram warns that a chemical can burn skin and damage metals?</p>
-          <details><summary>Reveal answer</summary><p>The corrosion pictogram.</p></details>
+          <p>In an experiment testing how pH changes amylase activity, name the independent and dependent variables.</p>
+          <details><summary>Reveal answer</summary><p>Independent: pH. Dependent: amylase activity (for example, time for starch to stop turning iodine blue-black). Keep temperature and amounts constant.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 3</h3>
-          <p>Where on an SDS do you find the required PPE and exposure controls?</p>
-          <details><summary>Reveal answer</summary><p>Section 8, Exposure controls/personal protection.</p></details>
+          <p>Is &ldquo;Plants are happier in sunlight&rdquo; a good hypothesis? Why or why not?</p>
+          <details><summary>Reveal answer</summary><p>No. &ldquo;Happier&rdquo; cannot be measured. A better version: &ldquo;If bean plants receive 8 hours of light instead of 4, then they will grow taller (in cm) in two weeks, because they make more sugar by photosynthesis.&rdquo;</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 4</h3>
-          <p>Which OSHA standard requires a written Chemical Hygiene Plan?</p>
-          <details><summary>Reveal answer</summary><p>29 CFR 1910.1450, the OSHA Laboratory Standard.</p></details>
+          <p>Observation or inference? &ldquo;The tube fizzed, so a gas was released.&rdquo;</p>
+          <details><summary>Reveal answer</summary><p>&ldquo;The tube fizzed&rdquo; is the observation. &ldquo;A gas was released&rdquo; is the inference drawn from it.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 5</h3>
-          <p>How should you dilute concentrated sulfuric acid?</p>
-          <details><summary>Reveal answer</summary><p>Add the acid slowly to the water while stirring, with goggles, gloves, and a lab coat. Never add water to the acid.</p></details>
+          <p>Why run three trials at each temperature instead of one?</p>
+          <details><summary>Reveal answer</summary><p>Replicates reveal measurement variation, reduce the effect of one-off errors, and let you average for a more reliable result.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 6</h3>
-          <p>Why are regular eyeglasses not enough for lab eye protection?</p>
-          <details><summary>Reveal answer</summary><p>They do not seal around the eyes, so liquids can splash in from the sides or above. Splash goggles form a seal.</p></details>
+          <p>A student heated one tube for 5 minutes and another for 10 minutes. What went wrong?</p>
+          <details><summary>Reveal answer</summary><p>Heating time was not controlled, so a second variable changed. Any difference in result could be due to time and not the factor being tested.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 7</h3>
-          <p>A beaker of alcohol ignites on the bench. What can you do?</p>
-          <details><summary>Reveal answer</summary><p>If it is small, cover it with a watch glass or lid to cut off oxygen, or use an extinguisher with your exit behind you. Alert others. If it spreads, evacuate and pull the alarm.</p></details>
+          <p>The data did <em>not</em> support the hypothesis. Was the experiment a failure?</p>
+          <details><summary>Reveal answer</summary><p>No. A result that does not support the hypothesis is still useful evidence. Check for errors, revise the hypothesis, and test again.</p></details>
         </article>
 
         <article class="practice-card">
           <h3>Practice 8</h3>
-          <p>How close should an eyewash station be to the hazard under ANSI Z358.1?</p>
-          <details><summary>Reveal answer</summary><p>Reachable within about 10 seconds (roughly 55 feet), on the same level, with an unobstructed path.</p></details>
+          <p>Write a one-sentence claim for: three Benedict&rsquo;s tubes with glucose, sucrose, and water turned brick red, blue, and blue.</p>
+          <details><summary>Reveal answer</summary><p>“The data support that glucose is a reducing sugar, since only the glucose tube turned brick red while the sucrose and water controls stayed blue.”</p></details>
         </article>
       </div>
     </section>
@@ -643,14 +579,14 @@
     <section class="box warning" aria-labelledby="mistakes-heading">
       <h2 id="mistakes-heading">Common Student Mistakes</h2>
       <ul>
-        <li>Wearing goggles on the forehead or taking them off before cleanup is done.</li>
-        <li>Wearing gloves out of the lab, touching doors, phones, or your face.</li>
-        <li>Assuming one glove type protects against every chemical.</li>
-        <li>Stopping an eyewash flush early instead of completing 15 minutes.</li>
-        <li>Pointing a heated test tube at yourself or a neighbor.</li>
-        <li>Pouring chemicals down the sink without checking the disposal rule.</li>
-        <li>Not reporting a minor spill or cut.</li>
-        <li>Memorizing the pictograms without being able to say what response each one calls for.</li>
+        <li>Changing more than one variable at a time.</li>
+        <li>Skipping the control or only running one trial.</li>
+        <li>Leaving out units or writing vague words such as &ldquo;a lot&rdquo; or &ldquo;some.&rdquo;</li>
+        <li>Mixing observations and inferences in the same notes.</li>
+        <li>Saying data &ldquo;prove&rdquo; a hypothesis, instead of &ldquo;support&rdquo; it.</li>
+        <li>Dropping an unexpected result instead of recording and explaining it.</li>
+        <li>Writing a conclusion with no numbers from the data.</li>
+        <li>Changing the hypothesis after seeing the results so it looks correct.</li>
       </ul>
     </section>
 
@@ -659,21 +595,21 @@
       <h2 id="checklist-heading">Ready for the Lab?</h2>
       <p class="checklist-intro">Check each skill you feel ready to demonstrate.</p>
 
-      <label><input type="checkbox" name="review-ppe"><span>I can identify PPE and say what each item protects against (1.2).</span></label>
-      <label><input type="checkbox" name="review-equipment"><span>I can identify the eyewash, shower, fume hood, fire extinguisher, and spill kit and know when to use each (1.1).</span></label>
-      <label><input type="checkbox" name="review-select"><span>I can choose the right equipment or response for a given hazard.</span></label>
-      <label><input type="checkbox" name="review-procedures"><span>I can follow before, during, and after procedures, including waste disposal.</span></label>
-      <label><input type="checkbox" name="review-labels"><span>I can read GHS labels, pictograms, and key SDS sections (1.1).</span></label>
-      <label><input type="checkbox" name="review-regs"><span>I can name the main regulations and what each requires (1.3).</span></label>
-      <label><input type="checkbox" name="review-locate"><span>I have located every safety item in my own lab.</span></label>
+      <label><input type="checkbox" name="review-steps"><span>I can name and apply the steps of the scientific method.</span></label>
+      <label><input type="checkbox" name="review-hypothesis"><span>I can write a testable &ldquo;if &hellip; then &hellip; because &hellip;&rdquo; hypothesis.</span></label>
+      <label><input type="checkbox" name="review-variables"><span>I can identify independent, dependent, and controlled variables, and a control group.</span></label>
+      <label><input type="checkbox" name="review-qualquant"><span>I can record both qualitative and quantitative data with units.</span></label>
+      <label><input type="checkbox" name="review-table"><span>I can organize data in a table, calculate an average, and graph it.</span></label>
+      <label><input type="checkbox" name="review-conclusion"><span>I can write a conclusion with a claim, evidence, and reasoning.</span></label>
+      <label><input type="checkbox" name="review-limits"><span>I can name limits and sources of error and suggest a next step.</span></label>
 
       <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
     </section>
 
     <footer class="footer">
       <p>
-        Laboratory Safety Spotter Guide<br>
-        Course Competency 1: Lab Equipment, Methods, and Safety (Intro to Biochemistry)<br>
+        Scientific Method Spotter Guide<br>
+        Course Competency 1: Methods and Safety (Intro to Biochemistry)<br>
         Created for Megan Kundinger
       </p>
     </footer>
