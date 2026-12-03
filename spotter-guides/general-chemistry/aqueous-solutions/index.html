@@ -1,1 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for solutes and solvents, electrolytes, molarity, dilutions, solubility rules, and precipitation reactions.">
+  <title>Aqueous Solutions Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 22px; color: var(--muted); font-size: 0.94rem; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex: 1 1 150px; flex-direction: column; gap: 5px; min-width: 120px; max-width: 380px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .output.error { border-left-color: #b4513f; background: #fdf0ed; }
+    .output p { margin-bottom: 8px; }
+    .big { color: var(--navy); font-size: 1.5rem; font-weight: 700; }
+    .setup { margin-bottom: 8px; font-size: 1.02rem; }
+    .frac { display: inline-flex; flex-direction: column; margin: 0 4px; text-align: center; vertical-align: middle; font-size: 0.92em; }
+    .frac span { padding: 0 8px; }
+    .frac span:first-child { border-bottom: 2px solid var(--navy); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 22px; align-items: start; }
+    .split svg, .tool > svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fbfdfe; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; color: var(--muted); font-size: 0.8rem; }
+    .gb { width: 100%; min-width: 34px; padding: 5px 0; border: 1px solid rgb(0 0 0 / 12%); border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .gs { color: #0d6b3b; background: #d5efdf; } .gi { color: #8a3b3b; background: #f9d9d3; } .gm { color: #79501a; background: #fbe8c2; }
+    .gtd { padding: 4px; text-align: center; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .progress div { transition: none; } }
+    @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Dissolve • Measure • Dilute • Predict</p>
+      <h1>Aqueous Solutions Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Solutes &amp; Solvents</span><span>Electrolytes</span><span>Molarity</span><span>Dilutions</span><span>Solubility Rules</span><span>Precipitation</span>
+      </div>
+    </header>
+
+    <p class="intro">Can you identify what is dissolved in what, calculate how concentrated a solution is, and predict whether mixing two solutions makes a solid?</p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>An aqueous solution is a mixture where something (the <strong>solute</strong>) is dissolved in water (the <strong>solvent</strong>). Ask three questions: <em>what dissolved</em>, <em>how much per liter</em>, and <em>will it stay dissolved</em>? This page is <strong>interactive</strong>: dissolve compounds, calculate molarity, plan dilutions, and mix solutions to test for a precipitate. Nothing is saved.</p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Identify Solutes and Solvents?</h2>
+      <span class="criterion">Skill • Identify solutes and solvents</span>
+      <p class="section-intro">A solution is a <strong>homogeneous</strong> mixture: it looks the same throughout and the dissolved particles do not settle out.</p>
+
+      <div class="image-grid">
+        <article class="card c-teal"><p class="card-label">Component</p><div class="example-slot">Solute<small>the dissolved substance</small></div><h3 class="term">Usually the Smaller Amount</h3><p class="note"><span class="clue-label">Look for</span>The substance that seems to &ldquo;disappear&rdquo; (salt in saltwater, sugar in tea).</p></article>
+        <article class="card c-blue"><p class="card-label">Component</p><div class="example-slot">Solvent<small>does the dissolving</small></div><h3 class="term">Usually the Larger Amount</h3><p class="note"><span class="clue-label">Look for</span>When the solvent is water, the solution is <strong>aqueous</strong> and written (aq).</p></article>
+        <article class="card c-gold"><p class="card-label">Rule</p><div class="example-slot">Like dissolves like<small>polar in polar</small></div><h3 class="term">Why Things Dissolve</h3><p class="note"><span class="clue-label">Look for</span>Water is polar. It dissolves ionic and polar substances, but not nonpolar oils and fats.</p></article>
+        <article class="card c-purple"><p class="card-label">Electrolytes</p><div class="example-slot">Ions conduct<small>molecules do not</small></div><h3 class="term">Electrolyte or Not?</h3><p class="note"><span class="clue-label">Look for</span>Soluble ionic compounds and strong acids (strong electrolytes) free ions. Sugar stays whole (nonelectrolyte).</p></article>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Examples of solutions" tabindex="0" style="margin-top:22px">
+        <table aria-label="Examples of solutions">
+          <thead><tr><th scope="col">Solution</th><th scope="col">Solute</th><th scope="col">Solvent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Saltwater, IV saline (0.9%)</th><td>NaCl</td><td>Water</td></tr>
+            <tr><th scope="row">D5W IV fluid</th><td>Dextrose (glucose)</td><td>Water</td></tr>
+            <tr><th scope="row">Vinegar</th><td>Acetic acid</td><td>Water</td></tr>
+            <tr><th scope="row">Rubbing alcohol (70%)</th><td>Isopropanol</td><td>Water</td></tr>
+            <tr><th scope="row">Air (gas solution)</th><td>O<sub>2</sub>, CO<sub>2</sub>, other gases</td><td>N<sub>2</sub></td></tr>
+            <tr><th scope="row">Brass (solid solution)</th><td>Zinc</td><td>Copper</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t1h">
+        <h3 id="t1h">Interactive: Dissolve It</h3>
+        <p class="tool-desc">Pick a substance and add it to water. See what happens to the particles, the dissociation equation, and the electrolyte type.</p>
+        <div class="field-row"><div class="field"><label for="ds-sel">Substance</label><select id="ds-sel"></select></div></div>
+        <div class="split">
+          <div class="output" id="ds-out" aria-live="polite"></div>
+          <svg id="ds-svg" viewBox="0 0 280 190" role="img" aria-label="Beaker showing particles in water"></svg>
+        </div>
+        <p class="legend"><span>&#9679; teal = cation (+)</span><span>&#9679; gold = anion (&minus;)</span><span>&#9679; purple = whole molecules</span></p>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h"><h3 id="q1h">Quick Check 1: Components and Electrolytes</h3><div id="quiz-comp"></div></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Calculate Molar Concentration?</h2>
+      <span class="criterion">Skill • Calculate molar concentration</span>
+      <p class="section-intro"><strong>Molarity (M) = moles of solute &divide; liters of solution.</strong> It is the volume of the <em>whole solution</em>, not just the water added.</p>
+
+      <div class="table-wrapper" role="region" aria-label="Concentration units" tabindex="0">
+        <table aria-label="Ways to express concentration">
+          <thead><tr><th scope="col">Unit</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Molarity (M)</th><td>mol solute per L solution</td><td>0.154 M NaCl</td></tr>
+            <tr><th scope="row">% (w/v)</th><td>g solute per 100 mL solution</td><td>0.9% NaCl = 0.9 g per 100 mL</td></tr>
+            <tr><th scope="row">% (v/v)</th><td>mL solute per 100 mL solution</td><td>70% isopropanol</td></tr>
+            <tr><th scope="row">mg/dL</th><td>mg per 100 mL</td><td>Blood glucose 90 mg/dL</td></tr>
+            <tr><th scope="row">ppm</th><td>mg per L (dilute solutions)</td><td>Fluoride in water</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t2h">
+        <h3 id="t2h">Interactive: Molarity Calculator</h3>
+        <p class="tool-desc">Choose a solute and what you want to find. Answers keep the sig figs of your inputs, and ion concentrations are shown for ionic solutes.</p>
+        <div class="field-row">
+          <div class="field"><label for="mo-s">Solute</label><select id="mo-s"></select></div>
+          <div class="field"><label for="mo-m">Find</label><select id="mo-m"><option value="1">Molarity (from grams and volume)</option><option value="2">Grams needed (from molarity and volume)</option><option value="3">Volume (from grams and molarity)</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field" style="max-width:200px"><label for="mo-a" id="mo-la"></label><input type="text" id="mo-a" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:200px"><label for="mo-b" id="mo-lb"></label><input type="text" id="mo-b" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="output" id="mo-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="t3h">
+        <h3 id="t3h">Interactive: Dilution Planner (M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>)</h3>
+        <p class="tool-desc">Diluting adds solvent: the moles of solute stay the same, but the concentration drops.</p>
+        <div class="field-row"><div class="field"><label for="di-m">Find</label><select id="di-m"><option value="1">Stock volume V1 needed</option><option value="2">Final molarity M2</option></select></div></div>
+        <div class="field-row">
+          <div class="field" style="max-width:180px"><label for="di-a" id="di-la"></label><input type="text" id="di-a" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:180px"><label for="di-b" id="di-lb"></label><input type="text" id="di-b" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:180px"><label for="di-c" id="di-lc"></label><input type="text" id="di-c" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="output" id="di-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h"><h3 id="q2h">Quick Check 2: Molarity and Dilution</h3><div id="quiz-mol"></div></div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c2"><h2 id="c2">Ion Concentrations</h2>
+          <ul>
+            <li>Ionic solutes break into ions. Multiply the solute molarity by the number of each ion.</li>
+            <li>0.20 M CaCl<sub>2</sub> gives 0.20 M Ca<sup>2+</sup> and <strong>0.40 M</strong> Cl<sup>&minus;</sup>.</li>
+            <li>Nonelectrolytes (glucose) stay whole, so the particle concentration equals the molarity.</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h2b"><h2 id="h2b">Why Health Professionals Care</h2>
+          <ul>
+            <li>IV saline is 0.9% w/v NaCl, about 0.154 M, matching the body&rsquo;s salt level (isotonic).</li>
+            <li>D5W is 5 g glucose per 100 mL (about 0.28 M).</li>
+            <li>Lab values (mmol/L, mg/dL) are concentrations.</li>
+            <li>Diluting a stock drug solution safely depends on M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Apply Solubility Rules?</h2>
+      <span class="criterion">Skill • Apply solubility rules</span>
+      <p class="section-intro">A <strong>precipitate</strong> forms when the ions of an insoluble compound meet in solution. Use the rules to decide.</p>
+
+      <div class="table-wrapper" role="region" aria-label="Solubility rules" tabindex="0">
+        <table aria-label="Solubility rules">
+          <thead><tr><th scope="col">Rule</th><th scope="col">Soluble</th><th scope="col">Exceptions (insoluble)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>All Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> compounds</td><td>None</td></tr>
+            <tr><th scope="row">2</th><td>Nitrates (NO<sub>3</sub><sup>&minus;</sup>), acetates</td><td>None</td></tr>
+            <tr><th scope="row">3</th><td>Chlorides, bromides, iodides</td><td>Ag<sup>+</sup>, Pb<sup>2+</sup></td></tr>
+            <tr><th scope="row">4</th><td>Sulfates (SO<sub>4</sub><sup>2&minus;</sup>)</td><td>Ba<sup>2+</sup>, Pb<sup>2+</sup> (Ca<sup>2+</sup>, Ag<sup>+</sup> slightly)</td></tr>
+            <tr><th scope="row">5</th><td>Hydroxides (OH<sup>&minus;</sup>)</td><td>Insoluble, except with Ba<sup>2+</sup> (Ca<sup>2+</sup> slightly)</td></tr>
+            <tr><th scope="row">6</th><td>Carbonates, phosphates, sulfides</td><td>Insoluble, except with Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> (and group 2 sulfides)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tool-desc" style="margin-top:10px">Your course&rsquo;s table may treat a few borderline cases differently. Follow your instructor&rsquo;s version.</p>
+
+      <div class="tool" aria-labelledby="t4h">
+        <h3 id="t4h">Interactive: Solubility Predictor and Grid</h3>
+        <p class="tool-desc">Pick a cation and anion, or click any cell in the grid.</p>
+        <div class="field-row"><div class="field" style="max-width:240px"><label for="sp-c">Cation</label><select id="sp-c"></select></div><div class="field" style="max-width:240px"><label for="sp-a">Anion</label><select id="sp-a"></select></div></div>
+        <div class="output" id="sp-out" aria-live="polite"></div>
+        <div class="table-wrapper" style="margin-top:14px"><table aria-label="Solubility grid" style="min-width:560px"><thead id="gr-head"></thead><tbody id="gr-body"></tbody></table></div>
+        <p class="legend"><span>S = soluble</span><span>I = insoluble (precipitate)</span><span>~ = slightly soluble</span></p>
+      </div>
+
+      <div class="tool" aria-labelledby="t5h">
+        <h3 id="t5h">Interactive: Precipitation Mixer</h3>
+        <p class="tool-desc">Mix two soluble salt solutions. The partners swap, and the rules tell you if a solid forms.</p>
+        <div class="field-row"><div class="field"><label for="mx-a">Solution 1</label><select id="mx-a"></select></div><div class="field"><label for="mx-b">Solution 2</label><select id="mx-b"></select></div><button class="btn" type="button" id="mx-go">Mix</button></div>
+        <div class="split">
+          <div class="output" id="mx-out" aria-live="polite"></div>
+          <svg id="mx-svg" viewBox="0 0 300 190" role="img" aria-label="Test tubes before and after mixing"></svg>
+        </div>
+      </div>
+
+      <div class="tool" aria-labelledby="q3h"><h3 id="q3h">Quick Check 3: Soluble or Insoluble?</h3><div id="quiz-sol"></div></div>
+      <div class="tool" aria-labelledby="q4h"><h3 id="q4h">Quick Check 4: Precipitation</h3><div id="quiz-ppt"></div></div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">Net Ionic Equations</h2>
+          <ol>
+            <li>Write the ions in solution as (aq).</li>
+            <li>Swap partners and use the rules to find the solid, (s).</li>
+            <li>Ions that stay dissolved on both sides are <strong>spectator ions</strong>. Cross them out.</li>
+            <li>What remains is the net ionic equation, for example Ag<sup>+</sup>(aq) + Cl<sup>&minus;</sup>(aq) &rarr; AgCl(s).</li>
+          </ol></section>
+        <section class="box health-box" aria-labelledby="h3b"><h2 id="h3b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Barium sulfate is insoluble, which makes it a safe contrast agent for X-ray imaging.</li>
+            <li>Kidney stones are often precipitated calcium salts (oxalate, phosphate).</li>
+            <li>Calcium and phosphate can precipitate in IV nutrition mixtures if mixed incorrectly.</li>
+            <li>Bone and teeth are insoluble calcium phosphate (hydroxyapatite).</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Using the volume of solvent instead of the volume of the <strong>solution</strong> in molarity.</li>
+        <li>Forgetting to convert mL to L, or grams to moles.</li>
+        <li>Forgetting to multiply by the number of ions (CaCl<sub>2</sub> gives two chloride ions).</li>
+        <li>Assuming everything ionic dissolves. CaCO<sub>3</sub> and AgCl do not.</li>
+        <li>Calling water the solute. In an aqueous solution, water is the solvent.</li>
+        <li>Adding the dilution volumes wrongly: V<sub>2</sub> is the <em>final</em> total volume, so water added = V<sub>2</sub> &minus; V<sub>1</sub>.</li>
+        <li>Including spectator ions in a net ionic equation.</li>
+        <li>Thinking sugar produces ions. It dissolves as whole molecules.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can identify the solute and solvent in a solution.</span></label>
+      <label class="item"><input type="checkbox"><span>I can explain why ionic and polar substances dissolve in water (like dissolves like).</span></label>
+      <label class="item"><input type="checkbox"><span>I can classify a substance as a strong electrolyte, weak electrolyte, or nonelectrolyte.</span></label>
+      <label class="item"><input type="checkbox"><span>I can calculate molarity from grams and volume.</span></label>
+      <label class="item"><input type="checkbox"><span>I can calculate the grams needed to make a molar solution.</span></label>
+      <label class="item"><input type="checkbox"><span>I can plan a dilution with M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>.</span></label>
+      <label class="item"><input type="checkbox"><span>I can use solubility rules to predict a precipitate and write the net ionic equation.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Aqueous Solutions Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var MINUS = '\u2212';
+      function out(id, html, err) { var el = $(id); el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+      function subF(f) { return f.replace(/(\d+)/g, '<sub>$1</sub>'); }
+      function plainH(h) { return h.replace(/<sub>(\d+)<\/sub>/g, '$1').replace(/<[^>]+>/g, ''); }
+      function fr(t, b) { return '<span class="frac"><span>' + t + '</span><span>' + b + '</span></span>'; }
+      function fmt(x, n) {
+        var s = x.toPrecision(n);
+        if (s.indexOf('e') !== -1) { var p = s.split('e'); return p[0] + ' \u00d7 10<sup>' + parseInt(p[1], 10) + '</sup>'; }
+        return s;
+      }
+      function sf(str) {
+        var s = String(str).trim().replace(/,/g, ''), m = s.match(/^([+-]?)(\d*\.?\d*)(?:[eE]([+-]?\d+))?$/);
+        if (!m || !/\d/.test(m[2])) { return null; }
+        var d = m[2].replace('.', ''), t = d.replace(/^0+/, ''), v = Number(s);
+        if (!t) { return { n: 1, v: v }; }
+        if (m[2].indexOf('.') === -1) { t = t.replace(/0+$/, ''); }
+        return { n: Math.max(1, t.length), v: v };
+      }
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+      function chg(q) { return '<sup>' + (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : MINUS) + '</sup>'; }
+
+      var AM = { H: 1.008, C: 12.011, N: 14.007, O: 15.999, Na: 22.990, Mg: 24.305, Al: 26.982, S: 32.06, Cl: 35.45, K: 39.098, Ca: 40.078, Fe: 55.845 };
+      function parse(f) {
+        var i = 0;
+        function num() { var s = ''; while (i < f.length && /\d/.test(f[i])) { s += f[i++]; } return s ? parseInt(s, 10) : 1; }
+        function grp() {
+          var c = {}, k;
+          while (i < f.length && f[i] !== ')') {
+            if (f[i] === '(') { i++; var inner = grp(); i++; var n = num(); for (k in inner) { c[k] = (c[k] || 0) + inner[k] * n; } }
+            else { var e = f[i++]; while (i < f.length && /[a-z]/.test(f[i])) { e += f[i++]; } c[e] = (c[e] || 0) + num(); }
+          }
+          return c;
+        }
+        var c = grp(), M = 0, k2;
+        for (k2 in c) { M += c[k2] * AM[k2]; }
+        return { c: c, M: M };
+      }
+
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      }
+
+      /* ---- Dissolve It ---- */
+      var DS = [
+        { n: 'Table salt, NaCl', k: 'ion', c: 1, a: 1, eq: 'NaCl(s) \u2192 Na<sup>+</sup>(aq) + Cl<sup>' + MINUS + '</sup>(aq)', el: 'Strong electrolyte', ions: 2, why: 'Polar water molecules surround each ion and pull the crystal apart (hydration). 1 mol NaCl gives 2 mol of ions.' },
+        { n: 'Calcium chloride, CaCl\u2082', k: 'ion', c: 1, a: 2, eq: 'CaCl<sub>2</sub>(s) \u2192 Ca<sup>2+</sup>(aq) + 2Cl<sup>' + MINUS + '</sup>(aq)', el: 'Strong electrolyte', ions: 3, why: 'Soluble ionic compound (nitrate and chloride rules). 1 mol CaCl<sub>2</sub> gives 3 mol of ions.' },
+        { n: 'Glucose, C\u2086H\u2081\u2082O\u2086', k: 'mol', eq: 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) \u2192 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(aq)', el: 'Nonelectrolyte', ions: 1, why: 'Its polar OH groups hydrogen-bond with water, but the molecule stays whole, so no ions form and the solution does not conduct.' },
+        { n: 'Ethanol, C\u2082H\u2085OH', k: 'mol', eq: 'C<sub>2</sub>H<sub>5</sub>OH(l) \u2192 C<sub>2</sub>H<sub>5</sub>OH(aq)', el: 'Nonelectrolyte', ions: 1, why: 'A polar OH group lets ethanol mix with water in any proportion (miscible).' },
+        { n: 'Hydrochloric acid, HCl', k: 'ion', c: 1, a: 1, eq: 'HCl(g) \u2192 H<sup>+</sup>(aq) + Cl<sup>' + MINUS + '</sup>(aq)', el: 'Strong electrolyte (strong acid)', ions: 2, why: 'A strong acid ionizes completely in water.' },
+        { n: 'Acetic acid, CH\u2083COOH', k: 'weak', eq: 'CH<sub>3</sub>COOH(aq) \u21cc H<sup>+</sup>(aq) + CH<sub>3</sub>COO<sup>' + MINUS + '</sup>(aq)', el: 'Weak electrolyte', ions: 2, why: 'Only a small fraction ionizes (reversible reaction), so most molecules stay intact.' },
+        { n: 'Calcium carbonate, CaCO\u2083', k: 'insol', eq: 'CaCO<sub>3</sub>(s) \u2192 no significant dissolving', el: 'Insoluble ionic compound', ions: 0, why: 'Carbonates are insoluble (rule 6). The attraction between ions beats the attraction to water.' },
+        { n: 'Vegetable oil', k: 'oil', eq: 'No dissolving: forms a separate layer', el: 'Not soluble in water', ions: 0, why: 'Oil is nonpolar, so water prefers to stick to itself. It forms a layer on top (immiscible).' }
+      ];
+      var POS = [[70, 100], [110, 92], [150, 105], [190, 95], [215, 120], [85, 135], [125, 128], [165, 140], [205, 150], [100, 160], [145, 160], [185, 125], [65, 155], [225, 100], [120, 110], [175, 115]];
+      var dsSel = $('ds-sel'), dso = '';
+      DS.forEach(function (d, i) { dso += '<option value="' + i + '">' + d.n + '</option>'; });
+      dsSel.innerHTML = dso;
+      function dissolve() {
+        var d = DS[+dsSel.value], s = '<path d="M60,20 V165 Q60,175 70,175 H210 Q220,175 220,165 V20" fill="none" stroke="#6f8796" stroke-width="3"/><rect x="62" y="70" width="156" height="103" fill="#cfe8f2"/>', i, p;
+        if (d.k === 'ion') {
+          for (i = 0; i < d.c * 6; i++) { p = POS[i]; s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#136d73"/><text x="' + p[0] + '" y="' + (p[1] + 3) + '" font-size="9" text-anchor="middle" fill="#fff">+</text>'; }
+          for (i = 0; i < d.a * 6; i++) { p = POS[(i + 6 * d.c) % 16]; s += '<circle cx="' + (p[0] + 12) + '" cy="' + (p[1] + 8) + '" r="6" fill="#d69a2d"/><text x="' + (p[0] + 12) + '" y="' + (p[1] + 11) + '" font-size="9" text-anchor="middle" fill="#fff">' + MINUS + '</text>'; }
+        } else if (d.k === 'mol' || d.k === 'weak') {
+          for (i = 0; i < 9; i++) { p = POS[i]; s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="#72508d"/>'; }
+          if (d.k === 'weak') { p = POS[10]; s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#136d73"/><circle cx="' + (p[0] + 14) + '" cy="' + p[1] + '" r="5" fill="#d69a2d"/>'; }
+        } else if (d.k === 'insol') {
+          for (i = 0; i < 12; i++) { s += '<rect x="' + (90 + (i % 6) * 17) + '" y="' + (150 - Math.floor(i / 6) * 14) + '" width="15" height="12" fill="#8b949b" stroke="#6b747a"/>'; }
+          s += '<text x="140" y="108" font-size="11" text-anchor="middle" fill="#526575">solid stays at the bottom</text>';
+        } else {
+          s += '<rect x="62" y="70" width="156" height="26" fill="#f2d86b"/><text x="140" y="87" font-size="11" text-anchor="middle" fill="#6a5300">oil layer</text>';
+        }
+        $('ds-svg').innerHTML = s;
+        out('ds-out', '<p><strong>' + d.n + '</strong></p><p>Solute: ' + d.n.split(',')[0] + ' &bull; Solvent: water</p><p class="setup">' + d.eq + '</p><p><strong>' + d.el + '.</strong></p><p>' + d.why + '</p>', false);
+      }
+      dsSel.addEventListener('change', dissolve); dissolve();
+
+      quiz('quiz-comp', [
+        { q: 'In saltwater, the <strong>solute</strong> is&hellip;', o: ['Salt', 'Water'], a: 'Salt', w: 'The dissolved substance is the solute; water is the solvent.' },
+        { q: 'In an <strong>aqueous</strong> solution, the solvent is&hellip;', o: ['Water', 'Alcohol', 'Air'], a: 'Water', w: 'Aqueous means dissolved in water, written (aq).' },
+        { q: 'Which dissolves in water: NaCl or vegetable oil?', o: ['NaCl', 'Vegetable oil'], a: 'NaCl', w: 'Water is polar, so it dissolves ionic and polar substances (like dissolves like).' },
+        { q: 'Which is a nonelectrolyte?', o: ['NaCl', 'CaCl2', 'Glucose', 'HCl'], a: 'Glucose', w: 'Glucose dissolves as whole molecules and does not make ions.' },
+        { q: 'Which gives the most ions per formula unit?', o: ['NaCl', 'CaCl2', 'AlCl3'], a: 'AlCl3', w: 'AlCl<sub>3</sub> gives 1 Al<sup>3+</sup> + 3 Cl<sup>' + MINUS + '</sup> = 4 ions.' },
+        { q: 'Acetic acid in vinegar is a&hellip;', o: ['Strong electrolyte', 'Weak electrolyte', 'Nonelectrolyte'], a: 'Weak electrolyte', w: 'Only a small fraction of acetic acid molecules ionize.' }
+      ], []);
+
+      /* ---- Molarity ---- */
+      var SOLS = [
+        { f: 'NaCl', n: 'sodium chloride', i: [['Na<sup>+</sup>', 1], ['Cl<sup>' + MINUS + '</sup>', 1]] },
+        { f: 'KCl', n: 'potassium chloride', i: [['K<sup>+</sup>', 1], ['Cl<sup>' + MINUS + '</sup>', 1]] },
+        { f: 'CaCl2', n: 'calcium chloride', i: [['Ca<sup>2+</sup>', 1], ['Cl<sup>' + MINUS + '</sup>', 2]] },
+        { f: 'MgCl2', n: 'magnesium chloride', i: [['Mg<sup>2+</sup>', 1], ['Cl<sup>' + MINUS + '</sup>', 2]] },
+        { f: 'Na2SO4', n: 'sodium sulfate', i: [['Na<sup>+</sup>', 2], ['SO<sub>4</sub><sup>2' + MINUS + '</sup>', 1]] },
+        { f: 'FeCl3', n: 'iron(III) chloride', i: [['Fe<sup>3+</sup>', 1], ['Cl<sup>' + MINUS + '</sup>', 3]] },
+        { f: 'Al(NO3)3', n: 'aluminum nitrate', i: [['Al<sup>3+</sup>', 1], ['NO<sub>3</sub><sup>' + MINUS + '</sup>', 3]] },
+        { f: 'NaOH', n: 'sodium hydroxide', i: [['Na<sup>+</sup>', 1], ['OH<sup>' + MINUS + '</sup>', 1]] },
+        { f: 'NaHCO3', n: 'sodium bicarbonate', i: [['Na<sup>+</sup>', 1], ['HCO<sub>3</sub><sup>' + MINUS + '</sup>', 1]] },
+        { f: 'KNO3', n: 'potassium nitrate', i: [['K<sup>+</sup>', 1], ['NO<sub>3</sub><sup>' + MINUS + '</sup>', 1]] },
+        { f: 'C6H12O6', n: 'glucose', i: [] },
+        { f: 'C12H22O11', n: 'sucrose', i: [] }
+      ];
+      var mos = $('mo-s'), moo = '';
+      SOLS.forEach(function (s, i) { moo += '<option value="' + i + '">' + s.n + ' (' + s.f + ')</option>'; });
+      mos.innerHTML = moo;
+      var MODEDEF = { 1: ['Mass of solute (g)', 'Volume of solution (mL)', '11.7', '500.'], 2: ['Molarity (mol/L)', 'Volume of solution (mL)', '0.154', '500.'], 3: ['Mass of solute (g)', 'Molarity (mol/L)', '25.0', '0.500'] };
+      function moLabels() { var d = MODEDEF[$('mo-m').value]; $('mo-la').textContent = d[0]; $('mo-lb').textContent = d[1]; $('mo-a').value = d[2]; $('mo-b').value = d[3]; molar(); }
+      function molar() {
+        var s = SOLS[+mos.value], p = parse(s.f), mode = $('mo-m').value, a = sf($('mo-a').value), b = sf($('mo-b').value);
+        if (!a || !b || a.v <= 0 || b.v <= 0) { out('mo-out', 'Enter positive numbers in both boxes.', true); return; }
+        var n = Math.min(a.n, b.n), F = subF(s.f), Mm = p.M.toFixed(2), M, h = '', mol, L, g;
+        if (mode === '1') {
+          mol = a.v / p.M; L = b.v / 1000; M = mol / L;
+          h = '<div class="setup">' + fmt(a.v, a.n) + ' g ' + F + ' \u00d7 ' + fr('1 mol', Mm + ' g') + ' = ' + fmt(mol, n) + ' mol</div><div class="setup">' + fmt(b.v, b.n) + ' mL \u00d7 ' + fr('1 L', '1000 mL') + ' = ' + fmt(L, b.n) + ' L</div><div class="setup">M = ' + fr(fmt(mol, n) + ' mol', fmt(L, b.n) + ' L') + ' = <strong>' + fmt(M, n) + ' M</strong></div>';
+        } else if (mode === '2') {
+          M = a.v; L = b.v / 1000; mol = M * L; g = mol * p.M;
+          h = '<div class="setup">' + fmt(b.v, b.n) + ' mL = ' + fmt(L, b.n) + ' L</div><div class="setup">' + fmt(L, b.n) + ' L \u00d7 ' + fr(fmt(M, a.n) + ' mol', '1 L') + ' = ' + fmt(mol, n) + ' mol</div><div class="setup">' + fmt(mol, n) + ' mol \u00d7 ' + fr(Mm + ' g ' + F, '1 mol') + ' = <strong>' + fmt(g, n) + ' g ' + F + '</strong></div><p>Dissolve in some water, then add water to a total volume of ' + fmt(b.v, b.n) + ' mL.</p>';
+        } else {
+          M = b.v; mol = a.v / p.M; L = mol / M;
+          h = '<div class="setup">' + fmt(a.v, a.n) + ' g ' + F + ' \u00d7 ' + fr('1 mol', Mm + ' g') + ' = ' + fmt(mol, n) + ' mol</div><div class="setup">V = ' + fr(fmt(mol, n) + ' mol', fmt(M, b.n) + ' mol/L') + ' = ' + fmt(L, n) + ' L = <strong>' + fmt(L * 1000, n) + ' mL</strong> total solution</div>';
+        }
+        h += s.i.length ? '<p>Ion concentrations: ' + s.i.map(function (x) { return '<strong>' + fmt(M * x[1], n) + ' M</strong> ' + x[0]; }).join(' and ') + ' (multiply by the number of each ion).</p>' : '<p>' + s.n + ' is a nonelectrolyte, so it stays as whole molecules at ' + fmt(M, n) + ' M.</p>';
+        out('mo-out', h, false);
+      }
+      $('mo-m').addEventListener('change', moLabels); mos.addEventListener('change', molar);
+      $('mo-a').addEventListener('input', molar); $('mo-b').addEventListener('input', molar);
+      moLabels();
+
+      /* ---- Dilution ---- */
+      var DIL = { 1: [['Stock molarity M1 (mol/L)', '6.0'], ['Final molarity M2 (mol/L)', '1.0'], ['Final volume V2 (mL)', '500.']], 2: [['Stock molarity M1 (mol/L)', '6.0'], ['Stock volume V1 (mL)', '10.0'], ['Final volume V2 (mL)', '100.']] };
+      function diLabels() { var d = DIL[$('di-m').value]; ['a', 'b', 'c'].forEach(function (k, i) { $('di-l' + k).textContent = d[i][0]; $('di-' + k).value = d[i][1]; }); dilute(); }
+      function dilute() {
+        var mode = $('di-m').value, a = sf($('di-a').value), b = sf($('di-b').value), c = sf($('di-c').value);
+        if (!a || !b || !c || a.v <= 0 || b.v <= 0 || c.v <= 0) { out('di-out', 'Enter positive numbers in all boxes.', true); return; }
+        var n = Math.min(a.n, b.n, c.n), h;
+        if (mode === '1') {
+          if (b.v > a.v) { out('di-out', 'The final molarity cannot be higher than the stock. Dilution only lowers concentration.', true); return; }
+          var V1 = b.v * c.v / a.v;
+          h = '<div class="setup">V<sub>1</sub> = ' + fr('M<sub>2</sub>V<sub>2</sub>', 'M<sub>1</sub>') + ' = ' + fr(fmt(b.v, b.n) + ' M \u00d7 ' + fmt(c.v, c.n) + ' mL', fmt(a.v, a.n) + ' M') + ' = <strong>' + fmt(V1, n) + ' mL</strong></div><p>Measure ' + fmt(V1, n) + ' mL of stock, then add water to reach ' + fmt(c.v, c.n) + ' mL total (about ' + fmt(c.v - V1, n) + ' mL of water).</p>';
+        } else {
+          if (b.v > c.v) { out('di-out', 'The stock volume (V1) cannot be larger than the final volume (V2).', true); return; }
+          var M2 = a.v * b.v / c.v;
+          h = '<div class="setup">M<sub>2</sub> = ' + fr('M<sub>1</sub>V<sub>1</sub>', 'V<sub>2</sub>') + ' = ' + fr(fmt(a.v, a.n) + ' M \u00d7 ' + fmt(b.v, b.n) + ' mL', fmt(c.v, c.n) + ' mL') + ' = <strong>' + fmt(M2, n) + ' M</strong></div><p>Dilution factor: ' + fmt(c.v / b.v, n) + '\u00d7 more dilute.</p>';
+        }
+        out('di-out', h, false);
+      }
+      $('di-m').addEventListener('change', diLabels);
+      ['di-a', 'di-b', 'di-c'].forEach(function (id) { $(id).addEventListener('input', dilute); });
+      diLabels();
+
+      quiz('quiz-mol', [
+        { q: 'What is the molarity of 2.0 mol NaCl in 0.50 L of solution?', o: ['0.25 M', '1.0 M', '2.0 M', '4.0 M'], a: '4.0 M', w: '2.0 mol \u00f7 0.50 L = 4.0 M.' },
+        { q: 'How many moles of glucose are in 250 mL of 0.40 M solution?', o: ['0.10 mol', '0.16 mol', '1.6 mol', '10 mol'], a: '0.10 mol', w: '0.250 L \u00d7 0.40 mol/L = 0.10 mol.' },
+        { q: 'How many grams of NaCl (58.44 g/mol) make 1.00 L of 0.50 M solution?', o: ['5.8 g', '29 g', '58 g', '117 g'], a: '29 g', w: '0.50 mol \u00d7 58.44 g/mol = 29 g.' },
+        { q: 'What is the chloride concentration in 0.20 M CaCl2?', o: ['0.10 M', '0.20 M', '0.40 M', '0.60 M'], a: '0.40 M', w: 'Each CaCl<sub>2</sub> gives 2 Cl<sup>' + MINUS + '</sup>, so 2 \u00d7 0.20 M.' },
+        { q: 'Diluting 10.0 mL of 1.0 M solution to 100.0 mL total gives&hellip;', o: ['0.010 M', '0.10 M', '1.0 M', '10 M'], a: '0.10 M', w: 'M<sub>2</sub> = (1.0 \u00d7 10.0) \u00f7 100.0 = 0.10 M.' },
+        { q: 'How much 6.0 M stock is needed to make 0.50 L of 1.0 M solution?', o: ['8.3 mL', '83 mL', '0.50 L', '3.0 L'], a: '83 mL', w: 'V<sub>1</sub> = (1.0 \u00d7 0.50 L) \u00f7 6.0 = 0.083 L = 83 mL.' }
+      ], []);
+
+      /* ---- Solubility ---- */
+      var CT = { Na: { h: 'Na', q: 1, n: 'sodium' }, K: { h: 'K', q: 1, n: 'potassium' }, NH4: { h: 'NH<sub>4</sub>', q: 1, n: 'ammonium', p: 1 }, Ag: { h: 'Ag', q: 1, n: 'silver' }, Mg: { h: 'Mg', q: 2, n: 'magnesium' }, Ca: { h: 'Ca', q: 2, n: 'calcium' }, Ba: { h: 'Ba', q: 2, n: 'barium' }, Pb: { h: 'Pb', q: 2, n: 'lead(II)' }, Zn: { h: 'Zn', q: 2, n: 'zinc' }, Cu: { h: 'Cu', q: 2, n: 'copper(II)' }, Fe: { h: 'Fe', q: 3, n: 'iron(III)' }, Al: { h: 'Al', q: 3, n: 'aluminum' } };
+      var AN = { Cl: { h: 'Cl', q: 1, n: 'chloride' }, I: { h: 'I', q: 1, n: 'iodide' }, NO3: { h: 'NO<sub>3</sub>', q: 1, n: 'nitrate', p: 1 }, Ac: { h: 'C<sub>2</sub>H<sub>3</sub>O<sub>2</sub>', q: 1, n: 'acetate', p: 1 }, SO4: { h: 'SO<sub>4</sub>', q: 2, n: 'sulfate', p: 1 }, OH: { h: 'OH', q: 1, n: 'hydroxide', p: 1 }, CO3: { h: 'CO<sub>3</sub>', q: 2, n: 'carbonate', p: 1 }, PO4: { h: 'PO<sub>4</sub>', q: 3, n: 'phosphate', p: 1 }, S: { h: 'S', q: 2, n: 'sulfide' } };
+      var G1 = ['Na', 'K', 'NH4'];
+      function sol(c, a) {
+        if (G1.indexOf(c) > -1) { return [1, 'Rule 1: all Na\u207a, K\u207a, and NH\u2084\u207a compounds are soluble.']; }
+        if (a === 'NO3' || a === 'Ac') { return [1, 'Rule 2: nitrates and acetates are soluble.']; }
+        if (a === 'Cl' || a === 'I') { return (c === 'Ag' || c === 'Pb') ? [0, 'Rule 3: chlorides and iodides are soluble except with Ag\u207a and Pb\u00b2\u207a.'] : [1, 'Rule 3: chlorides and iodides are soluble (exceptions are Ag\u207a and Pb\u00b2\u207a).']; }
+        if (a === 'SO4') { return (c === 'Ba' || c === 'Pb') ? [0, 'Rule 4: sulfates are insoluble with Ba\u00b2\u207a and Pb\u00b2\u207a.'] : ((c === 'Ca' || c === 'Ag') ? [2, 'Rule 4: calcium and silver sulfates are only slightly soluble.'] : [1, 'Rule 4: most sulfates are soluble.']); }
+        if (a === 'OH') { return c === 'Ba' ? [1, 'Rule 5: Ba(OH)\u2082 is an exception and is soluble.'] : (c === 'Ca' ? [2, 'Rule 5: Ca(OH)\u2082 is only slightly soluble.'] : [0, 'Rule 5: hydroxides are insoluble except with group 1 and Ba\u00b2\u207a.']); }
+        if (a === 'S') { return (c === 'Mg' || c === 'Ca' || c === 'Ba') ? [1, 'Rule 6: group 2 sulfides are treated as soluble.'] : [0, 'Rule 6: sulfides are insoluble except with group 1, NH\u2084\u207a, and group 2.']; }
+        return [0, 'Rule 6: carbonates and phosphates are insoluble except with Na\u207a, K\u207a, and NH\u2084\u207a.'];
+      }
+      function pt(x, n) { var s = x.h; if (n > 1) { if (x.p) { s = '(' + s + ')'; } s += '<sub>' + n + '</sub>'; } return s; }
+      function fml(c, a) { var C = CT[c], A = AN[a], g = gcd(C.q, A.q), nc = A.q / g, na = C.q / g; return { h: pt(C, nc) + pt(A, na), nc: nc, na: na, name: C.n + ' ' + A.n }; }
+      var STATE = ['insoluble', 'soluble', 'slightly soluble'];
+      var spc = $('sp-c'), spa = $('sp-a'), o1 = '', o2 = '';
+      Object.keys(CT).forEach(function (k) { o1 += '<option value="' + k + '">' + plainH(CT[k].h) + (CT[k].q > 1 ? ' ' + CT[k].q : '') + '+ (' + CT[k].n + ')</option>'; });
+      Object.keys(AN).forEach(function (k) { o2 += '<option value="' + k + '">' + plainH(AN[k].h) + (AN[k].q > 1 ? ' ' + AN[k].q : '') + MINUS + ' (' + AN[k].n + ')</option>'; });
+      spc.innerHTML = o1; spa.innerHTML = o2; spc.value = 'Ag'; spa.value = 'Cl';
+      function predict() {
+        var c = spc.value, a = spa.value, r = sol(c, a), f = fml(c, a);
+        out('sp-out', '<p class="big">' + f.h + '</p><p>' + f.name + ': <strong>' + STATE[r[0]] + '</strong></p><p>' + r[1] + '</p>' + (r[0] !== 1 ? '<p>In solution this would appear as a solid, ' + f.h + '(s).</p>' : ''), false);
+      }
+      spc.addEventListener('change', predict); spa.addEventListener('change', predict); predict();
+      var gh = '<tr><th scope="col">Cation</th>', gb = '';
+      Object.keys(AN).forEach(function (a) { gh += '<th scope="col">' + AN[a].h + chg(-AN[a].q) + '</th>'; });
+      $('gr-head').innerHTML = gh + '</tr>';
+      Object.keys(CT).forEach(function (c) {
+        gb += '<tr><th scope="row">' + CT[c].h + chg(CT[c].q) + '</th>';
+        Object.keys(AN).forEach(function (a) { var r = sol(c, a)[0]; gb += '<td class="gtd"><button type="button" class="gb ' + (r === 1 ? 'gs' : (r === 0 ? 'gi' : 'gm')) + '" data-c="' + c + '" data-a="' + a + '" aria-label="' + CT[c].n + ' ' + AN[a].n + ': ' + STATE[r] + '">' + (r === 1 ? 'S' : (r === 0 ? 'I' : '~')) + '</button></td>'; });
+        gb += '</tr>';
+      });
+      $('gr-body').innerHTML = gb;
+      $('gr-body').addEventListener('click', function (e) { var b = e.target.closest('.gb'); if (b) { spc.value = b.getAttribute('data-c'); spa.value = b.getAttribute('data-a'); predict(); } });
+
+      /* ---- Precipitation mixer ---- */
+      var SALTS = [['Na', 'Cl'], ['Ag', 'NO3'], ['Ba', 'Cl'], ['Na', 'SO4'], ['Ca', 'Cl'], ['Na', 'CO3'], ['Pb', 'NO3'], ['K', 'I'], ['Na', 'PO4'], ['Cu', 'SO4'], ['Na', 'OH'], ['Fe', 'Cl'], ['Mg', 'SO4'], ['Zn', 'Cl'], ['Na', 'S'], ['K', 'NO3']];
+      var PCOL = { CuOH: '#7fb6e8', FeOH: '#b5651d', PbI: '#f2d43d', AgI: '#f0e68c', AgPO4: '#e6d84e', AgS: '#2b2b2b', PbS: '#2b2b2b', CuS: '#2b2b2b', CuCO3: '#7fb8a8', AgCO3: '#e8e3b0', FeCO3: '#b5651d', FePO4: '#e8d9a0' };
+      var mxa = $('mx-a'), mxb = $('mx-b'), mo = '';
+      SALTS.forEach(function (s, i) { var f = fml(s[0], s[1]); mo += '<option value="' + i + '">' + plainH(f.h) + ' (' + f.name + ')</option>'; });
+      mxa.innerHTML = mo; mxb.innerHTML = mo; mxa.value = '1'; mxb.value = '0';
+      function tube(dx, col, ppt, lab) {
+        var s = '<g transform="translate(' + dx + ',0)"><path d="M22,60 H58 V135 a18,18 0 0 1 -36,0 Z" fill="' + col + '"/>';
+        if (ppt) { s += '<ellipse cx="40" cy="148" rx="14" ry="6" fill="' + ppt + '" stroke="#9aa8b3" stroke-width=".6"/><circle cx="34" cy="125" r="2" fill="' + ppt + '"/><circle cx="46" cy="112" r="2" fill="' + ppt + '"/><circle cx="38" cy="98" r="2" fill="' + ppt + '"/>'; }
+        return s + '<path d="M20,20 V135 a20,20 0 0 0 40,0 V20" fill="none" stroke="#6f8796" stroke-width="2.5"/><text x="40" y="184" font-size="11" text-anchor="middle" fill="#526575">' + lab + '</text></g>';
+      }
+      function mix() {
+        var A = SALTS[+mxa.value], B = SALTS[+mxb.value], fa = fml(A[0], A[1]), fb = fml(B[0], B[1]), clear = '#e9f2f6';
+        if (A[0] === B[0] && A[1] === B[1]) { out('mx-out', 'These are the same compound, so nothing new can form. Choose two different solutions.', true); return; }
+        var P1 = [A[0], B[1]], P2 = [B[0], A[1]], r1 = A[0] === B[0] ? [1, ''] : sol(P1[0], P1[1]), r2 = B[0] === A[0] ? [1, ''] : sol(P2[0], P2[1]);
+        var h = '<p>' + fa.h + '(aq) + ' + fb.h + '(aq) &rarr; ?</p>', ppt = null, pName = '';
+        function line(P, r) { var f = fml(P[0], P[1]); return '<p>' + f.h + ': <strong>' + STATE[r[0]] + '</strong>. ' + r[1] + '</p>'; }
+        if (A[0] !== B[0] && A[1] !== B[1]) { h += line(P1, r1) + line(P2, r2); }
+        var hit = null;
+        if (A[0] !== B[0] && A[1] !== B[1]) { if (r1[0] !== 1) { hit = P1; } else if (r2[0] !== 1) { hit = P2; } }
+        if (hit) {
+          var fp = fml(hit[0], hit[1]), isSlight = sol(hit[0], hit[1])[0] === 2, other = (hit === P1) ? [B[0], A[1]] : [A[0], B[1]];
+          ppt = PCOL[hit[0] + hit[1]] || '#f7f7f2';
+          h += '<p><strong>' + (isSlight ? 'Slightly soluble: a faint precipitate may appear.' : 'Precipitate forms!') + '</strong> ' + fp.name + ' ' + fp.h + '(s)</p><p class="setup">Net ionic: ' + (fp.nc > 1 ? fp.nc : '') + CT[hit[0]].h + chg(CT[hit[0]].q) + '(aq) + ' + (fp.na > 1 ? fp.na : '') + AN[hit[1]].h + chg(-AN[hit[1]].q) + '(aq) \u2192 ' + fp.h + '(s)</p><p>Spectator ions: ' + CT[other[0]].h + chg(CT[other[0]].q) + ' and ' + AN[other[1]].h + chg(-AN[other[1]].q) + ' stay dissolved.</p>';
+        } else { h += '<p><strong>No precipitate.</strong> ' + (A[0] === B[0] || A[1] === B[1] ? 'The solutions share an ion, so swapping partners gives nothing new. ' : 'Both possible products are soluble. ') + 'All ions stay dissolved (no net reaction).</p>'; }
+        out('mx-out', h, false);
+        $('mx-svg').innerHTML = tube(0, clear, null, 'Solution 1') + tube(100, clear, null, 'Solution 2') + tube(200, clear, ppt, 'Mixed');
+      }
+      $('mx-go').addEventListener('click', mix); mxa.addEventListener('change', mix); mxb.addEventListener('change', mix); mix();
+
+      quiz('quiz-sol', [
+        { q: 'Na<sub>2</sub>CO<sub>3</sub>', a: 'Soluble', w: 'Rule 1: sodium compounds are soluble.' },
+        { q: 'AgCl', a: 'Insoluble', w: 'Rule 3: silver is an exception for chlorides.' },
+        { q: 'Pb(NO<sub>3</sub>)<sub>2</sub>', a: 'Soluble', w: 'Rule 2: nitrates are soluble.' },
+        { q: 'BaSO<sub>4</sub>', a: 'Insoluble', w: 'Rule 4: barium is an exception for sulfates (used as an X-ray contrast agent).' },
+        { q: 'Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>', a: 'Insoluble', w: 'Rule 6: phosphates are insoluble (this is in bone).' },
+        { q: 'KOH', a: 'Soluble', w: 'Rule 1: potassium compounds are soluble.' },
+        { q: 'Fe(OH)<sub>3</sub>', a: 'Insoluble', w: 'Rule 5: hydroxides are insoluble except with group 1 and Ba<sup>2+</sup>.' },
+        { q: 'NH<sub>4</sub>Cl', a: 'Soluble', w: 'Rule 1: ammonium compounds are soluble.' }
+      ], ['Soluble', 'Insoluble']);
+
+      quiz('quiz-ppt', [
+        { q: 'Mixing AgNO<sub>3</sub>(aq) and NaCl(aq) forms&hellip;', o: ['AgCl(s)', 'NaNO3(s)', 'No precipitate'], a: 'AgCl(s)', w: 'AgCl is insoluble; NaNO<sub>3</sub> stays dissolved.' },
+        { q: 'Mixing KNO<sub>3</sub>(aq) and NaCl(aq) forms&hellip;', o: ['KCl(s)', 'NaNO3(s)', 'No precipitate'], a: 'No precipitate', w: 'KCl and NaNO<sub>3</sub> are both soluble.' },
+        { q: 'Mixing BaCl<sub>2</sub>(aq) and Na<sub>2</sub>SO<sub>4</sub>(aq) forms&hellip;', o: ['BaSO4(s)', 'NaCl(s)', 'No precipitate'], a: 'BaSO4(s)', w: 'Barium sulfate is an exception to the sulfate rule.' },
+        { q: 'In AgNO<sub>3</sub> + NaCl, the spectator ions are&hellip;', o: ['Ag+ and Cl-', 'Na+ and NO3-', 'Ag+ and Na+'], a: 'Na+ and NO3-', w: 'They stay dissolved and do not change.' },
+        { q: 'The net ionic equation for the Ag/Cl reaction is&hellip;', o: ['Ag+ + Cl- -> AgCl(s)', 'NaCl + AgNO3 -> AgCl + NaNO3', 'Na+ + NO3- -> NaNO3'], a: 'Ag+ + Cl- -> AgCl(s)', w: 'Only the ions that form the solid appear.' }
+      ], []);
+
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
