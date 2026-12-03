@@ -1,93 +1,383 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Human Biology: Organization of Life</title>
-<style>
-:root{--p:#1e5aa8;--a:#2a9d8f;--bg:#f4f7fb;--ok:#2e8b57;--bad:#c0392b}
-*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);margin:0;color:#223}
-header{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;padding:28px 20px;text-align:center}
-nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 6px #0002;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;z-index:9}
-nav a{padding:6px 12px;border-radius:16px;text-decoration:none;color:var(--p);font-size:14px}nav a:hover{background:#e3edf9}
-main{max-width:900px;margin:auto;padding:16px}section{background:#fff;border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 2px 8px #0001}
-h2{color:var(--p);border-bottom:3px solid var(--a);padding-bottom:6px}
-.obj{background:#e8f6f4;border-left:5px solid var(--a);padding:10px 16px;border-radius:6px}
-button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:3px;font-size:14px}button:hover{opacity:.85}
-.card{perspective:700px;display:inline-block;margin:6px}.card div{width:200px;height:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border-radius:10px;cursor:pointer;background:var(--p);color:#fff;font-size:14px;transition:.3s}
-.card.f div{background:var(--a)}
-.lvl{display:inline-block;padding:10px 14px;margin:4px;border-radius:8px;background:#dce8f7;cursor:pointer;border:2px solid transparent}
-.lvl.sel{border-color:var(--p)}.slot{display:flex;align-items:center;gap:8px;margin:5px 0}.slot span{width:30px;font-weight:bold}
-.slot select{flex:1;padding:6px}.ok{color:var(--ok);font-weight:bold}.bad{color:var(--bad);font-weight:bold}
-.q{margin:14px 0;padding:10px;border:1px solid #dde;border-radius:8px}.q label{display:block;padding:3px;cursor:pointer}
-.tab{display:none}.tab.on{display:block;background:#f1f6fc;padding:12px;border-radius:8px}
-details{margin:6px 0;background:#f1f6fc;padding:8px 12px;border-radius:8px}summary{cursor:pointer;font-weight:600}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid #cdd;padding:6px;font-size:14px}th{background:#e3edf9}
-.bar{height:12px;background:#dde;border-radius:6px}.bar i{display:block;height:100%;width:0;background:var(--a);border-radius:6px;transition:.4s}
-.drag{display:inline-block;padding:6px 12px;margin:4px;background:#fff3cd;border-radius:8px;cursor:grab}.zone{min-height:60px;border:2px dashed var(--a);border-radius:8px;padding:6px;margin:6px 0}
-</style></head><body>
-<header><h1>🧬 Organization of Life</h1><p>Human Biology · Interactive Study Page</p></header>
-<nav><a href="#obj">Objectives</a><a href="#life">Life</a><a href="#levels">Levels</a><a href="#water">Water</a><a href="#bonds">Bonds</a><a href="#macro">Molecules</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a></nav>
-<main>
-<section id="obj"><h2>Learning Objectives</h2><div class="obj"><ul><li>Recognize levels of organization</li><li>Define types of chemical bonds</li><li>Describe major organic molecules</li></ul></div>
-<p>Study progress</p><div class="bar"><i id="prog"></i></div><p><small>Complete each activity (✔) to fill the bar.</small></p></section>
+  <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Select Safety Equipment?</h2>
+      <span class="criterion">Skill • Identify and select safety equipment</span>
+      <p class="section-intro">Know where the eyewash, shower, extinguisher, fire alarm, exits, first-aid kit, and spill kit are <em>before</em> you start work.</p>
 
-<section id="life"><h2>1. Characteristics of Life</h2><p>Click each trait to reveal a human example.</p>
-<div id="traits"></div><div id="traitout" class="obj" style="margin-top:10px">Pick a trait…</div></section>
+      <div class="table-wrapper" role="region" aria-label="Emergency equipment" tabindex="0">
+        <table aria-label="Emergency equipment and key facts">
+          <thead><tr><th scope="col">Equipment</th><th scope="col">Use it for</th><th scope="col">Key facts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Eyewash</th><td>Chemicals in the eyes</td><td>Flush 15 minutes, holding the eyelids open. Reachable within about 10 seconds; tepid water; tested weekly.</td></tr>
+            <tr><th scope="row">Safety shower</th><td>Chemical on the body or clothing</td><td>Remove contaminated clothing and flush for 15 minutes. Do not walk away early.</td></tr>
+            <tr><th scope="row">Fire extinguisher</th><td>Small fires you can safely fight</td><td>PASS: Pull, Aim, Squeeze, Sweep. Alert others and know your exit first.</td></tr>
+            <tr><th scope="row">Fire blanket</th><td>Smothering small fires, wrapping a burning person</td><td>Know where it is kept.</td></tr>
+            <tr><th scope="row">Spill kit</th><td>Small, known chemical spills</td><td>Absorbents and neutralizers; wear the right PPE.</td></tr>
+            <tr><th scope="row">Fume hood</th><td>Volatile, toxic, or odorous chemicals</td><td>Keep the sash at the marked height; work 6 inches inside; do not store clutter in it.</td></tr>
+            <tr><th scope="row">Sharps / broken glass box</th><td>Needles, blades / clean broken glass</td><td>Never use ordinary trash.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-<section id="levels"><h2>2. Levels of Biological Organization</h2>
-<p>Smallest to largest: Atom → Molecule → Macromolecule → Organelle → Cell → Tissue → Organ → Organ system → Organism → Population → Community → Ecosystem → Biosphere.</p>
-<h3>Activity A: Order the levels</h3><div id="order"></div><button onclick="checkOrder()">Check</button><button onclick="shuffleOrder()">Reshuffle</button> <span id="orderout"></span>
-<h3>Activity B: Sort examples</h3><p>Drag each item into the correct level.</p><div id="pool"></div><div id="zones"></div><button onclick="checkSort()">Check</button> <span id="sortout"></span></section>
+      <div class="table-wrapper" role="region" aria-label="Extinguisher classes" tabindex="0" style="margin-top:20px">
+        <table aria-label="Fire extinguisher classes">
+          <thead><tr><th scope="col">Class</th><th scope="col">Fuel</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>Ordinary combustibles</td><td>Paper, wood, cloth</td></tr>
+            <tr><th scope="row">B</th><td>Flammable liquids and gases</td><td>Solvents, oil</td></tr>
+            <tr><th scope="row">C</th><td>Energized electrical equipment</td><td>Hot plate, wiring (never use water)</td></tr>
+            <tr><th scope="row">D</th><td>Combustible metals</td><td>Magnesium, sodium</td></tr>
+            <tr><th scope="row">K</th><td>Cooking oils and fats</td><td>Kitchen fryers</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-<section id="water"><h2>3. Water: The Molecule of Life</h2>
-<p>Water is <b>polar</b>: oxygen is slightly negative, hydrogens slightly positive, so molecules form hydrogen bonds. Click a property:</p>
-<button onclick="tab('w1')">Cohesion</button><button onclick="tab('w2')">Solvent</button><button onclick="tab('w3')">Heat capacity</button><button onclick="tab('w4')">Ice floats</button>
-<div class="tab" id="w1">Hydrogen bonds hold water together. Helps surface tension and moving water in plants. In humans: tears, fluid films in lungs.</div>
-<div class="tab" id="w2">Polar and ionic substances dissolve (hydrophilic); oils don't (hydrophobic). Blood plasma carries ions, glucose, and gases.</div>
-<div class="tab" id="w3">Water absorbs lots of heat with small temperature change, stabilizing body temperature; sweat cools by evaporation.</div>
-<div class="tab" id="w4">Ice is less dense because hydrogen bonds form an open lattice, so lakes freeze from the top and life persists below.</div></section>
+      <div class="tool" aria-labelledby="q1h"><h3 id="q1h">Quick Check 1: Pick the Equipment</h3><div id="quiz-equip"></div></div>
+    </section>
 
-<section id="bonds"><h2>4. Chemical Bonds</h2>
-<table><tr><th>Bond</th><th>Electron behavior</th><th>Strength</th><th>Example</th></tr>
-<tr><td>Ionic</td><td>Electrons transferred; ions attract</td><td>Strong (weak in water)</td><td>Na⁺Cl⁻</td></tr>
-<tr><td>Nonpolar covalent</td><td>Electrons shared equally</td><td>Strong</td><td>O₂, C–H</td></tr>
-<tr><td>Polar covalent</td><td>Electrons shared unequally</td><td>Strong</td><td>H₂O, O–H</td></tr>
-<tr><td>Hydrogen</td><td>Attraction between δ⁺H and δ⁻ atom (O, N)</td><td>Weak, but many</td><td>Between water molecules; DNA base pairs</td></tr></table>
-<h3>Activity: Classify the bond</h3><div id="bondq"></div></section>
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Follow Correct Procedures and Read Labels?</h2>
+      <span class="criterion">Skill • Correct lab procedures and chemical safety guidelines</span>
+      <p class="section-intro">Safe work follows the same order every time: read, protect, work carefully, clean up, and report.</p>
 
-<section id="macro"><h2>5. Major Organic Molecules</h2><p>Organic molecules contain carbon. Monomers join by <b>dehydration synthesis</b> and are split by <b>hydrolysis</b>.</p>
-<div id="macrobtns"></div><div id="macroout" class="obj" style="margin-top:10px">Select a molecule class…</div>
-<h3>Activity: Build a polymer</h3><p>Click to add monomers (water is released each time).</p><button onclick="addM()">+ Add monomer</button><button onclick="hyd()">Hydrolysis</button><button onclick="chain=1;drawChain()">Reset</button>
-<div id="chain" style="font-size:22px;margin:8px 0"></div><div id="chainmsg"></div></section>
+      <div class="tool" style="margin-top:0" aria-labelledby="t2h">
+        <h3 id="t2h">Interactive: Put the Steps in Order</h3>
+        <p class="tool-desc">Pick a situation, then click the steps in the correct order.</p>
+        <div class="field-row"><div class="field"><label for="sq-s">Situation</label><select id="sq-s"></select></div><button class="btn secondary" type="button" id="sq-r">Restart</button></div>
+        <div class="seq">
+          <div><p><strong>Steps (click the next one)</strong></p><div id="sq-pool"></div></div>
+          <div><p><strong>Your order</strong></p><ol id="sq-done"></ol></div>
+        </div>
+        <div class="output" id="sq-out" aria-live="polite"></div>
+      </div>
 
-<section id="cards"><h2>6. Flashcards</h2><p>Click to flip.</p><div id="cardbox"></div></section>
+      <div class="table-wrapper" role="region" aria-label="Lab rules" tabindex="0" style="margin-top:22px">
+        <table aria-label="Safe lab habits">
+          <thead><tr><th scope="col">Do</th><th scope="col">Don&rsquo;t</th></tr></thead>
+          <tbody>
+            <tr><td>Read the procedure and SDS before starting</td><td>Eat, drink, chew gum, or apply cosmetics in the lab</td></tr>
+            <tr><td>Label every container (name, concentration, date, hazards)</td><td>Taste chemicals or smell them directly (waft gently if told to)</td></tr>
+            <tr><td>Add acid to water, slowly, with stirring</td><td>Pipette by mouth</td></tr>
+            <tr><td>Point test tubes away from people when heating</td><td>Work alone or leave a reaction unattended</td></tr>
+            <tr><td>Wash hands before leaving the lab</td><td>Return unused chemicals to the stock bottle</td></tr>
+            <tr><td>Report every spill, injury, or broken equipment</td><td>Pour chemicals down the drain unless the procedure says it is allowed</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-<section id="quiz"><h2>7. Check Your Understanding</h2><div id="qs"></div><button onclick="grade()">Submit quiz</button> <b id="score"></b></section>
-<section><h2>Study Tips</h2><details><summary>Mnemonics</summary>Carbs = C, H, O (1:2:1). Lipids = “fats hate water.” Proteins = N-containing amino acids. Nucleic acids = only ones with phosphorus backbone.</details>
-<details><summary>Common mistakes</summary>Hydrogen bonds are not bonds <i>within</i> a water molecule; those are covalent. Cell is the smallest unit of life, not the atom.</details></section>
-</main>
-<script>
-const $=id=>document.getElementById(id);let done=new Set();function mark(k){done.add(k);$('prog').style.width=done.size/6*100+'%'}
-const traits={Order:'Cells, tissues, organs arranged in a structured way.',Metabolism:'Digesting food and making ATP.',Homeostasis:'Maintaining ~37°C body temperature and blood glucose.',Growth:'Cell division increases cell number; cells enlarge.',Reproduction:'Gametes pass DNA to offspring.',Response:'Pupils constrict in bright light.',Evolution:'Populations adapt over generations (e.g., lactase persistence).',Energy:'Use of energy from food to do work.'};
-Object.keys(traits).forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('traitout').innerHTML='<b>'+t+':</b> '+traits[t];mark('life')};$('traits').appendChild(b)});
-const L=['Atom','Molecule','Organelle','Cell','Tissue','Organ','Organ system','Organism','Population','Community','Ecosystem','Biosphere'];
-function shuffle(a){return a.map(x=>[Math.random(),x]).sort().map(x=>x[1])}
-let cur=[];function shuffleOrder(){cur=shuffle(L);$('order').innerHTML='';cur.forEach((_,i)=>{let d=document.createElement('div');d.className='slot';d.innerHTML='<span>'+(i+1)+'</span><select>'+['—',...L].map(l=>'<option>'+l+'</option>').join('')+'</select>';$('order').appendChild(d)});$('orderout').textContent=''}shuffleOrder();
-function checkOrder(){let s=[...document.querySelectorAll('#order select')],n=0;s.forEach((e,i)=>{let ok=e.value==L[i];e.style.background=ok?'#d4f5df':'#f9d6d2';n+=ok});$('orderout').innerHTML=n==12?'<span class=ok>Perfect!</span>':'<span class=bad>'+n+'/12 correct</span>';if(n==12)mark('order')}
-const items={'Oxygen':'Atom','Water':'Molecule','Mitochondrion':'Organelle','Neuron':'Cell','Muscle tissue':'Tissue','Heart':'Organ','Digestive system':'Organ system','You':'Organism'};
-const zl=['Atom','Molecule','Organelle','Cell','Tissue','Organ','Organ system','Organism'];
-shuffle(Object.keys(items)).forEach(k=>{let d=document.createElement('div');d.className='drag';d.draggable=true;d.id='d'+k.replace(/ /g,'');d.textContent=k;d.ondragstart=e=>e.dataTransfer.setData('t',d.id);$('pool').appendChild(d)});
-zl.forEach(z=>{let d=document.createElement('div');d.innerHTML='<b>'+z+'</b><div class="zone" data-z="'+z+'"></div>';$('zones').appendChild(d);let zn=d.querySelector('.zone');zn.ondragover=e=>e.preventDefault();zn.ondrop=e=>{e.preventDefault();zn.appendChild($(e.dataTransfer.getData('t')))}});
-function checkSort(){let n=0;document.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.drag').forEach(d=>{let ok=items[d.textContent]==z.dataset.z;d.style.background=ok?'#d4f5df':'#f9d6d2';n+=ok}));$('sortout').innerHTML=n==8?'<span class=ok>All correct!</span>':'<span class=bad>'+n+'/8 correct</span>';if(n==8)mark('sort')}
-function tab(i){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$(i).classList.add('on');mark('water')}
-const bq=[['NaCl in a crystal','Ionic'],['Two water molecules attracting','Hydrogen'],['O=O in oxygen gas','Nonpolar covalent'],['O–H inside water','Polar covalent'],['Base pairing A–T in DNA','Hydrogen']];
-const bo=['Ionic','Nonpolar covalent','Polar covalent','Hydrogen'];
-bq.forEach((q,i)=>{let d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b><br>'+bo.map(o=>'<button onclick="bAns('+i+',\''+o+'\',this)">'+o+'</button>').join('')+'<span id="b'+i+'"></span>';$('bondq').appendChild(d)});
-let bc=new Set();function bAns(i,o,b){let ok=o==bq[i][1];$('b'+i).innerHTML=ok?' <span class=ok>✔ Correct</span>':' <span class=bad>✘ Try again</span>';if(ok){bc.add(i);if(bc.size==bq.length)mark('bonds')}}
-const M={Carbohydrates:'Elements C,H,O. Monomer: monosaccharide (glucose). Polymers: starch, glycogen (storage), cellulose (fiber). Function: quick energy.',Lipids:'C,H,O mostly; hydrophobic. Triglycerides (energy, insulation), phospholipids (cell membrane), steroids (cholesterol, hormones). Not true polymers.',Proteins:'Monomer: amino acid (20 types) joined by peptide bonds. Enzymes, transport, antibodies, structure. Shape determines function; heat or pH change can denature.',"Nucleic acids":'Monomer: nucleotide (sugar, phosphate, base). DNA stores genetic information; RNA helps make proteins. ATP is a nucleotide-based energy carrier.'};
-Object.keys(M).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{$('macroout').innerHTML='<b>'+k+'</b><br>'+M[k];mark('macro')};$('macrobtns').appendChild(b)});
-let chain=1;function drawChain(){$('chain').textContent=Array(chain).fill('⬢').join('–');$('chainmsg').textContent='Length: '+chain+' | Water released: '+(chain-1)}drawChain();
-function addM(){if(chain<10)chain++;drawChain()}function hyd(){if(chain>1)chain--;drawChain();$('chainmsg').textContent+=' (hydrolysis adds water to split a bond)'}
-const cards=[['Homeostasis','Maintaining stable internal conditions'],['Polar covalent','Unequal electron sharing'],['Hydrogen bond','Weak attraction involving δ⁺ H'],['Hydrophilic','Water-loving'],['Dehydration synthesis','Joining monomers, releasing water'],['Hydrolysis','Splitting with water'],['Peptide bond','Links amino acids'],['Phospholipid','Membrane lipid with polar head and nonpolar tails'],['Nucleotide','Monomer of DNA/RNA'],['Tissue','Group of similar cells working together']];
-cards.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div>'+c[0]+'</div>';let f=0;d.onclick=()=>{f=!f;d.firstChild.textContent=f?c[1]:c[0];d.classList.toggle('f',f);mark('cards')};$('cardbox').appendChild(d)});
-const Q=[['Which is the smallest unit of life?',['Atom','Cell','Organ'],1],['Bond formed by electron transfer?',['Ionic','Covalent','Hydrogen'],0],['Which property lets water stabilize body temperature?',['Low density','High heat capacity','Nonpolarity'],1],['Peptide bonds join…',['Amino acids','Nucleotides','Glucose'],0],['Main lipid in cell membranes?',['Phospholipid','Starch','Glycogen'],0],['Hydrolysis…',['Releases water','Uses water to break bonds','Builds polymers'],1],['Tissues combine to form…',['Cells','Organs','Populations'],1],['Which molecule stores genetic information?',['DNA','Cellulose','Cholesterol'],0]];
-Q.forEach((q,i)=>{let d=document.createElement('div');d.className='q';d.innerHTML='<b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type=radio name=q'+i+' value='+j+'> '+o+'</label>').join('');$('qs').appendChild(d)});
-function grade(){let n=0;Q.forEach((q,i)=>{let s=document.querySelector('input[name=q'+i+']:checked');if(s&&+s.value==q[2])n++});$('score').textContent='Score: '+n+'/'+Q.length;if(n>=6)mark('quiz')}
-</script></body></html>
+      <div class="tool" aria-labelledby="q2h"><h3 id="q2h">Quick Check 2: Storage and Waste</h3><div id="quiz-store"></div></div>
+
+      <div class="tool" aria-labelledby="t3h">
+        <h3 id="t3h">Interactive: GHS Pictogram Explorer</h3>
+        <p class="tool-desc">The Globally Harmonized System (GHS) puts hazard pictograms on labels. Select one to learn what it means.</p>
+        <div class="pg-grid" id="pg-grid" role="group" aria-label="GHS pictograms"></div>
+        <div class="output" id="pg-out" aria-live="polite">Select a pictogram.</div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">Parts of a Hazard Label</h2>
+          <ul>
+            <li><strong>Product identifier:</strong> the chemical name.</li>
+            <li><strong>Signal word:</strong> <em>Danger</em> (more severe) or <em>Warning</em>.</li>
+            <li><strong>Pictograms:</strong> the red-bordered diamonds.</li>
+            <li><strong>Hazard statements:</strong> what the hazards are.</li>
+            <li><strong>Precautionary statements:</strong> how to prevent or respond.</li>
+            <li><strong>Supplier information:</strong> name, address, phone.</li>
+          </ul></section>
+        <section class="box" aria-labelledby="h3b"><h2 id="h3b">The 16-Section SDS</h2>
+          <p>1 Identification &bull; 2 Hazard identification &bull; 3 Composition &bull; 4 First-aid &bull; 5 Fire-fighting &bull; 6 Accidental release &bull; 7 Handling &amp; storage &bull; 8 Exposure controls / PPE &bull; 9 Physical &amp; chemical properties &bull; 10 Stability &amp; reactivity &bull; 11 Toxicology &bull; 12 Ecology &bull; 13 Disposal &bull; 14 Transport &bull; 15 Regulatory &bull; 16 Other information.</p></section>
+      </div>
+
+      <div class="tool" aria-labelledby="q3h"><h3 id="q3h">Quick Check 3: Where Is It in the SDS?</h3><div id="quiz-sds"></div></div>
+
+      <div class="tool" aria-labelledby="t4h">
+        <h3 id="t4h">Interactive: NFPA 704 Diamond Builder</h3>
+        <p class="tool-desc">The NFPA 704 diamond (used on buildings and storage areas for emergency responders) rates <strong>health (blue)</strong>, <strong>flammability (red)</strong>, and <strong>instability (yellow)</strong> from 0 (least) to 4 (most). The white area shows special hazards. Always confirm ratings on the SDS.</p>
+        <div class="field-row">
+          <div class="field" style="max-width:150px"><label for="nf-h">Health</label><select id="nf-h"></select></div>
+          <div class="field" style="max-width:150px"><label for="nf-f">Flammability</label><select id="nf-f"></select></div>
+          <div class="field" style="max-width:150px"><label for="nf-i">Instability</label><select id="nf-i"></select></div>
+          <div class="field" style="max-width:220px"><label for="nf-s">Special</label><select id="nf-s"><option value="">None</option><option value="W">W: reacts with water</option><option value="OX">OX: oxidizer</option></select></div>
+        </div>
+        <div class="split"><div class="output" id="nf-out" aria-live="polite"></div><svg id="nf-svg" viewBox="0 0 200 200" role="img" aria-label="NFPA 704 diamond"></svg></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="guide-section" aria-labelledby="s4">
+      <h2 class="section-title" id="s4"><span class="section-number" aria-hidden="true">04</span>Can I Locate Regulatory Guidelines?</h2>
+      <span class="criterion">Skill • Locate regulatory guidelines</span>
+      <p class="section-intro">Safety rules come from law (OSHA, EPA, DOT), consensus standards (ANSI, NFPA), and your institution&rsquo;s Chemical Hygiene Plan. Use the finder to see which applies.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t5h">
+        <h3 id="t5h">Interactive: Regulation Finder</h3>
+        <p class="tool-desc">Choose a safety topic to see who sets the rule and where to look.</p>
+        <div class="field-row"><div class="field" style="max-width:520px"><label for="rg-s">Topic</label><select id="rg-s"></select></div></div>
+        <div class="output" id="rg-out" aria-live="polite"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c4"><h2 id="c4">Hierarchy of Controls</h2>
+          <ol>
+            <li><strong>Eliminate</strong> the hazard.</li>
+            <li><strong>Substitute</strong> something safer.</li>
+            <li><strong>Engineering controls</strong> (fume hood, shields).</li>
+            <li><strong>Administrative controls</strong> (procedures, training).</li>
+            <li><strong>PPE</strong>, the last line of defense.</li>
+          </ol></section>
+        <section class="box health-box" aria-labelledby="h4b"><h2 id="h4b">Primary Sources</h2>
+          <ul>
+            <li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450" target="_blank" rel="noopener">OSHA Laboratory Standard, 29 CFR 1910.1450</a></li>
+            <li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200" target="_blank" rel="noopener">OSHA Hazard Communication, 29 CFR 1910.1200</a></li>
+            <li><a href="https://www.osha.gov/Publications/OSHA3514.html" target="_blank" rel="noopener">OSHA guide to Safety Data Sheets</a></li>
+            <li>ANSI/ISEA Z358.1 (eyewash and showers), NFPA 704 and NFPA 45, and your institution&rsquo;s Chemical Hygiene Plan.</li>
+          </ul></section>
+      </div>
+
+      <div class="tool" aria-labelledby="q4h"><h3 id="q4h">Quick Check 4: Regulations</h3><div id="quiz-reg"></div></div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Wearing safety glasses when splash goggles are needed, or putting goggles on after starting.</li>
+        <li>Using thin disposable gloves around heat, where they can melt onto the skin.</li>
+        <li>Adding water to concentrated acid instead of acid to water.</li>
+        <li>Leaving the eyewash early. A full <strong>15-minute</strong> flush is needed.</li>
+        <li>Using water on an electrical or metal fire, or the wrong extinguisher class.</li>
+        <li>Skipping the SDS and assuming a chemical is safe because it is familiar.</li>
+        <li>Storing acids with bases, or oxidizers with flammables.</li>
+        <li>Putting broken glass or sharps in the regular trash, or leaving a spill unreported.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can identify the correct PPE for a lab task, including when goggles, a face shield, or an apron is needed.</span></label>
+      <label class="item"><input type="checkbox"><span>I know why a fume hood comes before a respirator.</span></label>
+      <label class="item"><input type="checkbox"><span>I can choose the right emergency equipment (eyewash, shower, extinguisher class, spill kit).</span></label>
+      <label class="item"><input type="checkbox"><span>I can describe the steps for an eye splash, a chemical spill, and diluting acid.</span></label>
+      <label class="item"><input type="checkbox"><span>I can read a hazard label and identify GHS pictograms.</span></label>
+      <label class="item"><input type="checkbox"><span>I can find information in the right SDS section and interpret an NFPA 704 diamond.</span></label>
+      <label class="item"><input type="checkbox"><span>I can name where key safety requirements come from (OSHA standards, ANSI, NFPA, EPA).</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Laboratory Safety Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger<br>Always follow your instructor&rsquo;s and institution&rsquo;s safety rules.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      function out(id, html, err) { var el = $(id); el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+      function opt(arr, fn) { var h = ''; arr.forEach(function (x, i) { h += '<option value="' + i + '">' + fn(x, i) + '</option>'; }); return h; }
+
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      }
+
+      /* ---- PPE matcher ---- */
+      var PI = [['gog', 'Chemical splash goggles'], ['gla', 'Safety glasses (side shields)'], ['fs', 'Face shield (over goggles)'], ['coat', 'Lab coat'], ['glv', 'Chemical-resistant gloves (nitrile)'], ['hgl', 'Heat-resistant gloves or tongs'], ['apr', 'Chemical-resistant apron'], ['sho', 'Closed-toe shoes'], ['pan', 'Long pants'], ['hair', 'Long hair tied back'], ['res', 'Respirator']];
+      var PS = [
+        { n: 'Pipetting a dilute NaCl solution', req: ['gog', 'coat', 'glv', 'sho', 'pan'], opt: ['hair'], why: 'Even low-hazard work needs eye, skin, and clothing protection.' },
+        { n: 'Diluting concentrated acid (in a fume hood)', req: ['gog', 'fs', 'coat', 'glv', 'apr', 'sho', 'pan'], opt: ['hair'], why: 'Splash risk is high: goggles plus a face shield, an apron over the lab coat, and chemical-resistant gloves. Check the SDS and glove compatibility chart.' },
+        { n: 'Heating water on a hot plate', req: ['gog', 'coat', 'hgl', 'sho', 'pan', 'hair'], opt: [], why: 'Hot surfaces and steam are the hazards. Tie back long hair and handle hot glassware with tongs or heat-resistant gloves.' },
+        { n: 'Using acetone in a fume hood', req: ['gog', 'coat', 'glv', 'sho', 'pan'], opt: ['apr', 'hair'], why: 'Acetone is flammable and irritating. Work in the hood with the sash at the marked height and no flames or hot plates nearby.' },
+        { n: 'Handling human blood or body-fluid samples', req: ['gog', 'coat', 'glv', 'sho', 'pan'], opt: ['fs', 'hair'], why: 'Treat samples as potentially infectious. Add a face shield if splashes or aerosols are possible.' },
+        { n: 'Weighing a fine powder', req: ['gog', 'coat', 'glv', 'sho', 'pan'], opt: ['hair'], why: 'Powders can become airborne. Weigh in a ventilated enclosure if the SDS says so.' }
+      ];
+      var ppS = $('pp-s'), pi = '';
+      ppS.innerHTML = opt(PS, function (s) { return s.n; });
+      PI.forEach(function (x) { pi += '<label class="check"><input type="checkbox" value="' + x[0] + '"> ' + x[1] + '</label>'; });
+      $('pp-items').innerHTML = pi;
+      function nm(c) { return PI.filter(function (x) { return x[0] === c; })[0][1]; }
+      function ppCheck() {
+        var s = PS[+ppS.value], sel = Array.prototype.map.call(document.querySelectorAll('#pp-items input:checked'), function (c) { return c.value; });
+        var miss = s.req.filter(function (c) { return sel.indexOf(c) < 0; });
+        var extra = sel.filter(function (c) { return s.req.indexOf(c) < 0 && s.opt.indexOf(c) < 0; });
+        var h = '';
+        if (!sel.length) { out('pp-out', 'Tick at least one item first.', true); return; }
+        if (miss.length) { h += '<p><strong>Missing:</strong></p><ul>' + miss.map(function (c) { return '<li>' + nm(c) + '</li>'; }).join('') + '</ul>'; }
+        if (extra.length) {
+          h += '<p><strong>Not appropriate or not needed:</strong></p><ul>' + extra.map(function (c) {
+            var m = 'Not needed for this task.';
+            if (c === 'gla') { m = 'Safety glasses do not seal against splashes. Use splash goggles when liquids can splash.'; }
+            if (c === 'res') { m = 'Respirators require medical evaluation, fit testing, and training. Use a fume hood or ventilated enclosure instead.'; }
+            if (c === 'glv' && ppS.value === '2') { m = 'Thin disposable gloves can melt onto the skin near heat. Use tongs or heat-resistant gloves.'; }
+            if (c === 'hgl') { m = 'Heat-resistant gloves are for hot items only and are not chemical-resistant.'; }
+            return '<li>' + nm(c) + ': ' + m + '</li>';
+          }).join('') + '</ul>';
+        }
+        if (!miss.length && !extra.length) { h = '<p><strong>\u2713 Correct PPE for this task.</strong></p>'; }
+        out('pp-out', h + '<p>' + s.why + '</p>', !!(miss.length || extra.length));
+      }
+      $('pp-check').addEventListener('click', ppCheck);
+      $('pp-reset').addEventListener('click', function () { Array.prototype.forEach.call(document.querySelectorAll('#pp-items input'), function (c) { c.checked = false; }); out('pp-out', 'Pick the PPE you would wear, then press Check.', false); });
+      ppS.addEventListener('change', function () { out('pp-out', 'Pick the PPE you would wear, then press Check.', false); });
+
+      quiz('quiz-equip', [
+        { q: 'Concentrated acid splashes into your eye.', o: ['Eyewash station', 'Safety shower', 'Fire blanket', 'Spill kit'], a: 'Eyewash station', w: 'Flush with the eyelids held open for 15 minutes, then get medical attention.' },
+        { q: 'A base spills over your arm and lab coat.', o: ['Eyewash station', 'Safety shower', 'First-aid kit only', 'Fume hood'], a: 'Safety shower', w: 'Remove contaminated clothing and flush the body for 15 minutes.' },
+        { q: 'A small wastebasket of paper catches fire.', o: ['ABC extinguisher', 'Class D extinguisher', 'Water on an electrical outlet', 'Spill kit'], a: 'ABC extinguisher', w: 'Use PASS if the fire is small and you have an exit behind you. Otherwise pull the alarm and evacuate.' },
+        { q: 'A magnesium metal fire.', o: ['Water', 'Class D extinguisher', 'Class A extinguisher', 'Fire blanket on the metal'], a: 'Class D extinguisher', w: 'Combustible-metal fires need a Class D agent. Water makes them worse.' },
+        { q: 'A few milliliters of acid spill on the bench.', o: ['Spill kit', 'Paper towels in the trash', 'Wash down the drain', 'Ignore it'], a: 'Spill kit', w: 'Alert others, wear PPE, contain and neutralize or absorb, then collect the waste.' },
+        { q: 'A clean test tube breaks.', o: ['Broken-glass box', 'Regular trash', 'Sharps container', 'Sink'], a: 'Broken-glass box', w: 'Sweep up with a brush and pan; never pick up glass with bare hands.' },
+        { q: 'You need hazard and first-aid information for an unfamiliar reagent.', o: ['SDS', 'Periodic table', 'Lab notebook', 'Fire alarm'], a: 'SDS', w: 'The safety data sheet lists hazards, PPE, first aid, and spill steps.' },
+        { q: 'You are using a volatile solvent with harmful vapors.', o: ['Fume hood', 'Open window only', 'Dust mask', 'Fire blanket'], a: 'Fume hood', w: 'Engineering controls capture vapors at the source.' }
+      ], []);
+
+      /* ---- Sequencer ---- */
+      var SEQ = [
+        { n: 'Diluting a concentrated acid', s: ['Read the SDS and label; plan the dilution.', 'Put on goggles, face shield, lab coat, apron, and gloves; work in a fume hood.', 'Place the measured water in the container first.', 'Slowly add the acid to the water, stirring gently.', 'Let the solution cool, then transfer it to a labeled container.', 'Clean up, dispose of waste correctly, remove gloves, and wash hands.'], note: 'Add acid to water (never water to acid) so the heat released is absorbed by the larger volume of water.' },
+        { n: 'Chemical splash in the eye', s: ['Shout for help and go straight to the eyewash.', 'Hold the eyelids open and flush for 15 minutes.', 'Remove contact lenses if they come out easily, without delaying flushing.', 'Get medical attention and take the SDS with you.', 'Report the incident to the instructor and document it.'], note: 'Speed matters: start flushing within seconds and do not stop early.' },
+        { n: 'Small chemical spill on the bench', s: ['Alert people nearby and keep them away.', 'Check the SDS and put on the right PPE.', 'Contain the spill and apply absorbent or neutralizer from the spill kit.', 'Collect the residue in a labeled waste container.', 'Clean the area, wash hands, and report the spill.'], note: 'If the spill is large, unknown, or toxic, evacuate and call for help instead of cleaning it yourself.' }
+      ];
+      var sqS = $('sq-s'), sqOrder = [], sqDone = 0;
+      sqS.innerHTML = opt(SEQ, function (s) { return s.n; });
+      function sqStart() {
+        var s = SEQ[+sqS.value], idx = s.s.map(function (x, i) { return i; }), j, t, k;
+        for (k = idx.length - 1; k > 0; k--) { j = Math.floor(Math.random() * (k + 1)); t = idx[k]; idx[k] = idx[j]; idx[j] = t; }
+        sqOrder = idx; sqDone = 0; sqRender(); out('sq-out', 'Click the step that comes first.', false);
+      }
+      function sqRender() {
+        var s = SEQ[+sqS.value], pool = '', done = '';
+        sqOrder.forEach(function (i) { if (i >= sqDone) { pool += '<button type="button" class="btn secondary" data-i="' + i + '">' + s.s[i] + '</button>'; } });
+        for (var i = 0; i < sqDone; i++) { done += '<li>' + s.s[i] + '</li>'; }
+        $('sq-pool').innerHTML = pool; $('sq-done').innerHTML = done;
+      }
+      $('sq-pool').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) { return; }
+        var s = SEQ[+sqS.value];
+        if (+b.getAttribute('data-i') === sqDone) {
+          sqDone++; sqRender();
+          out('sq-out', sqDone === s.s.length ? '<p><strong>\u2713 Correct order!</strong></p><p>' + s.note + '</p>' : 'Good. Which step comes next?', false);
+        } else { out('sq-out', 'Not yet. Think about what must happen <em>before</em> that step.', true); }
+      });
+      sqS.addEventListener('change', sqStart); $('sq-r').addEventListener('click', sqStart); sqStart();
+
+      quiz('quiz-store', [
+        { q: 'Acetone', o: ['Flammables cabinet', 'Acid cabinet', 'Oxidizer storage', 'Open shelf'], a: 'Flammables cabinet', w: 'Flammable liquids belong in a flammables-rated cabinet, away from ignition sources.' },
+        { q: 'Concentrated nitric acid', o: ['Acid cabinet, away from organics and flammables', 'Flammables cabinet', 'Next to sodium hydroxide', 'Open shelf'], a: 'Acid cabinet, away from organics and flammables', w: 'Nitric acid is a strong oxidizer; keep it separate from organic materials and bases.' },
+        { q: 'Sodium hydroxide pellets', o: ['Base/corrosives storage, away from acids', 'Acid cabinet', 'Flammables cabinet', 'Sink'], a: 'Base/corrosives storage, away from acids', w: 'Acids and bases react vigorously and should be stored apart.' },
+        { q: 'Concentrated hydrogen peroxide', o: ['Oxidizer storage, away from flammables', 'Flammables cabinet', 'Acid cabinet', 'Windowsill'], a: 'Oxidizer storage, away from flammables', w: 'Oxidizers can feed fires and must be separated from fuels.' },
+        { q: 'Used scalpel blades', o: ['Sharps container', 'Broken-glass box', 'Regular trash', 'Biohazard bag only'], a: 'Sharps container', w: 'Sharps go in a puncture-resistant container.' },
+        { q: 'Organic solvent waste', o: ['Labeled solvent waste container', 'Sink', 'Regular trash', 'Biohazard bag'], a: 'Labeled solvent waste container', w: 'Never pour solvents down the drain; label the container with its contents.' }
+      ], []);
+
+      /* ---- Pictograms ---- */
+      var PG = [
+        ['\ud83d\udd25', 'Flame', 'Flammable gases, liquids, and solids; self-heating and some self-reactive chemicals.', 'Acetone, ethanol, hexane'],
+        ['\u2b55', 'Flame over circle', 'Oxidizers: can cause or intensify a fire.', 'Concentrated hydrogen peroxide, nitrates'],
+        ['\ud83d\udca5', 'Exploding bomb', 'Explosives, some self-reactive chemicals and organic peroxides.', 'Picric acid (dry)'],
+        ['\ud83e\uddea', 'Corrosion', 'Skin burns, serious eye damage, and corrosion of metals.', 'Sulfuric acid, sodium hydroxide'],
+        ['\ud83d\udee2', 'Gas cylinder', 'Gases under pressure, which can explode if heated; refrigerated gases can cause cold burns.', 'Compressed oxygen, nitrogen'],
+        ['\u2620', 'Skull and crossbones', 'Acute toxicity: fatal or toxic if swallowed, inhaled, or absorbed through skin.', 'Sodium cyanide'],
+        ['\u2757', 'Exclamation mark', 'Irritant, skin sensitizer, acute toxicity (harmful), narcotic effects.', 'Acetone (eye irritant, drowsiness)'],
+        ['\u2695', 'Health hazard', 'Carcinogen, mutagen, reproductive toxicity, respiratory sensitizer, organ toxicity, aspiration hazard.', 'Benzene, formaldehyde'],
+        ['\ud83d\udc1f', 'Environment', 'Toxic to aquatic life. OSHA does not require this pictogram, but other agencies do.', 'Some heavy-metal salts']
+      ];
+      var pgh = '';
+      PG.forEach(function (p, i) { pgh += '<button type="button" class="pg" data-i="' + i + '" aria-pressed="false"><i aria-hidden="true"><span>' + p[0] + '</span></i>' + p[1] + '</button>'; });
+      $('pg-grid').innerHTML = pgh;
+      $('pg-grid').addEventListener('click', function (e) {
+        var b = e.target.closest('.pg');
+        if (!b) { return; }
+        Array.prototype.forEach.call(document.querySelectorAll('.pg'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var p = PG[+b.getAttribute('data-i')];
+        out('pg-out', '<p><strong>' + p[1] + '</strong></p><p>' + p[2] + '</p><p>Examples: ' + p[3] + '.</p>', false);
+      });
+
+      quiz('quiz-sds', [
+        { q: 'Which PPE should I wear with this chemical?', o: ['Section 4', 'Section 8', 'Section 13', 'Section 16'], a: 'Section 8', w: 'Section 8 covers exposure controls and personal protection.' },
+        { q: 'What do I do if someone swallows it?', o: ['Section 4', 'Section 7', 'Section 11', 'Section 15'], a: 'Section 4', w: 'Section 4 lists first-aid measures.' },
+        { q: 'How should I clean up a spill?', o: ['Section 3', 'Section 6', 'Section 9', 'Section 14'], a: 'Section 6', w: 'Section 6 covers accidental release measures.' },
+        { q: 'How should I store it safely?', o: ['Section 7', 'Section 2', 'Section 12', 'Section 1'], a: 'Section 7', w: 'Section 7 covers handling and storage.' },
+        { q: 'Which pictograms and signal word apply?', o: ['Section 1', 'Section 2', 'Section 10', 'Section 16'], a: 'Section 2', w: 'Section 2 identifies the hazards, signal word, and pictograms.' },
+        { q: 'What is the flash point and boiling point?', o: ['Section 5', 'Section 9', 'Section 15', 'Section 11'], a: 'Section 9', w: 'Section 9 lists physical and chemical properties.' }
+      ], []);
+
+      /* ---- NFPA 704 ---- */
+      var HD = ['Normal material: no unusual health hazard.', 'Irritation or minor injury possible.', 'Intense or continued exposure can cause temporary incapacitation.', 'Short exposure could cause serious temporary or residual injury.', 'Very short exposure could cause death or major injury.'];
+      var FD = ['Will not burn under normal fire conditions.', 'Must be preheated before it will ignite.', 'Ignites when moderately heated.', 'Can ignite at ordinary temperatures.', 'Burns readily; extremely flammable.'];
+      var ID = ['Stable, even under fire conditions.', 'Normally stable, but can become unstable when heated.', 'Violent chemical change possible at high temperature or pressure.', 'Can detonate with a strong initiating source or when confined.', 'Readily capable of detonation at normal conditions.'];
+      ['nf-h', 'nf-f', 'nf-i'].forEach(function (id) { var o = ''; for (var k = 0; k <= 4; k++) { o += '<option value="' + k + '">' + k + '</option>'; } $(id).innerHTML = o; });
+      $('nf-h').value = '1'; $('nf-f').value = '3'; $('nf-i').value = '0';
+      function nfpa() {
+        var h = +$('nf-h').value, f = +$('nf-f').value, i = +$('nf-i').value, sp = $('nf-s').value;
+        $('nf-svg').innerHTML = '<g transform="rotate(45 100 100)"><rect x="30" y="30" width="70" height="70" fill="#d6303b"/><rect x="100" y="30" width="70" height="70" fill="#f4d23a"/><rect x="30" y="100" width="70" height="70" fill="#2f6bb3"/><rect x="100" y="100" width="70" height="70" fill="#fff"/><rect x="30" y="30" width="140" height="140" fill="none" stroke="#18344c" stroke-width="3"/></g><g font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="100" y="52" fill="#fff">' + f + '</text><text x="150" y="100" fill="#18344c">' + i + '</text><text x="50" y="100" fill="#fff">' + h + '</text><text x="100" y="150" fill="#18344c" font-size="24">' + (sp === 'W' ? 'W' : sp) + '</text></g>' + (sp === 'W' ? '<line x1="86" y1="152" x2="114" y2="152" stroke="#18344c" stroke-width="3"/>' : '');
+        out('nf-out', '<p><strong>Health (blue) ' + h + ':</strong> ' + HD[h] + '</p><p><strong>Flammability (red) ' + f + ':</strong> ' + FD[f] + '</p><p><strong>Instability (yellow) ' + i + ':</strong> ' + ID[i] + '</p>' + (sp ? '<p><strong>Special:</strong> ' + (sp === 'W' ? 'Reacts with water in a hazardous way. Do not use water on it.' : 'Oxidizer: can intensify a fire.') + '</p>' : '') + '<p>Higher numbers mean greater hazard. The sample 1-3-0 fits a flammable solvent such as acetone, but always confirm on the SDS.</p>', false);
+      }
+      ['nf-h', 'nf-f', 'nf-i', 'nf-s'].forEach(function (id) { $(id).addEventListener('change', nfpa); }); nfpa();
+
+      /* ---- Regulation finder ---- */
+      var RG = [
+        ['Written lab safety plan and a Chemical Hygiene Officer', 'OSHA Laboratory Standard, 29 CFR 1910.1450', 'Requires a written Chemical Hygiene Plan with standard operating procedures, criteria for control measures, checks that fume hoods work properly, and a designated Chemical Hygiene Officer. The plan is reviewed at least annually.'],
+        ['Chemical labels, SDSs, and hazard training', 'OSHA Hazard Communication Standard, 29 CFR 1910.1200', 'Requires classified hazards, labels with pictograms, a 16-section SDS for each chemical, and employee training.'],
+        ['Deciding what PPE is needed', 'OSHA PPE general requirements, 29 CFR 1910.132', 'Employers assess hazards, provide appropriate PPE, and train workers on its use.'],
+        ['Eye and face protection', 'OSHA 29 CFR 1910.133 (refers to ANSI/ISEA Z87.1)', 'Appropriate eye and face protection when there is a hazard from splashes, particles, or radiation.'],
+        ['Gloves and hand protection', 'OSHA 29 CFR 1910.138', 'Hand protection must be selected for the hazard (chemicals, cuts, heat).'],
+        ['Respirators', 'OSHA Respiratory Protection, 29 CFR 1910.134', 'Requires a written program, medical evaluation, fit testing, and training.'],
+        ['Eyewash and shower equipment', 'OSHA 29 CFR 1910.151(c) and ANSI/ISEA Z358.1', 'Facilities for quick drenching or flushing must be available where corrosives are used. Z358.1 sets the details: reachable in about 10 seconds, tepid flushing fluid, and a 15-minute flow. Units are activated weekly to check them.'],
+        ['Blood and body fluids', 'OSHA Bloodborne Pathogens, 29 CFR 1910.1030', 'Exposure control plan, PPE, vaccination, and sharps handling for potentially infectious materials.'],
+        ['Hazardous chemical waste', 'EPA RCRA hazardous waste regulations, 40 CFR Parts 260\u2013273', 'Rules for identifying, storing, labeling, and disposing of hazardous waste. Follow your institution&rsquo;s waste program.'],
+        ['Fire protection in chemical labs and the hazard diamond', 'NFPA 45 and NFPA 704', 'NFPA 45 covers fire protection in labs using chemicals; NFPA 704 is the diamond for emergency responders.'],
+        ['Shipping chemicals', 'U.S. DOT Hazardous Materials Regulations, 49 CFR Parts 171\u2013180', 'Packaging, labeling, and shipping papers for hazardous materials in transport.'],
+        ['Airborne exposure limits', 'OSHA PELs (29 CFR 1910.1000), plus NIOSH RELs and ACGIH TLVs', 'PELs are enforceable limits; NIOSH and ACGIH values are recommendations.'],
+        ['Best-practice guidance for teaching labs', 'ACS guidelines and <em>Prudent Practices in the Laboratory</em> (National Academies)', 'Not regulations, but widely used guidance such as the RAMP framework.']
+      ];
+      $('rg-s').innerHTML = opt(RG, function (r) { return r[0]; });
+      function reg() { var r = RG[+$('rg-s').value]; out('rg-out', '<p><strong>' + r[1] + '</strong></p><p>' + r[2] + '</p>', false); }
+      $('rg-s').addEventListener('change', reg); reg();
+
+      quiz('quiz-reg', [
+        { q: 'Which OSHA standard requires a written Chemical Hygiene Plan?', o: ['29 CFR 1910.1450', '29 CFR 1910.1200', '29 CFR 1910.134', '29 CFR 1910.1030'], a: '29 CFR 1910.1450', w: 'The Laboratory Standard requires a written Chemical Hygiene Plan, reviewed at least annually.' },
+        { q: 'Which standard covers labels, pictograms, and SDSs?', o: ['Hazard Communication (1910.1200)', 'Respiratory Protection (1910.134)', 'Bloodborne Pathogens (1910.1030)', 'RCRA'], a: 'Hazard Communication (1910.1200)', w: 'HazCom requires labels and 16-section SDSs.' },
+        { q: 'An emergency eyewash should be reachable in about&hellip;', o: ['10 seconds', '1 minute', '5 minutes', '30 seconds'], a: '10 seconds', w: 'ANSI/ISEA Z358.1 sets about 10 seconds of travel (roughly 55 feet) on the same level.' },
+        { q: 'An eyewash should flush for at least&hellip;', o: ['15 minutes', '1 minute', '5 minutes', '30 seconds'], a: '15 minutes', w: 'A full 15-minute flush is required.' },
+        { q: 'Respirator use is governed by&hellip;', o: ['29 CFR 1910.134', '29 CFR 1910.138', 'NFPA 704', 'ANSI Z358.1'], a: '29 CFR 1910.134', w: 'It requires a written program, medical evaluation, and fit testing.' },
+        { q: 'Which organization publishes the NFPA 704 hazard diamond?', o: ['NFPA', 'OSHA', 'EPA', 'ACS'], a: 'NFPA', w: 'The National Fire Protection Association.' }
+      ], []);
+
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
