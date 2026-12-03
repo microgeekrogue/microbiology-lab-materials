@@ -45,17 +45,16 @@
 
     .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
     .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
-    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; } .c-red { --card-accent: #9a3d4f; }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; }
     .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
     .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
     .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
-    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
-    .note:last-child { padding-bottom: 22px; }
+    .note { margin: 0; padding: 0 18px 22px; color: var(--muted); font-size: 0.94rem; }
     .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
 
     .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-    table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.93rem; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.93rem; }
     th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
     tbody th { width: 18%; color: var(--teal); }
@@ -96,7 +95,8 @@
     .ion-chip { display: inline-block; margin: 0 6px 6px 0; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #f3f7fa; font-size: 0.9rem; }
     .en-bar { position: relative; height: 22px; margin: 14px 0 4px; border-radius: 6px; background: linear-gradient(90deg, #a9dad6 0 12.1%, #f3d29a 12.1% 51.5%, #f0b3ac 51.5% 100%); }
     .en-ptr { position: absolute; top: -6px; width: 4px; height: 34px; margin-left: -2px; border-radius: 2px; background: var(--navy); transition: left 0.25s; }
-    .en-labels { display: flex; font-size: 0.74rem; color: var(--muted); }
+    .en-labels { display: flex; color: var(--muted); font-size: 0.74rem; }
+    @media (prefers-reduced-motion: reduce) { .en-ptr { transition: none; } }
 
     .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
     .warning h2, .warning li::marker { color: #79501a; }
@@ -152,13 +152,13 @@
     <section class="guide-section" aria-labelledby="s1">
       <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Find Valence Electrons and Predict Ions?</h2>
       <span class="criterion">Skill • Predict ions from the periodic table</span>
-      <p class="section-intro">Valence electrons are in the outer shell. For main-group elements, the group number tells you how many: groups 1 and 2 have 1 and 2, and groups 13&ndash;18 have the group number minus 10.</p>
+      <p class="section-intro">For main-group elements, the group number tells you the valence electrons: groups 1 and 2 have 1 and 2, and groups 13&ndash;18 have the group number minus 10.</p>
 
       <div class="image-grid">
-        <article class="card c-teal"><p class="card-label">Metals</p><div class="example-slot">Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup><small>lose electrons</small></div><h3 class="term">Groups 1, 2, 13 Form Cations</h3><p class="note"><span class="clue-label">Look for</span>Charge = +group number (1+, 2+, 3+). The atom empties its outer shell and keeps a full shell beneath.</p></article>
-        <article class="card c-blue"><p class="card-label">Nonmetals</p><div class="example-slot">Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup><small>gain electrons</small></div><h3 class="term">Groups 15, 16, 17 Form Anions</h3><p class="note"><span class="clue-label">Look for</span>Charge = group number &minus; 18 (3&minus;, 2&minus;, 1&minus;). The atom gains enough electrons to reach eight.</p></article>
-        <article class="card c-gold"><p class="card-label">Exceptions</p><div class="example-slot">C, Si, H, B<small>usually share</small></div><h3 class="term">Group 14 Usually Shares</h3><p class="note"><span class="clue-label">Look for</span>Carbon forms four covalent bonds instead of ions. Hydrogen needs only 2 electrons (a duet).</p></article>
-        <article class="card c-purple"><p class="card-label">Noble Gases</p><div class="example-slot">He, Ne, Ar<small>full outer shell</small></div><h3 class="term">Group 18 Is Already Stable</h3><p class="note"><span class="clue-label">Look for</span>Atoms and ions try to copy the electron arrangement of the nearest noble gas.</p></article>
+        <article class="card c-teal"><p class="card-label">Metals</p><div class="example-slot">Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup><small>lose electrons</small></div><h3 class="term">Groups 1, 2, 13 Form Cations</h3><p class="note"><span class="clue-label">Look for</span>Charge = +group number (1+, 2+, 3+).</p></article>
+        <article class="card c-blue"><p class="card-label">Nonmetals</p><div class="example-slot">Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup><small>gain electrons</small></div><h3 class="term">Groups 15, 16, 17 Form Anions</h3><p class="note"><span class="clue-label">Look for</span>Charge = group number &minus; 18 (3&minus;, 2&minus;, 1&minus;).</p></article>
+        <article class="card c-gold"><p class="card-label">Exceptions</p><div class="example-slot">C, Si, H, B<small>usually share</small></div><h3 class="term">Group 14 Usually Shares</h3><p class="note"><span class="clue-label">Look for</span>Carbon forms four covalent bonds. Hydrogen needs only 2 electrons (a duet).</p></article>
+        <article class="card c-purple"><p class="card-label">Noble Gases</p><div class="example-slot">He, Ne, Ar<small>full outer shell</small></div><h3 class="term">Group 18 Is Stable</h3><p class="note"><span class="clue-label">Look for</span>Ions copy the electron arrangement of the nearest noble gas.</p></article>
       </div>
 
       <div class="tool" aria-labelledby="t1h">
@@ -178,11 +178,11 @@
     <section class="guide-section" aria-labelledby="s2">
       <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Build Ionic Compounds?</h2>
       <span class="criterion">Skill • Ionic bonds and formulas</span>
-      <p class="section-intro">Ionic compounds are neutral overall, so the total positive charge must equal the total negative charge. The cation is named first and the anion second.</p>
+      <p class="section-intro">Ionic compounds are neutral overall, so total positive charge equals total negative charge. Name the cation first, then the anion.</p>
 
       <div class="tool" style="margin-top:0" aria-labelledby="t2h">
         <h3 id="t2h">Interactive: Ionic Formula Builder</h3>
-        <p class="tool-desc">Choose a cation and an anion. The tool balances the charges and names the compound. Includes ions common in the body (phosphate, bicarbonate, ammonium, iron).</p>
+        <p class="tool-desc">Choose a cation and an anion. The tool balances the charges and names the compound. It includes ions common in the body (phosphate, bicarbonate, ammonium, iron).</p>
         <div class="field-row"><div class="field"><label for="cat-sel">Cation (+)</label><select id="cat-sel"></select></div><div class="field"><label for="ani-sel">Anion (&minus;)</label><select id="ani-sel"></select></div></div>
         <div class="output" id="ion-out" aria-live="polite"></div>
       </div>
@@ -194,7 +194,7 @@
     <section class="guide-section" aria-labelledby="s3">
       <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Use Electronegativity to Find Bond Type?</h2>
       <span class="criterion">Skill • Use electronegativity to determine bond type</span>
-      <p class="section-intro">Electronegativity (EN) is an atom&rsquo;s pull on shared electrons. The <strong>difference</strong> in EN between two bonded atoms (&Delta;EN) decides the bond type.</p>
+      <p class="section-intro">Electronegativity (EN) is an atom&rsquo;s pull on shared electrons. The <strong>difference</strong> in EN (&Delta;EN) decides the bond type.</p>
 
       <div class="tool" style="margin-top:0" aria-labelledby="t3h">
         <h3 id="t3h">Interactive: &Delta;EN Bond Classifier</h3>
@@ -205,13 +205,13 @@
         <div class="output" id="en-out" aria-live="polite"></div>
       </div>
 
-      <div class="table-wrapper" role="region" aria-labelledby="s3" tabindex="0" style="margin-top:22px">
+      <div class="table-wrapper" role="region" aria-label="Bond types compared" tabindex="0" style="margin-top:22px">
         <table aria-label="Bond types compared">
           <thead><tr><th scope="col">Bond Type</th><th scope="col">Between</th><th scope="col">Electrons</th><th scope="col">Typical Properties</th><th scope="col">Example</th></tr></thead>
           <tbody>
             <tr><th scope="row">Ionic</th><td>Metal + nonmetal</td><td>Transferred</td><td>Crystalline solids, high melting points, conduct when dissolved or molten</td><td>NaCl, CaCO<sub>3</sub></td></tr>
-            <tr><th scope="row">Polar covalent</th><td>Nonmetals, different EN</td><td>Shared unequally (&delta;+ and &delta;&minus;)</td><td>Lower melting points; often dissolve in water</td><td>O&ndash;H, N&ndash;H in water and proteins</td></tr>
-            <tr><th scope="row">Nonpolar covalent</th><td>Nonmetals, same or similar EN</td><td>Shared equally</td><td>Low melting points; dissolve in oil, not water</td><td>Cl<sub>2</sub>, C&ndash;H in lipids</td></tr>
+            <tr><th scope="row">Polar covalent</th><td>Nonmetals, different EN</td><td>Shared unequally (&delta;+, &delta;&minus;)</td><td>Often dissolve in water</td><td>O&ndash;H, N&ndash;H</td></tr>
+            <tr><th scope="row">Nonpolar covalent</th><td>Nonmetals, similar EN</td><td>Shared equally</td><td>Dissolve in oil, not water</td><td>Cl<sub>2</sub>, C&ndash;H</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
 
       <div class="tool" style="margin-top:0" aria-labelledby="t4h">
         <h3 id="t4h">Interactive: Lewis Structure Walkthrough</h3>
-        <p class="tool-desc">Choose a molecule, then step through the drawing procedure. Use the numbered buttons or Next.</p>
+        <p class="tool-desc">Choose a molecule, then step through the drawing procedure with the numbered buttons or Next.</p>
         <div class="field-row"><div class="field"><label for="mol-sel">Molecule</label><select id="mol-sel"></select></div></div>
         <div class="stepper" id="stepper" role="group" aria-label="Steps"></div>
         <div class="split">
@@ -238,33 +238,31 @@
 
       <div class="table-wrapper" role="region" aria-label="Molecular shapes" tabindex="0" style="margin-top:22px">
         <table aria-label="VSEPR shapes">
-          <thead><tr><th scope="col">Electron Groups</th><th scope="col">Lone Pairs</th><th scope="col">Shape</th><th scope="col">Bond Angle</th><th scope="col">Example</th></tr></thead>
+          <thead><tr><th scope="col">Electron Groups</th><th scope="col">Lone Pairs</th><th scope="col">Shape</th><th scope="col">Angle</th><th scope="col">Example</th></tr></thead>
           <tbody>
             <tr><th scope="row">2</th><td>0</td><td>Linear</td><td>180&deg;</td><td>CO<sub>2</sub>, HCN</td></tr>
-            <tr><th scope="row">3</th><td>0</td><td>Trigonal planar</td><td>120&deg;</td><td>Formaldehyde (CH<sub>2</sub>O)</td></tr>
+            <tr><th scope="row">3</th><td>0</td><td>Trigonal planar</td><td>120&deg;</td><td>CH<sub>2</sub>O</td></tr>
             <tr><th scope="row">4</th><td>0</td><td>Tetrahedral</td><td>109.5&deg;</td><td>CH<sub>4</sub></td></tr>
             <tr><th scope="row">4</th><td>1</td><td>Trigonal pyramidal</td><td>about 107&deg;</td><td>NH<sub>3</sub></td></tr>
             <tr><th scope="row">4</th><td>2</td><td>Bent</td><td>about 104.5&deg;</td><td>H<sub>2</sub>O</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin:10px 4px 0;color:var(--muted);font-size:0.85rem">VSEPR: electron groups (bonds of any order and lone pairs) repel each other and spread as far apart as possible. A double or triple bond counts as one group. Lone pairs squeeze bond angles slightly.</p>
 
       <div class="tool" aria-labelledby="q4h"><h3 id="q4h">Quick Check 4: Shape and Polarity</h3><div id="quiz-shape"></div></div>
 
       <div class="two-column">
-        <section class="box clues-box" aria-labelledby="c4"><h2 id="c4">Bond Order, Length, and Strength</h2>
+        <section class="box clues-box" aria-labelledby="c4"><h2 id="c4">Bond Order and Polarity</h2>
           <ul>
-            <li>Single (C&ndash;C), double (C=C), and triple (C&equiv;C) bonds share 2, 4, and 6 electrons.</li>
-            <li>More shared pairs means a <strong>shorter</strong> and <strong>stronger</strong> bond.</li>
-            <li>A polar bond does not make a polar molecule. CO<sub>2</sub> has two polar bonds that cancel.</li>
-            <li>A molecule is polar when it has polar bonds <em>and</em> an asymmetrical shape.</li>
+            <li>Single, double, and triple bonds share 2, 4, and 6 electrons. More shared pairs means a <strong>shorter, stronger</strong> bond.</li>
+            <li>VSEPR: electron groups repel and spread out. A double or triple bond counts as one group.</li>
+            <li>A molecule is polar only when it has polar bonds <em>and</em> an asymmetrical shape. CO<sub>2</sub> has two polar bonds that cancel.</li>
           </ul></section>
         <section class="box health-box" aria-labelledby="h4b"><h2 id="h4b">Why Health Professionals Care</h2>
           <ul>
             <li>Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, and Cl<sup>&minus;</sup> are electrolytes. Bicarbonate buffers blood pH, and phosphate is in DNA and ATP.</li>
-            <li>Polar O&ndash;H and N&ndash;H bonds create the hydrogen bonds that shape water, proteins, and DNA.</li>
-            <li>Nonpolar C&ndash;H bonds make lipids water-insoluble and form membranes.</li>
+            <li>Polar O&ndash;H and N&ndash;H bonds make the hydrogen bonds that shape water, proteins, and DNA.</li>
+            <li>Nonpolar C&ndash;H bonds make lipids water-insoluble.</li>
             <li>The peptide bond has partial double-bond character, so it is planar and rigid.</li>
           </ul></section>
       </div>
@@ -273,30 +271,28 @@
     <section class="box warning" aria-labelledby="mistakes-heading">
       <h2 id="mistakes-heading">Common Student Mistakes</h2>
       <ul>
-        <li>Using the wrong group rule for charge: metals lose electrons and form positive ions, nonmetals gain and form negative ions.</li>
-        <li>Writing the ion charge as a subscript. Charge is a superscript, and subscripts count atoms.</li>
-        <li>Forgetting to balance charges or putting parentheses around polyatomic ions when the subscript is more than 1.</li>
-        <li>Calling a metal&ndash;nonmetal pair covalent, or deciding bond type without checking &Delta;EN.</li>
+        <li>Writing the ion charge as a subscript. Charge is a superscript; subscripts count atoms.</li>
+        <li>Forgetting to balance charges, or leaving out parentheses around a polyatomic ion with a subscript above 1.</li>
+        <li>Calling a metal&ndash;nonmetal pair covalent without checking &Delta;EN.</li>
         <li>Making hydrogen the central atom. It forms only one bond.</li>
-        <li>Counting valence electrons wrongly, then drawing too many or too few dots.</li>
+        <li>Miscounting valence electrons, then drawing too many or too few dots.</li>
         <li>Ignoring lone pairs when finding shape (water is bent, not linear).</li>
         <li>Assuming every molecule with polar bonds is polar.</li>
-        <li>Octet exceptions exist (boron, and phosphorus or sulfur with expanded octets). Follow your course&rsquo;s scope.</li>
+        <li>Octet exceptions exist (boron, expanded octets for P and S). Follow your course&rsquo;s scope.</li>
       </ul>
     </section>
 
     <section class="checklist" aria-labelledby="checklist-heading">
       <h2 id="checklist-heading">Ready for the Quiz?</h2>
-      <strong id="check-text">0 of 8 skills checked</strong>
+      <strong id="check-text">0 of 7 skills checked</strong>
       <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
-      <label class="item"><input type="checkbox"><span>I can find valence electrons from the periodic table and draw an electron-dot symbol.</span></label>
+      <label class="item"><input type="checkbox"><span>I can find valence electrons and draw an electron-dot symbol.</span></label>
       <label class="item"><input type="checkbox"><span>I can explain the octet rule and the duet rule for hydrogen.</span></label>
       <label class="item"><input type="checkbox"><span>I can predict the common ion for main-group elements.</span></label>
       <label class="item"><input type="checkbox"><span>I can write and name ionic formulas, including polyatomic ions.</span></label>
-      <label class="item"><input type="checkbox"><span>I can calculate &Delta;EN and classify a bond as nonpolar covalent, polar covalent, or ionic.</span></label>
+      <label class="item"><input type="checkbox"><span>I can use &Delta;EN to classify a bond as nonpolar covalent, polar covalent, or ionic.</span></label>
       <label class="item"><input type="checkbox"><span>I can draw a Lewis structure with the five-step method.</span></label>
-      <label class="item"><input type="checkbox"><span>I can predict molecular shape and bond angles using VSEPR.</span></label>
-      <label class="item"><input type="checkbox"><span>I can decide whether a molecule is polar and link that to biological behavior.</span></label>
+      <label class="item"><input type="checkbox"><span>I can predict shape and polarity using VSEPR.</span></label>
       <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
     </section>
 
@@ -348,20 +344,18 @@
       lsel.innerHTML = opt; lsel.value = '16';
       function showDots() {
         var e = EL[+lsel.value], sym = e[0], Z = e[2], g = e[3];
-        var v = (sym === 'He') ? 2 : (g <= 2 ? g : g - 10);
-        var count = [0, 0, 0, 0], i;
+        var v = (sym === 'He') ? 2 : (g <= 2 ? g : g - 10), count = [0, 0, 0, 0], i;
         if (v === 2) { count[0] = 2; } else { for (i = 0; i < v; i++) { count[i % 4]++; } }
         var sides = [[[94, 64], [106, 64]], [[136, 94], [136, 106]], [[94, 136], [106, 136]], [[64, 94], [64, 106]]];
         var s = '<text x="100" y="100" font-size="38" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#18344c">' + sym + '</text>';
         sides.forEach(function (sd, j) { for (var k = 0; k < count[j]; k++) { s += '<circle cx="' + sd[k][0] + '" cy="' + sd[k][1] + '" r="4" fill="#136d73"/>'; } });
         $('lw-svg').innerHTML = s;
-        var ch = null, msg;
-        if (sym === 'H') { msg = 'Hydrogen can form H<sup>+</sup> (lose 1) or H<sup>' + MINUS + '</sup> (gain 1), but it usually <strong>shares</strong> electrons. It needs only 2 for a full shell (the duet).'; }
-        else if (g === 1) { ch = 1; } else if (g === 2) { ch = 2; } else if (g === 13) { ch = (sym === 'B') ? null : 3; }
+        var ch = null, msg = '';
+        if (g === 1) { ch = 1; } else if (g === 2) { ch = 2; } else if (g === 13) { ch = (sym === 'B') ? null : 3; }
         else if (g === 15) { ch = -3; } else if (g === 16) { ch = -2; } else if (g === 17) { ch = -1; }
-        if (sym === 'H') { }
+        if (sym === 'H') { msg = 'Hydrogen can form H<sup>+</sup> or H<sup>' + MINUS + '</sup>, but it usually <strong>shares</strong> electrons. It needs only 2 for a full shell (the duet).'; }
         else if (g === 18) { msg = 'Full outer shell, so it does not form ions or bonds readily.'; }
-        else if (ch === null) { msg = (sym === 'B' ? 'Boron' : 'This element') + ' usually forms <strong>covalent</strong> bonds by sharing electrons instead of forming simple ions.'; }
+        else if (ch === null) { msg = 'This element usually forms <strong>covalent</strong> bonds by sharing electrons instead of forming simple ions.'; }
         else {
           var e2 = Z - ch, nm = NOBLE[e2] || 'a noble gas';
           msg = ch > 0 ? 'Metal: <strong>loses ' + ch + '</strong> valence electron' + (ch > 1 ? 's' : '') + ' to form <strong>' + sym + chg(ch) + '</strong> (' + e2 + ' electrons, like ' + nm + ').'
@@ -373,13 +367,11 @@
 
       quiz('quiz-ion', [
         { q: 'Sodium (Na)', a: '1+', w: 'Group 1 loses 1 valence electron.' },
-        { q: 'Magnesium (Mg)', a: '2+', w: 'Group 2 loses 2 valence electrons.' },
-        { q: 'Aluminum (Al)', a: '3+', w: 'Group 13 loses 3 valence electrons.' },
-        { q: 'Calcium (Ca)', a: '2+', w: 'Group 2 loses 2 valence electrons.' },
-        { q: 'Oxygen (O)', a: '2' + MINUS, w: 'Group 16 has 6 valence electrons and gains 2 to reach 8.' },
+        { q: 'Magnesium (Mg)', a: '2+', w: 'Group 2 loses 2.' },
+        { q: 'Aluminum (Al)', a: '3+', w: 'Group 13 loses 3.' },
+        { q: 'Oxygen (O)', a: '2' + MINUS, w: 'Group 16 has 6 valence electrons and gains 2.' },
         { q: 'Chlorine (Cl)', a: '1' + MINUS, w: 'Group 17 has 7 valence electrons and gains 1.' },
         { q: 'Nitrogen (N)', a: '3' + MINUS, w: 'Group 15 has 5 valence electrons and gains 3.' },
-        { q: 'Sulfur (S)', a: '2' + MINUS, w: 'Group 16 gains 2 to reach 8.' },
         { q: 'How many valence electrons does phosphorus have?', o: ['3', '4', '5', '6'], a: '5', w: 'Phosphorus is in group 15, so 15 &minus; 10 = 5.' },
         { q: 'Which atom has 2 valence electrons?', o: ['Na', 'Mg', 'Al', 'Cl'], a: 'Mg', w: 'Magnesium is in group 2.' }
       ], ['1+', '2+', '3+', '1' + MINUS, '2' + MINUS, '3' + MINUS]);
@@ -396,14 +388,13 @@
       function part(x, n) { var s = x.h; if (n > 1) { if (x.p) { s = '(' + s + ')'; } s += '<sub>' + n + '</sub>'; } return s; }
       function ionic() {
         var c = CAT[+cs.value], a = ANI[+as.value], g = gcd(c.q, a.q), nc = a.q / g, na = c.q / g;
-        $('ion-out').innerHTML = '<p>' + '<span class="ion-chip">' + c.h + chg(c.q) + '</span><span class="ion-chip">' + a.h + chg(-a.q) + '</span></p><p class="formula">' + part(c, nc) + part(a, na) + '</p><p><strong>' + c.n + ' ' + a.n + '</strong></p><p>Charge check: ' + nc + ' &times; (+' + c.q + ') + ' + na + ' &times; (' + MINUS + a.q + ') = ' + (nc * c.q - na * a.q) + '. The compound is neutral.</p><p>Shortcut: the cation&rsquo;s charge becomes the anion&rsquo;s subscript and vice versa (then reduce). Use parentheses around a polyatomic ion when its subscript is greater than 1.</p>';
+        $('ion-out').innerHTML = '<p><span class="ion-chip">' + c.h + chg(c.q) + '</span><span class="ion-chip">' + a.h + chg(-a.q) + '</span></p><p class="formula">' + part(c, nc) + part(a, na) + '</p><p><strong>' + c.n + ' ' + a.n + '</strong></p><p>Charge check: ' + nc + ' &times; (+' + c.q + ') + ' + na + ' &times; (' + MINUS + a.q + ') = ' + (nc * c.q - na * a.q) + ', so the compound is neutral.</p><p>Shortcut: each ion&rsquo;s charge becomes the other&rsquo;s subscript, then reduce. Use parentheses around a polyatomic ion when its subscript is above 1.</p>';
       }
       cs.addEventListener('change', ionic); as.addEventListener('change', ionic); ionic();
 
       quiz('quiz-formula', [
         { q: 'Magnesium chloride', o: ['MgCl', 'MgCl2', 'Mg2Cl', 'Mg2Cl2'], a: 'MgCl2', w: 'Mg<sup>2+</sup> needs two Cl<sup>' + MINUS + '</sup>.' },
-        { q: 'Sodium oxide', o: ['NaO', 'Na2O', 'NaO2', 'Na2O2'], a: 'Na2O', w: 'Two Na<sup>+</sup> balance one O<sup>2' + MINUS + '</sup>.' },
-        { q: 'Aluminum oxide', o: ['AlO', 'Al2O3', 'Al3O2', 'AlO3'], a: 'Al2O3', w: '2 &times; (+3) = +6 balances 3 &times; (' + MINUS + '2) = ' + MINUS + '6.' },
+        { q: 'Aluminum oxide', o: ['AlO', 'Al2O3', 'Al3O2', 'AlO3'], a: 'Al2O3', w: '2 &times; (+3) balances 3 &times; (' + MINUS + '2).' },
         { q: 'Calcium phosphate', o: ['CaPO4', 'Ca2(PO4)3', 'Ca3(PO4)2', 'Ca3PO4'], a: 'Ca3(PO4)2', w: '3 Ca<sup>2+</sup> (+6) balance 2 PO<sub>4</sub><sup>3' + MINUS + '</sup> (' + MINUS + '6).' },
         { q: 'Sodium bicarbonate', o: ['NaCO3', 'NaHCO3', 'Na2HCO3', 'NaH2CO3'], a: 'NaHCO3', w: 'Na<sup>+</sup> and HCO<sub>3</sub><sup>' + MINUS + '</sup> combine 1:1.' },
         { q: 'Ammonium sulfate', o: ['NH4SO4', '(NH4)2SO4', 'NH4(SO4)2', '(NH4)2(SO4)2'], a: '(NH4)2SO4', w: 'Two NH<sub>4</sub><sup>+</sup> balance one SO<sub>4</sub><sup>2' + MINUS + '</sup>.' },
@@ -416,21 +407,19 @@
       EN.forEach(function (e, i) { eo += '<option value="' + i + '">' + e[0] + ' (EN ' + e[1].toFixed(2) + ')</option>'; });
       ea.innerHTML = eo; eb.innerHTML = eo; ea.value = '8'; eb.value = '10';
       function bond() {
-        var A = EN[+ea.value], B = EN[+eb.value], d = Math.abs(A[1] - B[1]), type, why;
+        var A = EN[+ea.value], B = EN[+eb.value], d = Math.abs(A[1] - B[1]), type, why, hi = A[1] > B[1] ? A[0] : B[0];
         if (d < 0.4) { type = 'Nonpolar covalent'; why = 'Electrons are shared nearly equally.'; }
-        else if (d <= 1.7) { type = 'Polar covalent'; why = 'Electrons are shared unequally. The more electronegative atom (' + (A[1] > B[1] ? A[0] : B[0]) + ') carries a partial negative charge (&delta;&minus;) and the other a partial positive charge (&delta;+).'; }
-        else { type = 'Ionic'; why = 'The more electronegative atom (' + (A[1] > B[1] ? A[0] : B[0]) + ') essentially takes the electron, giving ions that attract each other.'; }
+        else if (d <= 1.7) { type = 'Polar covalent'; why = 'Electrons are shared unequally. The more electronegative atom (' + hi + ') carries a partial negative charge (&delta;&minus;) and the other a partial positive charge (&delta;+).'; }
+        else { type = 'Ionic'; why = 'The more electronegative atom (' + hi + ') essentially takes the electron, giving ions that attract each other.'; }
         $('en-ptr').style.left = (Math.min(d / 3.3, 1) * 100) + '%';
         $('en-out').innerHTML = '<p><strong>' + A[0] + '&ndash;' + B[0] + '</strong>: &Delta;EN = |' + A[1].toFixed(2) + ' &minus; ' + B[1].toFixed(2) + '| = <strong>' + d.toFixed(2) + '</strong></p><p>Bond type: <strong>' + type + '</strong></p><p>' + why + '</p>';
       }
       ea.addEventListener('change', bond); eb.addEventListener('change', bond); bond();
 
       quiz('quiz-bond', [
-        { q: 'C&ndash;C (&Delta;EN = 0)', a: 'Nonpolar covalent', w: 'Identical atoms share equally.' },
         { q: 'Cl&ndash;Cl (&Delta;EN = 0)', a: 'Nonpolar covalent', w: 'Identical atoms share equally.' },
-        { q: 'C&ndash;H (&Delta;EN = 0.35)', a: 'Nonpolar covalent', w: 'Below 0.4 is treated as nonpolar. This is why hydrocarbons and lipid tails do not dissolve in water.' },
+        { q: 'C&ndash;H (&Delta;EN = 0.35)', a: 'Nonpolar covalent', w: 'Below 0.4 is treated as nonpolar, so hydrocarbons and lipid tails do not dissolve in water.' },
         { q: 'N&ndash;H (&Delta;EN = 0.84)', a: 'Polar covalent', w: 'N pulls the electrons. This bond makes protein hydrogen bonds possible.' },
-        { q: 'C&ndash;O (&Delta;EN = 0.89)', a: 'Polar covalent', w: 'Between 0.4 and 1.7.' },
         { q: 'O&ndash;H (&Delta;EN = 1.24)', a: 'Polar covalent', w: 'Oxygen is much more electronegative than hydrogen.' },
         { q: 'Mg&ndash;O (&Delta;EN = 2.13)', a: 'Ionic', w: 'Metal and nonmetal with a large difference.' },
         { q: 'Na&ndash;Cl (&Delta;EN = 2.23)', a: 'Ionic', w: 'Sodium transfers its electron to chlorine.' }
@@ -439,14 +428,14 @@
       /* ---- Lewis structure walkthrough ---- */
       var VAL = { H: 1, C: 4, N: 5, O: 6, Cl: 7 };
       var MOL = [
-        { h: 'H<sub>2</sub>O', n: 'Water', atoms: [{ s: 'O', x: 130, y: 65, a: [135, 45], l1: 0, l: 2 }, { s: 'H', x: 88, y: 112 }, { s: 'H', x: 172, y: 112 }], bonds: [[0, 1, 1], [0, 2, 1]], ctr: 'Oxygen is the central atom. Hydrogen can never be central because it forms only one bond.', fin: 'The remaining 4 electrons go on oxygen as two lone pairs. O has 8 and each H has 2.', shape: 'Bent', ang: '104.5\u00b0', grp: '4 electron groups (2 bonds + 2 lone pairs)', pol: 'Polar: the bent shape means the two polar O\u2013H bonds do not cancel.' },
-        { h: 'NH<sub>3</sub>', n: 'Ammonia', atoms: [{ s: 'N', x: 130, y: 62, a: [90], l1: 0, l: 1 }, { s: 'H', x: 85, y: 108 }, { s: 'H', x: 130, y: 126 }, { s: 'H', x: 175, y: 108 }], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1]], ctr: 'Nitrogen is the central atom.', fin: 'The remaining 2 electrons go on nitrogen as one lone pair. N has 8 and each H has 2.', shape: 'Trigonal pyramidal', ang: 'about 107\u00b0', grp: '4 electron groups (3 bonds + 1 lone pair)', pol: 'Polar: the lone pair makes the shape asymmetrical.' },
-        { h: 'CH<sub>4</sub>', n: 'Methane', atoms: [{ s: 'C', x: 130, y: 80 }, { s: 'H', x: 130, y: 30 }, { s: 'H', x: 130, y: 132 }, { s: 'H', x: 80, y: 80 }, { s: 'H', x: 180, y: 80 }], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]], ctr: 'Carbon is the central atom.', fin: 'No electrons are left. Carbon has 4 bonds (8 electrons) and each H has 2.', shape: 'Tetrahedral', ang: '109.5\u00b0', grp: '4 electron groups (4 bonds, no lone pairs)', pol: 'Nonpolar: symmetrical shape and nearly nonpolar C\u2013H bonds.' },
-        { h: 'CO<sub>2</sub>', n: 'Carbon dioxide', atoms: [{ s: 'O', x: 55, y: 80, a: [90, 270, 180], l1: 3, l: 2 }, { s: 'C', x: 130, y: 80 }, { s: 'O', x: 205, y: 80, a: [90, 270, 0], l1: 3, l: 2 }], bonds: [[0, 1, 2], [1, 2, 2]], ctr: 'Carbon is the central atom (the least electronegative atom).', fin: 'Carbon has only 4 electrons. Each oxygen shares one lone pair, forming two double bonds so every atom has 8.', shape: 'Linear', ang: '180\u00b0', grp: '2 electron groups (2 double bonds)', pol: 'Nonpolar: the two polar C=O bonds point in opposite directions and cancel.' },
-        { h: 'HCl', n: 'Hydrogen chloride', atoms: [{ s: 'H', x: 95, y: 80 }, { s: 'Cl', x: 165, y: 80, a: [90, 270, 0], l1: 3, l: 3 }], bonds: [[0, 1, 1]], ctr: 'Diatomic molecule: only two atoms, so there is no central atom.', fin: 'All 8 electrons are used: H has 2 and Cl has 8, so one single bond is enough.', shape: 'Linear (diatomic)', ang: '180\u00b0', grp: 'Diatomic: always linear', pol: 'Polar: Cl pulls electrons more strongly than H.' },
+        { h: 'H<sub>2</sub>O', n: 'Water', atoms: [{ s: 'O', x: 130, y: 65, a: [135, 45], l1: 0, l: 2 }, { s: 'H', x: 88, y: 112 }, { s: 'H', x: 172, y: 112 }], bonds: [[0, 1, 1], [0, 2, 1]], ctr: 'Oxygen is the central atom. Hydrogen can never be central because it forms only one bond.', fin: 'The remaining 4 electrons go on oxygen as two lone pairs. O has 8 and each H has 2.', shape: 'Bent', ang: '104.5\u00b0', grp: '4 groups (2 bonds + 2 lone pairs)', pol: 'Polar: the bent shape means the two polar O\u2013H bonds do not cancel.' },
+        { h: 'NH<sub>3</sub>', n: 'Ammonia', atoms: [{ s: 'N', x: 130, y: 62, a: [90], l1: 0, l: 1 }, { s: 'H', x: 85, y: 108 }, { s: 'H', x: 130, y: 126 }, { s: 'H', x: 175, y: 108 }], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1]], ctr: 'Nitrogen is the central atom.', fin: 'The remaining 2 electrons go on nitrogen as one lone pair. N has 8 and each H has 2.', shape: 'Trigonal pyramidal', ang: 'about 107\u00b0', grp: '4 groups (3 bonds + 1 lone pair)', pol: 'Polar: the lone pair makes the shape asymmetrical.' },
+        { h: 'CH<sub>4</sub>', n: 'Methane', atoms: [{ s: 'C', x: 130, y: 80 }, { s: 'H', x: 130, y: 30 }, { s: 'H', x: 130, y: 132 }, { s: 'H', x: 80, y: 80 }, { s: 'H', x: 180, y: 80 }], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]], ctr: 'Carbon is the central atom.', fin: 'No electrons are left. Carbon has 4 bonds (8 electrons) and each H has 2.', shape: 'Tetrahedral', ang: '109.5\u00b0', grp: '4 groups (4 bonds)', pol: 'Nonpolar: symmetrical shape and nearly nonpolar C\u2013H bonds.' },
+        { h: 'CO<sub>2</sub>', n: 'Carbon dioxide', atoms: [{ s: 'O', x: 55, y: 80, a: [90, 270, 180], l1: 3, l: 2 }, { s: 'C', x: 130, y: 80 }, { s: 'O', x: 205, y: 80, a: [90, 270, 0], l1: 3, l: 2 }], bonds: [[0, 1, 2], [1, 2, 2]], ctr: 'Carbon is the central atom (the least electronegative).', fin: 'Carbon has only 4 electrons. Each oxygen shares one lone pair, forming two double bonds so every atom has 8.', shape: 'Linear', ang: '180\u00b0', grp: '2 groups (2 double bonds)', pol: 'Nonpolar: the two polar C=O bonds point in opposite directions and cancel.' },
+        { h: 'HCl', n: 'Hydrogen chloride', atoms: [{ s: 'H', x: 95, y: 80 }, { s: 'Cl', x: 165, y: 80, a: [90, 270, 0], l1: 3, l: 3 }], bonds: [[0, 1, 1]], ctr: 'Diatomic molecule: two atoms, so there is no central atom.', fin: 'All 8 electrons are used: H has 2 and Cl has 8, so one single bond is enough.', shape: 'Linear (diatomic)', ang: '180\u00b0', grp: 'Diatomic: always linear', pol: 'Polar: Cl pulls electrons more strongly than H.' },
         { h: 'O<sub>2</sub>', n: 'Oxygen gas', atoms: [{ s: 'O', x: 95, y: 80, a: [90, 270, 180], l1: 3, l: 2 }, { s: 'O', x: 165, y: 80, a: [90, 270, 0], l1: 2, l: 2 }], bonds: [[0, 1, 2]], ctr: 'Diatomic molecule: no central atom.', fin: 'One oxygen has only 6 electrons, so the atoms share a second pair. A double bond gives each oxygen 8.', shape: 'Linear (diatomic)', ang: '180\u00b0', grp: 'Diatomic: always linear', pol: 'Nonpolar: identical atoms share equally.' },
-        { h: 'N<sub>2</sub>', n: 'Nitrogen gas', atoms: [{ s: 'N', x: 100, y: 80, a: [180, 90], l1: 2, l: 1 }, { s: 'N', x: 160, y: 80, a: [0, 90], l1: 2, l: 1 }], bonds: [[0, 1, 3]], ctr: 'Diatomic molecule: no central atom.', fin: 'Each nitrogen has only 6 electrons, so the atoms share two more pairs. A triple bond gives each nitrogen 8.', shape: 'Linear (diatomic)', ang: '180\u00b0', grp: 'Diatomic: always linear', pol: 'Nonpolar: identical atoms share equally. The triple bond is very strong.' },
-        { h: 'HCN', n: 'Hydrogen cyanide', atoms: [{ s: 'H', x: 62, y: 80 }, { s: 'C', x: 130, y: 80 }, { s: 'N', x: 198, y: 80, a: [0, 90, 270], l1: 3, l: 1 }], bonds: [[0, 1, 1], [1, 2, 3]], ctr: 'Carbon is the central atom (hydrogen can only form one bond).', fin: 'Carbon has only 4 electrons, so carbon and nitrogen share two more pairs. The triple bond gives C and N each 8, and H has 2.', shape: 'Linear', ang: '180\u00b0', grp: '2 electron groups (one single bond and one triple bond)', pol: 'Polar: the bond dipoles do not cancel.' }
+        { h: 'N<sub>2</sub>', n: 'Nitrogen gas', atoms: [{ s: 'N', x: 100, y: 80, a: [180, 90], l1: 2, l: 1 }, { s: 'N', x: 160, y: 80, a: [0, 90], l1: 2, l: 1 }], bonds: [[0, 1, 3]], ctr: 'Diatomic molecule: no central atom.', fin: 'Each nitrogen has only 6 electrons, so the atoms share two more pairs. A triple bond gives each nitrogen 8.', shape: 'Linear (diatomic)', ang: '180\u00b0', grp: 'Diatomic: always linear', pol: 'Nonpolar. The triple bond is very strong.' },
+        { h: 'HCN', n: 'Hydrogen cyanide', atoms: [{ s: 'H', x: 62, y: 80 }, { s: 'C', x: 130, y: 80 }, { s: 'N', x: 198, y: 80, a: [0, 90, 270], l1: 3, l: 1 }], bonds: [[0, 1, 1], [1, 2, 3]], ctr: 'Carbon is central (hydrogen can only form one bond).', fin: 'Carbon has only 4 electrons, so C and N share two more pairs. The triple bond gives C and N each 8, and H has 2.', shape: 'Linear', ang: '180\u00b0', grp: '2 groups (a single and a triple bond)', pol: 'Polar: the bond dipoles do not cancel.' }
       ];
       var msel = $('mol-sel'), mo = '', stage = 0;
       MOL.forEach(function (m, i) { mo += '<option value="' + i + '">' + m.n + ' (' + m.h.replace(/<[^>]+>/g, '') + ')</option>'; });
@@ -485,14 +474,14 @@
         var m = MOL[+msel.value], counts = {}, order = [], total = 0;
         m.atoms.forEach(function (a) { if (!counts[a.s]) { counts[a.s] = 0; order.push(a.s); } counts[a.s]++; total += VAL[a.s]; });
         var br = order.map(function (k) { return counts[k] + ' ' + k + ' \u00d7 ' + VAL[k]; }).join(' + ');
-        var sb = m.bonds.length, r = total - 2 * sb, k1 = 0;
+        var sb = m.bonds.length, r = total - 2 * sb, k1 = 0, t;
         m.atoms.forEach(function (a) { k1 += a.l1 || 0; });
-        var r2 = r - 2 * k1, t;
+        var r2 = r - 2 * k1;
         if (stage === 0) { t = '<p><strong>Step 1: Count valence electrons.</strong></p><p>' + m.h + ': ' + br + ' = <strong>' + total + ' electrons</strong>.</p>'; }
         else if (stage === 1) { t = '<p><strong>Step 2: Arrange the atoms.</strong></p><p>' + m.ctr + '</p>'; }
         else if (stage === 2) { t = '<p><strong>Step 3: Connect atoms with single bonds.</strong></p><p>' + sb + ' bond' + (sb > 1 ? 's' : '') + ' &times; 2 = ' + (2 * sb) + ' electrons used. <strong>' + r + ' remain.</strong></p>'; }
-        else if (stage === 3) { t = '<p><strong>Step 4: Complete the outer atoms.</strong></p>' + (k1 === 0 ? '<p>Outer atoms here are hydrogen, which needs only 2 electrons (its bond already gives it that). Nothing is added. <strong>' + r + ' electrons remain.</strong></p>' : '<p>Add lone pairs to give outer atoms their octets: ' + k1 + ' pair' + (k1 > 1 ? 's' : '') + ' = ' + (2 * k1) + ' electrons. <strong>' + r2 + ' remain.</strong></p>'); }
-        else { t = '<p><strong>Step 5: Finish the central atom and check octets.</strong></p><p>' + m.fin + '</p><p>Check: every atom has an octet (or a duet for H), and the total is ' + total + ' electrons. &#10003;</p><p><strong>Shape:</strong> ' + m.shape + ' (' + m.ang + ')<br><strong>Groups:</strong> ' + m.grp + '<br><strong>Polarity:</strong> ' + m.pol + '</p>'; }
+        else if (stage === 3) { t = '<p><strong>Step 4: Complete the outer atoms.</strong></p>' + (k1 === 0 ? '<p>The outer atoms are hydrogen, which needs only 2 electrons (its bond gives it that). Nothing is added. <strong>' + r + ' electrons remain.</strong></p>' : '<p>Add lone pairs toward octets: ' + k1 + ' pair' + (k1 > 1 ? 's' : '') + ' = ' + (2 * k1) + ' electrons. <strong>' + r2 + ' remain.</strong></p>'); }
+        else { t = '<p><strong>Step 5: Finish the central atom and check octets.</strong></p><p>' + m.fin + '</p><p>Check: every atom has an octet (a duet for H) and the total is ' + total + ' electrons. &#10003;</p><p><strong>Shape:</strong> ' + m.shape + ' (' + m.ang + ')<br><strong>Groups:</strong> ' + m.grp + '<br><strong>Polarity:</strong> ' + m.pol + '</p>'; }
         $('mol-out').innerHTML = t;
         drawMol(m, stage);
         Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) { b.className = 'btn ' + (+b.getAttribute('data-st') === stage ? 'active' : 'secondary'); });
@@ -500,7 +489,7 @@
       $('stepper').addEventListener('click', function (e) {
         var b = e.target.closest('button');
         if (!b) { return; }
-        if (b.id === 'st-next') { stage = (stage + 1) % 5; } else { stage = +b.getAttribute('data-st'); }
+        stage = b.id === 'st-next' ? (stage + 1) % 5 : +b.getAttribute('data-st');
         showMol();
       });
       msel.addEventListener('change', function () { stage = 0; showMol(); });
@@ -510,14 +499,20 @@
         { q: 'CH<sub>4</sub> shape?', o: ['Linear', 'Bent', 'Trigonal pyramidal', 'Tetrahedral'], a: 'Tetrahedral', w: '4 bonds, no lone pairs: 109.5&deg;.' },
         { q: 'NH<sub>3</sub> shape?', o: ['Linear', 'Bent', 'Trigonal pyramidal', 'Tetrahedral'], a: 'Trigonal pyramidal', w: '3 bonds + 1 lone pair.' },
         { q: 'H<sub>2</sub>O shape?', o: ['Linear', 'Bent', 'Trigonal pyramidal', 'Tetrahedral'], a: 'Bent', w: '2 bonds + 2 lone pairs.' },
-        { q: 'CO<sub>2</sub> shape?', o: ['Linear', 'Bent', 'Trigonal pyramidal', 'Tetrahedral'], a: 'Linear', w: 'Two electron groups spread to 180&deg;.' },
         { q: 'Is CO<sub>2</sub> a polar molecule?', a: 'Nonpolar', w: 'The two polar bonds point in opposite directions and cancel.' },
         { q: 'Is H<sub>2</sub>O a polar molecule?', a: 'Polar', w: 'The bent shape means the O&ndash;H bond dipoles add up.' },
-        { q: 'Is CH<sub>4</sub> a polar molecule?', a: 'Nonpolar', w: 'Symmetrical shape and nearly nonpolar bonds.' },
-        { q: 'Is NH<sub>3</sub> a polar molecule?', a: 'Polar', w: 'The pyramid shape and lone pair are asymmetrical.' }
+        { q: 'Is CH<sub>4</sub> a polar molecule?', a: 'Nonpolar', w: 'Symmetrical shape and nearly nonpolar bonds.' }
       ], ['Polar', 'Nonpolar']);
 
       var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
       Array.prototype.forEach.call(boxes, function (b) {
         b.addEventListener('change', function () {
-          var
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
