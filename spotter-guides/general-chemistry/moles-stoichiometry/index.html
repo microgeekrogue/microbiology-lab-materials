@@ -1,1 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for molar mass, mole conversions, balancing equations, stoichiometry, limiting reactants, and percent yield.">
+  <title>Moles &amp; Stoichiometry Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 22px; color: var(--muted); font-size: 0.94rem; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    td.ok { color: #0d6b3b; font-weight: 700; } td.no { color: #8a3b3b; font-weight: 700; }
+    tr.lim td, tr.lim th { background: #fff4d6; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex: 1 1 150px; flex-direction: column; gap: 5px; min-width: 120px; max-width: 360px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip-btn { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: #f3f7fa; font: inherit; font-size: 0.8rem; cursor: pointer; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .output.error { border-left-color: #b4513f; background: #fdf0ed; }
+    .output p { margin-bottom: 8px; }
+    .big { color: var(--navy); font-size: 1.5rem; font-weight: 700; }
+    .setup { margin-bottom: 8px; font-size: 1.02rem; }
+    .frac { display: inline-flex; flex-direction: column; margin: 0 4px; text-align: center; vertical-align: middle; font-size: 0.92em; }
+    .frac span { padding: 0 8px; }
+    .frac span:first-child { border-bottom: 2px solid var(--navy); }
+    .map { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 22px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-align: center; }
+    .map b { padding: 10px 18px; border: 2px solid var(--teal); border-radius: 10px; color: var(--teal); background: var(--teal-light); }
+    .map i { color: var(--muted); font-size: 0.78rem; font-style: normal; }
+    .eqline { margin-bottom: 12px; color: var(--navy); font-size: 1.25rem; font-weight: 700; }
+    .coefs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .coef { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: #f3f7fa; }
+    .coef b { min-width: 22px; text-align: center; color: var(--teal); }
+    .coef button { width: 28px; height: 28px; padding: 0; border: 1px solid #b7d8d5; border-radius: 6px; color: var(--teal); background: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn, .chip-btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Count • Convert • Balance • Predict</p>
+      <h1>Moles &amp; Stoichiometry Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Molar Mass</span><span>Mole Conversions</span><span>Balancing Equations</span><span>Stoichiometry</span><span>Limiting Reactant</span><span>Percent Yield</span>
+      </div>
+    </header>
+
+    <p class="intro">Can you move between grams, moles, and particles, balance an equation, and use the coefficients to predict how much of a substance is used or made?</p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>Atoms are too small to count one by one, so chemists count them in groups called <strong>moles</strong>. You can&rsquo;t weigh a mole ratio, but you <em>can</em> weigh grams, so every problem is a chain: <strong>grams &rarr; moles &rarr; (mole ratio from the equation) &rarr; moles &rarr; grams</strong>. This page is <strong>interactive</strong>: type your own formulas and amounts. Nothing is saved.</p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Find Molar Mass?</h2>
+      <span class="criterion">Skill • Molar mass</span>
+      <p class="section-intro">The molar mass is the mass of one mole in grams. Add the atomic masses from the periodic table for every atom in the formula.</p>
+
+      <div class="image-grid">
+        <article class="card c-teal"><p class="card-label">Definition</p><div class="example-slot">1 mol = 6.022 &times; 10<sup>23</sup><small>Avogadro&rsquo;s number</small></div><h3 class="term">The Mole</h3><p class="note"><span class="clue-label">Look for</span>A counting unit, like a dozen. A mole of any substance has 6.022 &times; 10<sup>23</sup> particles (atoms, molecules, or formula units).</p></article>
+        <article class="card c-gold"><p class="card-label">Definition</p><div class="example-slot">g/mol<small>grams in one mole</small></div><h3 class="term">Molar Mass</h3><p class="note"><span class="clue-label">Look for</span>Sum of atomic masses. Water: 2(1.008) + 15.999 = 18.02 g/mol.</p></article>
+        <article class="card c-blue"><p class="card-label">Bridge</p><div class="example-slot">coefficients<small>from the balanced equation</small></div><h3 class="term">Mole Ratio</h3><p class="note"><span class="clue-label">Look for</span>The coefficients compare <em>moles</em> (not grams). In 2H<sub>2</sub> + O<sub>2</sub> &rarr; 2H<sub>2</sub>O, 2 mol H<sub>2</sub> gives 2 mol H<sub>2</sub>O.</p></article>
+        <article class="card c-purple"><p class="card-label">Tip</p><div class="example-slot">Parentheses<small>multiply what is inside</small></div><h3 class="term">Count Every Atom</h3><p class="note"><span class="clue-label">Look for</span>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> has 3 Ca, 2 P, and 8 O.</p></article>
+      </div>
+
+      <div class="tool" aria-labelledby="t1h">
+        <h3 id="t1h">Interactive: Molar Mass Calculator</h3>
+        <p class="tool-desc">Type a formula (capital letters matter: Co is cobalt, CO is carbon monoxide). Parentheses work. Supported: H, Li, C, N, O, F, Na, Mg, Al, Si, P, S, Cl, K, Ca, Fe, Cu, Zn, Br, Ag, I.</p>
+        <div class="field-row"><div class="field"><label for="mm-f">Formula</label><input type="text" id="mm-f" value="C6H12O6" autocomplete="off"></div><button class="btn" type="button" id="mm-go">Calculate</button></div>
+        <div class="chip-row" aria-label="Try an example">
+          <button class="chip-btn" type="button" data-mm="H2O">H2O</button><button class="chip-btn" type="button" data-mm="CO2">CO2</button><button class="chip-btn" type="button" data-mm="C6H12O6">C6H12O6</button><button class="chip-btn" type="button" data-mm="NaHCO3">NaHCO3</button><button class="chip-btn" type="button" data-mm="Ca3(PO4)2">Ca3(PO4)2</button><button class="chip-btn" type="button" data-mm="Mg(OH)2">Mg(OH)2</button><button class="chip-btn" type="button" data-mm="C10H16N5O13P3">ATP</button>
+        </div>
+        <div class="output" id="mm-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Convert Moles, Particles, and Grams?</h2>
+      <span class="criterion">Skill • Convert moles, particles, and grams</span>
+      <p class="section-intro">Moles are the center of the map. Every trip goes <em>through</em> moles.</p>
+
+      <div class="map" role="img" aria-label="Mole map: grams to moles using molar mass, moles to particles using Avogadro's number">
+        <b>Grams</b><i>&divide; molar mass<br>&times; molar mass &rarr;</i><b>Moles</b><i>&times; 6.022&times;10<sup>23</sup><br>&divide; 6.022&times;10<sup>23</sup> &rarr;</i><b>Particles</b>
+      </div>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t2h">
+        <h3 id="t2h">Interactive: Mole Converter</h3>
+        <p class="tool-desc">Enter a formula, an amount, and its unit. You will see all three quantities and the conversion steps. Answers keep the sig figs of your amount. Particles are molecules (covalent) or formula units (ionic).</p>
+        <div class="field-row">
+          <div class="field"><label for="cv-f">Formula</label><input type="text" id="cv-f" value="H2O" autocomplete="off"></div>
+          <div class="field"><label for="cv-a">Amount (3.01e23 works)</label><input type="text" id="cv-a" value="36.0" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:170px"><label for="cv-u">Unit</label><select id="cv-u"><option value="g">grams</option><option value="mol">moles</option><option value="p">particles</option></select></div>
+          <button class="btn" type="button" id="cv-go">Convert</button>
+        </div>
+        <div class="output" id="cv-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="t3h">
+        <h3 id="t3h">Interactive: Solution Maker (Molarity)</h3>
+        <p class="tool-desc">Molarity (M) = moles of solute &divide; liters of solution. How many grams do you weigh out to make a solution?</p>
+        <div class="field-row">
+          <div class="field"><label for="sm-f">Solute formula</label><input type="text" id="sm-f" value="NaCl" autocomplete="off"></div>
+          <div class="field"><label for="sm-m">Molarity (mol/L)</label><input type="text" id="sm-m" value="0.154" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="sm-v">Volume (mL)</label><input type="text" id="sm-v" value="500." inputmode="decimal" autocomplete="off"></div>
+          <button class="btn" type="button" id="sm-go">Calculate</button>
+        </div>
+        <div class="output" id="sm-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h"><h3 id="q1h">Quick Check 1: Moles, Mass, and Particles</h3><div id="quiz-mole"></div></div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Balance Chemical Equations?</h2>
+      <span class="criterion">Skill • Balance chemical equations</span>
+      <p class="section-intro">The same atoms must appear on both sides, so change <strong>coefficients</strong>, never subscripts. The balanced equation provides the mole ratios for stoichiometry.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t4h">
+        <h3 id="t4h">Interactive: Equation Balancer</h3>
+        <p class="tool-desc">Use + and &minus; to set coefficients. The atom table turns green when both sides match.</p>
+        <div class="field-row"><div class="field" style="max-width:420px"><label for="eq-sel">Equation</label><select id="eq-sel"></select></div><button class="btn secondary" type="button" id="eq-ans">Show answer</button><button class="btn secondary" type="button" id="eq-reset">Reset</button></div>
+        <div class="eqline" id="eq-line"></div>
+        <div class="coefs" id="eq-coefs"></div>
+        <div class="table-wrapper"><table aria-label="Atom count"><thead><tr><th scope="col">Element</th><th scope="col">Reactants</th><th scope="col">Products</th><th scope="col">Balanced?</th></tr></thead><tbody id="eq-body"></tbody></table></div>
+        <div class="output" id="eq-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">Balancing Tips</h2>
+          <ol>
+            <li>Count the atoms of each element on both sides.</li>
+            <li>Balance elements that appear in only one compound first. Do H and O last.</li>
+            <li>Treat a polyatomic ion (like PO<sub>4</sub>) as one unit if it stays together.</li>
+            <li>Recount, and reduce to the smallest whole numbers.</li>
+          </ol></section>
+        <section class="box health-box" aria-labelledby="h3b"><h2 id="h3b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Cellular respiration is balanced: 1 glucose uses 6 O<sub>2</sub> and makes 6 CO<sub>2</sub>.</li>
+            <li>Dose and IV solution calculations use molar mass and molarity.</li>
+            <li>Antacid strength is about how many moles of acid a tablet can neutralize.</li>
+            <li>Lab values (such as mmol/L) are mole-based.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="guide-section" aria-labelledby="s4">
+      <h2 class="section-title" id="s4"><span class="section-number" aria-hidden="true">04</span>Can I Solve Stoichiometry Problems?</h2>
+      <span class="criterion">Skill • Solve stoichiometry problems</span>
+      <p class="section-intro">Four moves: <strong>grams of A &rarr; moles of A &rarr; moles of B &rarr; grams of B</strong>. The middle move uses the mole ratio from the balanced equation.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t5h">
+        <h3 id="t5h">Interactive: Stoichiometry Path Builder</h3>
+        <p class="tool-desc">Choose a balanced reaction, a given substance with an amount, and a substance to find.</p>
+        <div class="field-row">
+          <div class="field" style="max-width:380px"><label for="st-rx">Reaction</label><select id="st-rx"></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="st-g">Given substance</label><select id="st-g"></select></div>
+          <div class="field" style="flex:0 1 130px"><label for="st-a">Amount</label><input type="text" id="st-a" value="25.0" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="flex:0 1 120px"><label for="st-u">Unit</label><select id="st-u"><option value="g">grams</option><option value="mol">moles</option></select></div>
+          <div class="field"><label for="st-w">Find</label><select id="st-w"></select></div>
+        </div>
+        <div class="output" id="st-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="t6h">
+        <h3 id="t6h">Interactive: Limiting Reactant and Percent Yield</h3>
+        <p class="tool-desc">When both reactants are given, the one that runs out first limits how much product forms. Divide each reactant&rsquo;s moles by its coefficient. The smaller number is the limiting reactant.</p>
+        <div class="field-row">
+          <div class="field" style="max-width:380px"><label for="lm-rx">Reaction</label><select id="lm-rx"></select></div>
+          <div class="field"><label for="lm-p">Product to find</label><select id="lm-p"></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="lm-a" id="lm-la">Grams of reactant 1</label><input type="text" id="lm-a" value="10.0" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="lm-b" id="lm-lb">Grams of reactant 2</label><input type="text" id="lm-b" value="10.0" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="lm-y">Actual yield, g (optional)</label><input type="text" id="lm-y" placeholder="e.g., 8.5" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="output" id="lm-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h"><h3 id="q2h">Quick Check 2: Mole Ratios and Yield</h3><div id="quiz-stoich"></div></div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c4"><h2 id="c4">Key Definitions</h2>
+          <ul>
+            <li><strong>Theoretical yield:</strong> the maximum product, calculated from the limiting reactant.</li>
+            <li><strong>Actual yield:</strong> what you really collect in the lab.</li>
+            <li><strong>Percent yield</strong> = actual &divide; theoretical &times; 100%.</li>
+            <li><strong>Excess reactant:</strong> what is left over when the limiting reactant is gone.</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h4b"><h2 id="h4b">Biochemistry Connections</h2>
+          <ul>
+            <li>180 g (1 mol) of glucose can produce up to 264 g (6 mol) of CO<sub>2</sub> in respiration.</li>
+            <li>Metabolic pathways have fixed ratios, such as 2 ATP per glucose in glycolysis.</li>
+            <li>Enzyme reactions follow the same mole ratios as any other reaction.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Using grams in the mole ratio. The ratio compares <strong>moles</strong>.</li>
+        <li>Forgetting to balance the equation first.</li>
+        <li>Changing subscripts instead of coefficients.</li>
+        <li>Leaving out the subscript or parentheses multiplier when finding molar mass.</li>
+        <li>Using the wrong molar mass, such as O instead of O<sub>2</sub>.</li>
+        <li>Choosing the limiting reactant by smallest mass instead of smallest moles &divide; coefficient.</li>
+        <li>Rounding too early or reporting too many sig figs.</li>
+        <li>Calling percent yield more than 100% a success. It usually means impurities or errors.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can calculate the molar mass of any compound, including ones with parentheses.</span></label>
+      <label class="item"><input type="checkbox"><span>I can convert between grams and moles using molar mass.</span></label>
+      <label class="item"><input type="checkbox"><span>I can convert between moles and particles using Avogadro&rsquo;s number.</span></label>
+      <label class="item"><input type="checkbox"><span>I can balance an equation by changing coefficients only.</span></label>
+      <label class="item"><input type="checkbox"><span>I can use the mole ratio to solve gram-to-gram problems.</span></label>
+      <label class="item"><input type="checkbox"><span>I can find the limiting reactant and the theoretical yield.</span></label>
+      <label class="item"><input type="checkbox"><span>I can calculate percent yield and grams needed for a molar solution.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Moles &amp; Stoichiometry Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var NA = 6.022e23, TIMES = ' \u00d7 ';
+
+      function out(id, html, err) { var el = $(id); el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+      function subF(f) { return f.replace(/(\d+)/g, '<sub>$1</sub>'); }
+      function fr(t, b) { return '<span class="frac"><span>' + t + '</span><span>' + b + '</span></span>'; }
+      function fmt(x, n) {
+        var s = x.toPrecision(n);
+        if (s.indexOf('e') !== -1) { var p = s.split('e'); return p[0] + TIMES + '10<sup>' + parseInt(p[1], 10) + '</sup>'; }
+        return s;
+      }
+      function fmtE(x, n) { var p = x.toExponential(n - 1).split('e'); return p[0] + TIMES + '10<sup>' + parseInt(p[1], 10) + '</sup>'; }
+      function sf(str) {
+        var s = String(str).trim().replace(/,/g, ''), m = s.match(/^([+-]?)(\d*\.?\d*)(?:[eE]([+-]?\d+))?$/);
+        if (!m || !/\d/.test(m[2])) { return null; }
+        var d = m[2].replace('.', ''), t = d.replace(/^0+/, ''), v = Number(s);
+        if (!t) { return { n: 1, v: v }; }
+        if (m[2].indexOf('.') === -1) { t = t.replace(/0+$/, ''); }
+        return { n: Math.max(1, t.length), v: v };
+      }
+
+      var AM = { H: 1.008, Li: 6.94, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Na: 22.990, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, K: 39.098, Ca: 40.078, Fe: 55.845, Cu: 63.546, Zn: 65.38, Br: 79.904, Ag: 107.868, I: 126.904 };
+      function parse(f) {
+        var i = 0;
+        function num() { var s = ''; while (i < f.length && /\d/.test(f[i])) { s += f[i++]; } return s ? parseInt(s, 10) : 1; }
+        function grp() {
+          var c = {}, k;
+          while (i < f.length && f[i] !== ')') {
+            if (f[i] === '(') {
+              i++; var inner = grp();
+              if (f[i] !== ')') { throw 'Missing closing parenthesis.'; }
+              i++; var n = num();
+              for (k in inner) { c[k] = (c[k] || 0) + inner[k] * n; }
+            } else if (/[A-Z]/.test(f[i])) {
+              var e = f[i++];
+              while (i < f.length && /[a-z]/.test(f[i])) { e += f[i++]; }
+              if (!AM[e]) { throw 'Element "' + e + '" is not in this tool.'; }
+              c[e] = (c[e] || 0) + num();
+            } else { throw 'Use capital letters for elements (for example, NaCl, not nacl) and digits for subscripts.'; }
+          }
+          return c;
+        }
+        try {
+          f = f.trim();
+          if (!f) { return { err: 'Enter a formula.' }; }
+          var c = grp();
+          if (i < f.length) { throw 'Unmatched parenthesis.'; }
+          var M = 0, k2;
+          for (k2 in c) { M += c[k2] * AM[k2]; }
+          return { c: c, M: M };
+        } catch (e) { return { err: String(e) }; }
+      }
+
+      /* Tool 1: molar mass */
+      function mmCalc() {
+        var f = $('mm-f').value, p = parse(f);
+        if (p.err) { out('mm-out', p.err, true); return; }
+        var rows = '', k;
+        for (k in p.c) { rows += '<tr><th scope="row">' + k + '</th><td>' + p.c[k] + '</td><td>' + AM[k] + '</td><td>' + (p.c[k] * AM[k]).toFixed(3) + '</td></tr>'; }
+        out('mm-out', '<div class="table-wrapper" style="background:#fff"><table aria-label="Molar mass breakdown"><thead><tr><th scope="col">Element</th><th scope="col">Atoms</th><th scope="col">Atomic mass (g/mol)</th><th scope="col">Subtotal</th></tr></thead><tbody>' + rows + '</tbody></table></div><p style="margin-top:12px" class="big">' + subF(f.trim()) + ' = ' + p.M.toFixed(2) + ' g/mol</p><p>So 1 mol of ' + subF(f.trim()) + ' has a mass of ' + p.M.toFixed(2) + ' g.</p>', false);
+      }
+      $('mm-go').addEventListener('click', mmCalc);
+      $('mm-f').addEventListener('keydown', function (e) { if (e.key === 'Enter') { mmCalc(); } });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mm]'), function (b) { b.addEventListener('click', function () { $('mm-f').value = b.getAttribute('data-mm'); mmCalc(); }); });
+      mmCalc();
+
+      /* Tool 2: mole converter */
+      function conv() {
+        var f = $('cv-f').value.trim(), p = parse(f), a = sf($('cv-a').value), u = $('cv-u').value;
+        if (p.err) { out('cv-out', p.err, true); return; }
+        if (!a || a.v <= 0) { out('cv-out', 'Enter a positive amount.', true); return; }
+        var M = p.M, n = a.n, mol, g, part, F = subF(f), Ms = M.toFixed(2), steps;
+        if (u === 'g') { g = a.v; mol = g / M; part = mol * NA; steps = '<div class="setup">' + fmt(g, n) + ' g ' + F + ' ' + '\u00d7' + ' ' + fr('1 mol ' + F, Ms + ' g ' + F) + ' = <strong>' + fmt(mol, n) + ' mol</strong></div><div class="setup">' + fmt(mol, n) + ' mol \u00d7 ' + fr('6.022 \u00d7 10<sup>23</sup> particles', '1 mol') + ' = <strong>' + fmtE(part, n) + ' particles</strong></div>'; }
+        else if (u === 'mol') { mol = a.v; g = mol * M; part = mol * NA; steps = '<div class="setup">' + fmt(mol, n) + ' mol ' + F + ' \u00d7 ' + fr(Ms + ' g ' + F, '1 mol ' + F) + ' = <strong>' + fmt(g, n) + ' g</strong></div><div class="setup">' + fmt(mol, n) + ' mol \u00d7 ' + fr('6.022 \u00d7 10<sup>23</sup> particles', '1 mol') + ' = <strong>' + fmtE(part, n) + ' particles</strong></div>'; }
+        else { part = a.v; mol = part / NA; g = mol * M; steps = '<div class="setup">' + fmtE(part, n) + ' particles \u00d7 ' + fr('1 mol', '6.022 \u00d7 10<sup>23</sup> particles') + ' = <strong>' + fmt(mol, n) + ' mol</strong></div><div class="setup">' + fmt(mol, n) + ' mol \u00d7 ' + fr(Ms + ' g ' + F, '1 mol ' + F) + ' = <strong>' + fmt(g, n) + ' g</strong></div>'; }
+        out('cv-out', steps + '<p style="margin-top:10px"><strong>Summary:</strong> ' + fmt(g, n) + ' g = ' + fmt(mol, n) + ' mol = ' + fmtE(part, n) + ' particles of ' + F + ' (molar mass ' + Ms + ' g/mol).</p>', false);
+      }
+      $('cv-go').addEventListener('click', conv);
+      ['cv-f', 'cv-a'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { conv(); } }); });
+      $('cv-u').addEventListener('change', conv);
+      conv();
+
+      /* Tool 3: solution maker */
+      function solMaker() {
+        var f = $('sm-f').value.trim(), p = parse(f), m = sf($('sm-m').value), v = sf($('sm-v').value);
+        if (p.err) { out('sm-out', p.err, true); return; }
+        if (!m || !v || m.v <= 0 || v.v <= 0) { out('sm-out', 'Enter a positive molarity and volume.', true); return; }
+        var n = Math.min(m.n, v.n), L = v.v / 1000, mol = m.v * L, g = mol * p.M, F = subF(f);
+        out('sm-out', '<div class="setup">' + fmt(v.v, v.n) + ' mL \u00d7 ' + fr('1 L', '1000 mL') + ' = ' + fmt(L, v.n) + ' L</div><div class="setup">' + fmt(L, v.n) + ' L \u00d7 ' + fr(fmt(m.v, m.n) + ' mol', '1 L') + ' = ' + fmt(mol, n) + ' mol ' + F + '</div><div class="setup">' + fmt(mol, n) + ' mol \u00d7 ' + fr(p.M.toFixed(2) + ' g', '1 mol') + ' = <strong>' + fmt(g, n) + ' g ' + F + '</strong></div><p>Weigh out about <strong>' + fmt(g, n) + ' g</strong>, dissolve it in some water, then add water until the total volume is ' + fmt(v.v, v.n) + ' mL.</p>', false);
+      }
+      $('sm-go').addEventListener('click', solMaker);
+      ['sm-f', 'sm-m', 'sm-v'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { solMaker(); } }); });
+      solMaker();
+
+      /* ---- Reactions ---- */
+      var RX = [
+        { n: 'Water formation', r: ['H2', 'O2'], p: ['H2O'], s: [2, 1, 2] },
+        { n: 'Ammonia synthesis (Haber)', r: ['N2', 'H2'], p: ['NH3'], s: [1, 3, 2] },
+        { n: 'Methane combustion', r: ['CH4', 'O2'], p: ['CO2', 'H2O'], s: [1, 2, 1, 2] },
+        { n: 'Cellular respiration of glucose', r: ['C6H12O6', 'O2'], p: ['CO2', 'H2O'], s: [1, 6, 6, 6] },
+        { n: 'Antacid + stomach acid', r: ['Mg(OH)2', 'HCl'], p: ['MgCl2', 'H2O'], s: [1, 2, 1, 2] },
+        { n: 'Bicarbonate + acid', r: ['NaHCO3', 'HCl'], p: ['NaCl', 'H2O', 'CO2'], s: [1, 1, 1, 1, 1] },
+        { n: 'Hydrogen peroxide breakdown', r: ['H2O2'], p: ['H2O', 'O2'], s: [2, 2, 1] },
+        { n: 'Heating limestone', r: ['CaCO3'], p: ['CaO', 'CO2'], s: [1, 1, 1] },
+        { n: 'Aluminum + hydrochloric acid', r: ['Al', 'HCl'], p: ['AlCl3', 'H2'], s: [2, 6, 2, 3] }
+      ];
+      function sp(rx) { return rx.r.concat(rx.p); }
+      function optsFor(arr, fn) { var h = ''; arr.forEach(function (x, i) { h += '<option value="' + i + '">' + fn(x, i) + '</option>'; }); return h; }
+
+      /* Balancer */
+      var esel = $('eq-sel'), co = [];
+      esel.innerHTML = optsFor(RX, function (x) { return x.n; });
+      function eqReset() { co = sp(RX[+esel.value]).map(function () { return 1; }); renderEq(); }
+      function renderEq() {
+        var rx = RX[+esel.value], all = sp(rx), nr = rx.r.length, line = '', cf = '', els = {}, ok = true, rows = '';
+        all.forEach(function (f, i) { line += (i === nr ? ' \u2192 ' : (i > 0 ? ' + ' : '')) + (co[i] > 1 ? co[i] : '') + subF(f); });
+        $('eq-line').innerHTML = line;
+        all.forEach(function (f, i) { cf += '<div class="coef"><span>' + subF(f) + '</span><button type="button" data-i="' + i + '" data-d="-1" aria-label="Decrease coefficient">\u2212</button><b>' + co[i] + '</b><button type="button" data-i="' + i + '" data-d="1" aria-label="Increase coefficient">+</button></div>'; });
+        $('eq-coefs').innerHTML = cf;
+        var cnt = all.map(function (f) { return parse(f).c; });
+        cnt.forEach(function (c) { Object.keys(c).forEach(function (k) { els[k] = 1; }); });
+        Object.keys(els).forEach(function (k) {
+          var L = 0, R = 0;
+          cnt.forEach(function (c, i) { if (i < nr) { L += co[i] * (c[k] || 0); } else { R += co[i] * (c[k] || 0); } });
+          if (L !== R) { ok = false; }
+          rows += '<tr><th scope="row">' + k + '</th><td>' + L + '</td><td>' + R + '</td><td class="' + (L === R ? 'ok' : 'no') + '">' + (L === R ? '\u2713' : '\u2717') + '</td></tr>';
+        });
+        $('eq-body').innerHTML = rows;
+        $('eq-msg').innerHTML = ok ? '<p><strong>Balanced!</strong> Atoms are conserved. These coefficients are your mole ratios.</p>' : '<p>Not balanced yet. Find an element whose counts differ and adjust a coefficient.</p>';
+      }
+      $('eq-coefs').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) { return; }
+        var i = +b.getAttribute('data-i');
+        co[i] = Math.max(1, Math.min(12, co[i] + +b.getAttribute('data-d'))); renderEq();
+      });
+      $('eq-ans').addEventListener('click', function () { co = RX[+esel.value].s.slice(); renderEq(); });
+      $('eq-reset').addEventListener('click', eqReset);
+      esel.addEventListener('change', eqReset);
+      eqReset();
+
+      /* Stoichiometry path builder */
+      var srx = $('st-rx'), sg = $('st-g'), sw = $('st-w');
+      srx.innerHTML = optsFor(RX, function (x) { var s = sp(x).map(function (f, i) { return (x.s[i] > 1 ? x.s[i] : '') + f; }); return x.n + ': ' + s.slice(0, x.r.length).join(' + ') + ' \u2192 ' + s.slice(x.r.length).join(' + '); });
+      function fillSt() {
+        var rx = RX[+srx.value], all = sp(rx), h = optsFor(all, function (f) { return f; });
+        sg.innerHTML = h; sw.innerHTML = h; sg.value = '0'; sw.value = String(rx.r.length);
+        solveSt();
+      }
+      function solveSt() {
+        var rx = RX[+srx.value], all = sp(rx), gI = +sg.value, wI = +sw.value, a = sf($('st-a').value), u = $('st-u').value;
+        if (!a || a.v <= 0) { out('st-out', 'Enter a positive amount.', true); return; }
+        if (gI === wI) { out('st-out', 'Choose a different substance to find.', true); return; }
+        var G = all[gI], W = all[wI], pG = parse(G), pW = parse(W), n = a.n, sG = rx.s[gI], sW = rx.s[wI], Gs = subF(G), Ws = subF(W);
+        var molG = u === 'mol' ? a.v : a.v / pG.M, molW = molG * sW / sG, gW = molW * pW.M, h = '<div class="setup">';
+        h += fmt(a.v, n) + ' ' + u + ' ' + Gs + ' ';
+        if (u === 'g') { h += '\u00d7 ' + fr('1 mol ' + Gs, pG.M.toFixed(2) + ' g ' + Gs) + ' '; }
+        h += '\u00d7 ' + fr(sW + ' mol ' + Ws, sG + ' mol ' + Gs) + ' \u00d7 ' + fr(pW.M.toFixed(2) + ' g ' + Ws, '1 mol ' + Ws) + ' = <strong>' + fmt(gW, n) + ' g ' + Ws + '</strong></div>';
+        h += '<p>Along the way: ' + (u === 'g' ? fmt(molG, n) + ' mol ' + Gs + ' \u2192 ' : '') + '<strong>' + fmt(molW, n) + ' mol ' + Ws + '</strong> (mole ratio ' + sW + ' : ' + sG + ' from the coefficients).</p>';
+        out('st-out', h, false);
+      }
+      srx.addEventListener('change', fillSt); sg.addEventListener('change', solveSt); sw.addEventListener('change', solveSt); $('st-u').addEventListener('change', solveSt);
+      $('st-a').addEventListener('input', solveSt);
+      fillSt();
+
+      /* Limiting reactant */
+      var LRX = RX.filter(function (x) { return x.r.length >= 2; }), lrx = $('lm-rx'), lp = $('lm-p');
+      lrx.innerHTML = optsFor(LRX, function (x) { return x.n; });
+      function fillLm() {
+        var rx = LRX[+lrx.value];
+        lp.innerHTML = optsFor(rx.p, function (f) { return f; });
+        $('lm-la').textContent = 'Grams of ' + rx.r[0]; $('lm-lb').textContent = 'Grams of ' + rx.r[1];
+        solveLm();
+      }
+      function solveLm() {
+        var rx = LRX[+lrx.value], a = sf($('lm-a').value), b = sf($('lm-b').value), y = $('lm-y').value.trim() ? sf($('lm-y').value) : null;
+        if (!a || !b || a.v <= 0 || b.v <= 0) { out('lm-out', 'Enter positive masses for both reactants.', true); return; }
+        var pA = parse(rx.r[0]), pB = parse(rx.r[1]), pP = parse(rx.p[+lp.value]), n = Math.min(a.n, b.n), sA = rx.s[0], sB = rx.s[1], sP = rx.s[rx.r.length + +lp.value];
+        var mA = a.v / pA.M, mB = b.v / pB.M, eA = mA / sA, eB = mB / sB, aLim = eA <= eB, ext = Math.min(eA, eB);
+        var theo = ext * sP * pP.M, limF = aLim ? rx.r[0] : rx.r[1], exF = aLim ? rx.r[1] : rx.r[0], exP = aLim ? pB : pA, exMol = aLim ? mB : mA, exS = aLim ? sB : sA;
+        var left = (exMol - ext * exS) * exP.M;
+        var tbl = '<div class="table-wrapper" style="background:#fff"><table aria-label="Limiting reactant table"><thead><tr><th scope="col">Reactant</th><th scope="col">Grams</th><th scope="col">Moles</th><th scope="col">Moles &divide; coefficient</th></tr></thead><tbody>' +
+          '<tr class="' + (aLim ? 'lim' : '') + '"><th scope="row">' + subF(rx.r[0]) + (aLim ? ' (limiting)' : '') + '</th><td>' + fmt(a.v, a.n) + '</td><td>' + fmt(mA, n) + '</td><td>' + fmt(eA, n) + '</td></tr>' +
+          '<tr class="' + (aLim ? '' : 'lim') + '"><th scope="row">' + subF(rx.r[1]) + (aLim ? '' : ' (limiting)') + '</th><td>' + fmt(b.v, b.n) + '</td><td>' + fmt(mB, n) + '</td><td>' + fmt(eB, n) + '</td></tr></tbody></table></div>';
+        var h = tbl + '<p style="margin-top:12px"><strong>' + subF(limF) + ' is the limiting reactant</strong> (smaller moles &divide; coefficient).</p><p>Theoretical yield of ' + subF(rx.p[+lp.value]) + ': <span class="big">' + fmt(theo, n) + ' g</span></p><p>Leftover ' + subF(exF) + ' (excess): about ' + fmt(Math.max(left, 0), n) + ' g.</p>';
+        if (y && y.v > 0) { h += '<p>Percent yield = ' + fmt(y.v, y.n) + ' g \u00f7 ' + fmt(theo, n) + ' g \u00d7 100 = <strong>' + (y.v / theo * 100).toPrecision(Math.min(n, y.n)) + '%</strong></p>'; }
+        out('lm-out', h, false);
+      }
+      lrx.addEventListener('change', fillLm); lp.addEventListener('change', solveLm);
+      ['lm-a', 'lm-b', 'lm-y'].forEach(function (id) { $(id).addEventListener('input', solveLm); });
+      fillLm();
+
+      /* ---- Quiz engine ---- */
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      }
+
+      quiz('quiz-mole', [
+        { q: 'What is the molar mass of CO<sub>2</sub>?', o: ['28.01 g/mol', '44.01 g/mol', '60.01 g/mol', '12.01 g/mol'], a: '44.01 g/mol', w: '12.011 + 2(15.999) = 44.01 g/mol.' },
+        { q: 'How many moles are in 36.0 g of H<sub>2</sub>O (18.02 g/mol)?', o: ['0.500 mol', '1.00 mol', '2.00 mol', '4.00 mol'], a: '2.00 mol', w: '36.0 g \u00f7 18.02 g/mol = 2.00 mol.' },
+        { q: 'What is the mass of 2.00 mol NaCl (58.44 g/mol)?', o: ['29.2 g', '58.4 g', '117 g', '234 g'], a: '117 g', w: '2.00 mol \u00d7 58.44 g/mol = 117 g.' },
+        { q: 'How many molecules are in 0.500 mol of O<sub>2</sub>?', o: ['6.02 \u00d7 10\u00b2\u00b3', '3.01 \u00d7 10\u00b2\u00b3', '1.20 \u00d7 10\u00b2\u2074', '3.01 \u00d7 10\u00b2\u00b2'], a: '3.01 \u00d7 10\u00b2\u00b3', w: '0.500 \u00d7 6.022 \u00d7 10<sup>23</sup> = 3.01 \u00d7 10<sup>23</sup>.' },
+        { q: 'One mole of any substance contains&hellip;', o: ['6.022 \u00d7 10\u00b2\u00b3 particles', '6.022 \u00d7 10\u00b2\u00b3 grams', '18 grams', 'one particle'], a: '6.022 \u00d7 10\u00b2\u00b3 particles', w: 'That is Avogadro&rsquo;s number.' },
+        { q: 'Which has more molecules: 1.00 mol of glucose or 1.00 mol of water?', o: ['Glucose', 'Water', 'They are equal'], a: 'They are equal', w: 'One mole is the same number of particles for any substance. The masses differ.' }
+      ], []);
+
+      quiz('quiz-stoich', [
+        { q: 'In 2H<sub>2</sub> + O<sub>2</sub> \u2192 2H<sub>2</sub>O, how many mol of H<sub>2</sub>O form from 3.0 mol H<sub>2</sub>?', o: ['1.5 mol', '3.0 mol', '6.0 mol'], a: '3.0 mol', w: 'The ratio is 2 : 2, so it is 1 : 1.' },
+        { q: 'In N<sub>2</sub> + 3H<sub>2</sub> \u2192 2NH<sub>3</sub>, how many mol of H<sub>2</sub> are needed to make 4.0 mol NH<sub>3</sub>?', o: ['2.0 mol', '4.0 mol', '6.0 mol', '8.0 mol'], a: '6.0 mol', w: '4.0 mol NH<sub>3</sub> \u00d7 (3 mol H<sub>2</sub> / 2 mol NH<sub>3</sub>) = 6.0 mol.' },
+        { q: 'In CH<sub>4</sub> + 2O<sub>2</sub> \u2192 CO<sub>2</sub> + 2H<sub>2</sub>O, how many mol of O<sub>2</sub> react with 0.50 mol CH<sub>4</sub>?', o: ['0.25 mol', '0.50 mol', '1.0 mol', '2.0 mol'], a: '1.0 mol', w: 'The ratio is 2 O<sub>2</sub> : 1 CH<sub>4</sub>.' },
+        { q: 'What converts moles of one substance to moles of another?', o: ['Molar mass', 'Avogadro&rsquo;s number', 'The mole ratio from the coefficients'], a: 'The mole ratio from the coefficients', w: 'The coefficients link the substances.' },
+        { q: 'The limiting reactant is the one that&hellip;', o: ['Is used up first', 'Has the largest mass', 'Has the smallest coefficient'], a: 'Is used up first', w: 'When it runs out, the reaction stops.' },
+        { q: 'A reaction makes 8.0 g of product but the theoretical yield is 10.0 g. What is the percent yield?', o: ['8.0%', '80%', '125%'], a: '80%', w: '8.0 \u00f7 10.0 \u00d7 100 = 80%.' }
+      ], []);
+
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
