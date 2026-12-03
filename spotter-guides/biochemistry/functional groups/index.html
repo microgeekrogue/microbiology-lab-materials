@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An accessible visual spotter guide to organic chemistry functional groups for Intro to Biochemistry.">
+<title>Functional Groups Spotter Guide | Intro to Biochemistry</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#18344c;--teal:#136d73;--teal-light:#edf7f6;--blue-light:#eef4fa;
+  --paper:#fff;--page:#edf2f5;--ink:#263746;--muted:#526575;--line:#d6e2e9;
+  --gold:#956016;--gold-light:#fff7e8;--purple:#72508d;--purple-light:#f4eff8;
+  --blue:#315f96;--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--page);font:16px/1.65 Arial,Helvetica,sans-serif}
+h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.25}p:last-child{margin-bottom:0}
+a{color:var(--teal);text-underline-offset:3px}
+ul,ol{padding-left:24px}li+li{margin-top:7px}li::marker{color:var(--teal)}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:10;padding:12px 18px;border-radius:8px;color:#fff;background:var(--navy)}
+.skip-link:focus{top:12px}
+.guide{max-width:1180px;margin:auto;padding:clamp(16px,4vw,44px);background:#f5f8fa}
+.header{padding:clamp(26px,5vw,48px);border-radius:20px;color:#fff;background:linear-gradient(120deg,#18344c,#136d73);box-shadow:0 10px 24px rgb(24 52 76 / 12%)}
+.eyebrow{margin-bottom:14px;font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.header h1{max-width:850px;margin-bottom:14px;font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.035em}
+.subtitle{margin-bottom:20px;font-size:1.05rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:5px 12px;border:1px solid rgb(255 255 255 / 45%);border-radius:999px;font-size:.78rem}
+.intro{max-width:920px;margin:26px 0 22px;color:var(--navy);font-size:1.1rem}
+.callout{padding:22px 24px;border:1px solid #b7d8d5;border-left:6px solid var(--teal);border-radius:0 16px 16px 0;background:var(--teal-light)}
+.callout h2{margin-bottom:8px;color:var(--teal);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.section{margin-top:36px;scroll-margin-top:18px}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:13px;border-bottom:3px solid var(--teal);color:var(--navy);font-size:clamp(1.3rem,2.4vw,1.65rem);letter-spacing:-.02em}
+.num{display:inline-grid;flex-shrink:0;place-items:center;width:35px;height:35px;border-radius:10px;color:#fff;background:var(--teal);font-size:.85rem}
+.section-intro{max-width:920px;margin-bottom:20px;color:var(--muted)}
+.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px}
+.card{--accent:var(--teal);display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;background:#fff;box-shadow:0 4px 12px rgb(24 52 76 / 5%)}
+.card.hydro{--accent:#136d73}.card.oxygen{--accent:#315f96}.card.sulfur{--accent:#956016}.card.nitrogen{--accent:#72508d}.card.acid{--accent:#a34b55}
+.card-label{margin:0;padding:13px 18px 8px;color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.structure{display:grid;place-items:center;min-height:110px;margin:0 14px;padding:15px;border:1px dashed #bacbd5;border-radius:10px;background:linear-gradient(135deg,#f6f9fb,#edf3f6);color:var(--navy);text-align:center}
+.formula{font-family:Arial,Helvetica,sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:.02em}
+.formula small{display:block;margin-top:7px;color:var(--muted);font-size:.72rem;font-weight:400;letter-spacing:0}
+.card h3{margin:16px 18px 8px;color:var(--navy);font-size:1.12rem}
+.card-body{padding:0 18px 19px;color:var(--muted);font-size:.92rem}
+.clue{display:block;margin:10px 0 4px;color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pill{display:inline-block;margin:3px 4px 3px 0;padding:3px 9px;border-radius:999px;background:#edf2f5;color:var(--navy);font-size:.75rem;font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:.91rem}
+th,td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:#fff;background:var(--navy);font-size:.8rem}
+tbody th{width:18%;color:var(--teal)}
+tbody tr:nth-child(even){background:#f3f7fa}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.panel{min-width:0;padding:23px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.panel h3{margin-bottom:12px;color:var(--navy);font-size:1.15rem}
+.clues{border-top:5px solid var(--teal);background:var(--teal-light)}
+.bio{border-top:5px solid var(--blue);background:var(--blue-light)}
+.warning{margin-top:30px;border-left:6px solid var(--gold);background:var(--gold-light)}
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.practice{display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.practice h3{margin-bottom:10px;color:var(--teal);font-size:1.04rem}
+.practice details{margin-top:auto;padding-top:14px}
+.practice summary{padding:10px 13px;border:1px solid #b7d8d5;border-radius:8px;color:var(--teal);background:var(--teal-light);font-size:.9rem;font-weight:700;cursor:pointer}
+.practice details[open] summary{margin-bottom:12px}
+.answer{padding:0 3px;color:var(--ink)}
+.checklist{margin-top:34px;padding:clamp(20px,4vw,30px);border:2px solid #b7d8d5;border-radius:16px;background:#fff}
+.checklist h2{margin-bottom:8px;color:var(--navy);font-size:1.4rem}
+.checklist-intro,.small-note{color:var(--muted)}
+.checklist label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checklist input{flex-shrink:0;width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal)}
+.checklist input:checked+span{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.small-note{margin-top:16px;font-size:.84rem}
+.footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.82rem}
+:focus-visible{outline:3px solid #315f96;outline-offset:4px}
+@media(max-width:650px){.two-col,.practice-grid{grid-template-columns:1fr}.section-title{align-items:flex-start}.panel{padding:19px}}
+@media print{
+ body{background:#fff;color:#000}.guide{max-width:none;padding:0;background:#fff}.header{padding:20px;border:2px solid var(--navy);color:var(--navy);background:#fff;box-shadow:none}
+ .card,.practice,.panel,.checklist,tr{break-inside:avoid;box-shadow:none}.group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .table-wrap{overflow:visible}table{min-width:0;font-size:8.5pt}thead th{color:var(--navy);background:#fff;border-bottom:2px solid var(--navy)}
+ .num{border:1px solid var(--teal);color:var(--teal);background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to guide</a>
+<main class="guide" id="main-content">
+<header class="header">
+<p class="eyebrow">Visual Identification • Structure • Properties • Reactions</p>
+<h1>Functional Groups Spotter Guide</h1>
+<p class="subtitle">Intro to Biochemistry • General Chemistry + Organic Chemistry + Biochemistry</p>
+<div class="tags" aria-label="Guide topics">
+<span>Hydrocarbons</span><span>Oxygen-containing groups</span><span>Nitrogen-containing groups</span><span>Sulfur-containing groups</span><span>Biological connections</span>
+</div>
+</header>
 
+<p class="intro">Can you look at a molecular structure and recognize the functional group? Can you use that group to predict naming patterns, physical properties, common reactions, and biological significance?</p>
+
+<aside class="callout" aria-labelledby="mindset">
+<h2 id="mindset">The Spotter Mindset</h2>
+<p>Start by finding the atoms and bonds that stand out. Look for a carbonyl group (C=O), a hydroxyl group (–OH), a nitrogen atom, a sulfur atom, or a carbon–carbon multiple bond. Identify the functional group before trying to name the entire molecule.</p>
+</aside>
+
+<section class="section" aria-labelledby="hydro-heading">
+<h2 class="section-title" id="hydro-heading"><span class="num">01</span> Hydrocarbons: What Type of Carbon Skeleton?</h2>
+<p class="section-intro">Hydrocarbons contain only carbon and hydrogen. Classify them by the bonds between carbon atoms and by whether the structure is open-chain or ring-shaped.</p>
+<div class="group-grid">
+<article class="card hydro"><p class="card-label">Hydrocarbon • Saturated</p><div class="structure"><div class="formula">C–C<small>Carbon–carbon single bond</small></div></div><h3>Alkane</h3><div class="card-body"><span class="clue">Look for</span>Only single bonds between carbon atoms.<span class="clue">Naming clue</span>Suffix <strong>-ane</strong>; examples include methane, ethane, and propane.<span class="clue">General pattern</span>For an acyclic alkane: C<sub>n</sub>H<sub>2n+2</sub>.</div></article>
+<article class="card hydro"><p class="card-label">Hydrocarbon • Unsaturated</p><div class="structure"><div class="formula">C=C<small>Carbon–carbon double bond</small></div></div><h3>Alkene</h3><div class="card-body"><span class="clue">Look for</span>At least one carbon–carbon double bond.<span class="clue">Naming clue</span>Suffix <strong>-ene</strong>; identify the position of the double bond when needed.<span class="clue">Remember</span>Restricted rotation can produce geometric isomers such as cis/trans forms when the structural requirements are met.</div></article>
+<article class="card hydro"><p class="card-label">Hydrocarbon • Unsaturated</p><div class="structure"><div class="formula">C≡C<small>Carbon–carbon triple bond</small></div></div><h3>Alkyne</h3><div class="card-body"><span class="clue">Look for</span>A carbon–carbon triple bond.<span class="clue">Naming clue</span>Suffix <strong>-yne</strong>; identify the position of the triple bond when needed.<span class="clue">General pattern</span>For an acyclic molecule with one triple bond: C<sub>n</sub>H<sub>2n−2</sub>.</div></article>
+<article class="card hydro"><p class="card-label">Hydrocarbon • Aromatic</p><div class="structure"><div class="formula">⌬<small>Benzene ring representation</small></div></div><h3>Aromatic Hydrocarbon</h3><div class="card-body"><span class="clue">Look for</span>A conjugated ring system; benzene is the key introductory example.<span class="clue">Naming clue</span>Recognize benzene as a parent structure or as a phenyl substituent when attached to another group.<span class="clue">Remember</span>The ring is often drawn with alternating double bonds or a circle.</div></article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="oxygen-heading">
+<h2 class="section-title" id="oxygen-heading"><span class="num">02</span> Oxygen-Containing Functional Groups</h2>
+<p class="section-intro">Oxygen-containing groups are especially important in biological molecules. Pay close attention to whether oxygen is bonded to hydrogen, to one carbon, or positioned next to a carbonyl carbon.</p>
+<div class="group-grid">
+<article class="card oxygen"><p class="card-label">Oxygen • Hydroxyl</p><div class="structure"><div class="formula">R–OH<small>Hydroxyl group</small></div></div><h3>Alcohol</h3><div class="card-body"><span class="clue">Look for</span>An –OH group attached to a saturated carbon (not directly part of a carboxyl group).<span class="clue">Naming clue</span>Often uses the suffix <strong>-ol</strong>.<span class="clue">Properties</span>Can form hydrogen bonds; smaller alcohols are often water-soluble.<span class="clue">Biological connection</span>Hydroxyl groups occur in carbohydrates and many other biomolecules.</div></article>
+<article class="card oxygen"><p class="card-label">Oxygen • Between carbons</p><div class="structure"><div class="formula">R–O–R′<small>Oxygen linking two carbon groups</small></div></div><h3>Ether</h3><div class="card-body"><span class="clue">Look for</span>An oxygen atom single-bonded to two carbon-containing groups.<span class="clue">Naming clue</span>Often named as an alkoxy substituent plus the parent chain, or by common names.<span class="clue">Properties</span>Can accept hydrogen bonds but cannot donate them; generally less polar than comparable alcohols.<span class="clue">Biological connection</span>Ether linkages occur in some membrane lipids.</div></article>
+<article class="card oxygen"><p class="card-label">Oxygen • Carbonyl at chain end</p><div class="structure"><div class="formula">R–C(=O)H<small>Carbonyl carbon bonded to H</small></div></div><h3>Aldehyde</h3><div class="card-body"><span class="clue">Look for</span>A carbonyl group (C=O) at the end of a carbon chain; the carbonyl carbon is bonded to at least one hydrogen.<span class="clue">Naming clue</span>Suffix <strong>-al</strong>.<span class="clue">Properties</span>The carbonyl bond is polar; aldehydes commonly undergo oxidation.<span class="clue">Biological connection</span>Open-chain forms of some sugars contain an aldehyde group.</div></article>
+<article class="card oxygen"><p class="card-label">Oxygen • Carbonyl within chain</p><div class="structure"><div class="formula">R–C(=O)–R′<small>Carbonyl carbon between carbon groups</small></div></div><h3>Ketone</h3><div class="card-body"><span class="clue">Look for</span>A carbonyl group (C=O) whose carbon is bonded to two carbon-containing groups.<span class="clue">Naming clue</span>Suffix <strong>-one</strong>.<span class="clue">Properties</span>Polar carbonyl; ketones can accept hydrogen bonds but do not donate them through the carbonyl oxygen.<span class="clue">Biological connection</span>Ketone bodies include molecules with ketone functionality.</div></article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="acid-heading">
+<h2 class="section-title" id="acid-heading"><span class="num">03</span> Carboxylic Acids and Selected Derivatives</h2>
+<p class="section-intro">These groups are related because they contain a carbonyl carbon attached to an oxygen-containing group or nitrogen. Do not identify them by seeing an oxygen atom alone—look at how the atoms are connected.</p>
+<div class="group-grid">
+<article class="card acid"><p class="card-label">Carboxyl group</p><div class="structure"><div class="formula">R–C(=O)–OH<small>Carbonyl + hydroxyl on the same carbon</small></div></div><h3>Carboxylic Acid</h3><div class="card-body"><span class="clue">Look for</span>A carbonyl (C=O) and hydroxyl (–OH) attached to the same carbon.<span class="clue">Naming clue</span>Suffix <strong>-oic acid</strong>.<span class="clue">Properties</span>Polar and able to donate hydrogen bonds; can donate H<sup>+</sup> and form carboxylate ions.<span class="clue">Biological connection</span>Fatty acids and amino acids contain carboxyl groups.</div></article>
+<article class="card acid"><p class="card-label">Carboxylic acid derivative</p><div class="structure"><div class="formula">R–C(=O)–O–R′<small>Carbonyl connected to an –O– group</small></div></div><h3>Ester</h3><div class="card-body"><span class="clue">Look for</span>A carbonyl carbon bonded to an oxygen that is bonded to another carbon group.<span class="clue">Naming clue</span>Often named with an alkyl group followed by an alkanoate ending (<strong>-oate</strong>).<span class="clue">Properties</span>Polar; can accept but not donate hydrogen bonds through the ester group.<span class="clue">Biological connection</span>Ester bonds connect glycerol and fatty acids in many triglycerides.</div></article>
+<article class="card nitrogen"><p class="card-label">Carboxylic acid derivative</p><div class="structure"><div class="formula">R–C(=O)–NH₂<small>Carbonyl connected to nitrogen</small></div></div><h3>Amide</h3><div class="card-body"><span class="clue">Look for</span>A carbonyl carbon directly bonded to nitrogen. The nitrogen may have H atoms or carbon-containing groups attached.<span class="clue">Naming clue</span>Suffix <strong>-amide</strong>.<span class="clue">Properties</span>Polar; many amides can participate in hydrogen bonding.<span class="clue">Biological connection</span>Peptide bonds linking amino acids are amide bonds.</div></article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="nitrogen-heading">
+<h2 class="section-title" id="nitrogen-heading"><span class="num">04</span> Nitrogen- and Sulfur-Containing Groups</h2>
+<p class="section-intro">Nitrogen and sulfur appear in important biological molecules. For amines, count the carbon groups attached to nitrogen. For thiols, look for sulfur bonded to hydrogen.</p>
+<div class="group-grid">
+<article class="card nitrogen"><p class="card-label">Nitrogen • Amino group</p><div class="structure"><div class="formula">R–NH₂<small>Primary amine example</small></div></div><h3>Amine</h3><div class="card-body"><span class="clue">Look for</span>Nitrogen bonded to one, two, or three carbon groups; not directly bonded to a carbonyl carbon.<span class="clue">Naming clue</span>Often uses the suffix <strong>-amine</strong> or the prefix <strong>amino-</strong>.<span class="clue">Properties</span>Many amines are basic because nitrogen can accept H<sup>+</sup>; small amines can be water-soluble.<span class="clue">Biological connection</span>Amino groups are found in amino acids and many neurotransmitters.</div></article>
+<article class="card sulfur"><p class="card-label">Sulfur • Sulfhydryl</p><div class="structure"><div class="formula">R–SH<small>Sulfhydryl (thiol) group</small></div></div><h3>Thiol</h3><div class="card-body"><span class="clue">Look for</span>A sulfur atom bonded to hydrogen and to a carbon-containing group.<span class="clue">Naming clue</span>Often uses the suffix <strong>-thiol</strong>.<span class="clue">Properties</span>Can be oxidized to form disulfide bonds.<span class="clue">Biological connection</span>Cysteine side chains contain thiol groups; disulfide bonds can help stabilize protein structure.</div></article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="compare-heading">
+<h2 class="section-title" id="compare-heading"><span class="num">05</span> Compare the Structural Clues</h2>
+<p class="section-intro">Use this table when two structures look similar. The location and bonding pattern of the atoms—not just the atoms present—determine the functional group.</p>
+<div class="table-wrap" role="region" aria-label="Functional group comparison table" tabindex="0">
+<table>
+<thead><tr><th scope="col">Functional group</th><th scope="col">General structure</th><th scope="col">Fast identification clue</th><th scope="col">Common naming clue</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alkane</th><td>C–C</td><td>Only carbon–carbon single bonds</td><td>-ane</td></tr>
+<tr><th scope="row">Alkene</th><td>C=C</td><td>Carbon–carbon double bond</td><td>-ene</td></tr>
+<tr><th scope="row">Alkyne</th><td>C≡C</td><td>Carbon–carbon triple bond</td><td>-yne</td></tr>
+<tr><th scope="row">Aromatic ring</th><td>Benzene ring</td><td>Conjugated ring system</td><td>benzene / phenyl</td></tr>
+<tr><th scope="row">Alcohol</th><td>R–OH</td><td>–OH attached to a saturated carbon</td><td>-ol</td></tr>
+<tr><th scope="row">Ether</th><td>R–O–R′</td><td>Oxygen between two carbon groups</td><td>alkoxy- / common name</td></tr>
+<tr><th scope="row">Aldehyde</th><td>R–C(=O)H</td><td>Terminal carbonyl; carbonyl carbon bonded to H</td><td>-al</td></tr>
+<tr><th scope="row">Ketone</th><td>R–C(=O)–R′</td><td>Carbonyl carbon bonded to two carbon groups</td><td>-one</td></tr>
+<tr><th scope="row">Carboxylic acid</th><td>R–C(=O)OH</td><td>Carbonyl and –OH on the same carbon</td><td>-oic acid</td></tr>
+<tr><th scope="row">Ester</th><td>R–C(=O)–O–R′</td><td>Carbonyl attached to an –O–carbon group</td><td>-oate</td></tr>
+<tr><th scope="row">Amide</th><td>R–C(=O)–N</td><td>Carbonyl carbon directly bonded to N</td><td>-amide</td></tr>
+<tr><th scope="row">Amine</th><td>R–NH₂ (example)</td><td>N not directly attached to a carbonyl carbon</td><td>-amine / amino-</td></tr>
+<tr><th scope="row">Thiol</th><td>R–SH</td><td>Sulfur bonded to H</td><td>-thiol</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="two-col">
+<section class="panel clues" aria-labelledby="clues-heading"><h3 id="clues-heading">A Quick Identification Strategy</h3>
+<ol>
+<li>Find any <strong>C=O</strong> carbonyl group first.</li>
+<li>If the carbonyl carbon is bonded to H, consider an <strong>aldehyde</strong>.</li>
+<li>If the carbonyl carbon is bonded to two carbon groups, consider a <strong>ketone</strong>.</li>
+<li>If the same carbon has both C=O and –OH, identify a <strong>carboxylic acid</strong>.</li>
+<li>If the carbonyl carbon is bonded to O–C, identify an <strong>ester</strong>; if bonded directly to N, identify an <strong>amide</strong>.</li>
+<li>If there is no carbonyl, check for –OH, –O–, –NH₂ / other amine patterns, –SH, and C=C or C≡C.</li>
+</ol></section>
+<section class="panel bio" aria-labelledby="bio-heading"><h3 id="bio-heading">Why These Groups Matter in Biochemistry</h3>
+<ul>
+<li><strong>Hydroxyl groups</strong> help explain the polarity and water interactions of many carbohydrates.</li>
+<li><strong>Carboxyl and amino groups</strong> are both present in amino acids and influence their acid–base behavior.</li>
+<li><strong>Amide bonds</strong> form the backbone connections between amino acids in proteins.</li>
+<li><strong>Ester bonds</strong> are found in triglycerides and other lipids.</li>
+<li><strong>Thiol groups</strong> in cysteine can form disulfide bonds that help stabilize proteins.</li>
+<li><strong>Carbonyl groups</strong> are important in sugars and many metabolic intermediates.</li>
+</ul></section>
+</div>
+
+<section class="section" aria-labelledby="spotter-heading">
+<h2 class="section-title" id="spotter-heading"><span class="num">06</span> Functional Group Spotter Challenge</h2>
+<p class="section-intro">When you are given an unfamiliar structure, explain your answer using the atoms and bonds you can actually see.</p>
+<div class="panel">
+<h3>Use Visual Evidence</h3>
+<ol>
+<li>Identify the functional group.</li>
+<li>Point out the specific atoms and bonds that support your identification.</li>
+<li>Give the general structural pattern (for example, R–O–R′).</li>
+<li>State one naming clue or chemical property associated with the group.</li>
+<li>When appropriate, connect the group to a biological molecule or function.</li>
+</ol>
+<div class="callout"><h3 style="margin-bottom:8px;color:var(--navy)">Example Identification</h3>
+<p>“This structure contains an ester because the carbonyl carbon is bonded to an oxygen that is also bonded to another carbon group. The ester linkage is found in triglycerides, where it connects glycerol to fatty acids.”</p></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="practice-heading">
+<h2 class="section-title" id="practice-heading"><span class="num">07</span> Quick Identification Practice</h2>
+<p class="section-intro">Try to identify the functional group before opening the answer. Some questions ask you to distinguish between groups with similar atoms.</p>
+<div class="practice-grid">
+<article class="practice"><h3>Practice 1</h3><p>A structure contains a carbon–carbon double bond and no oxygen, nitrogen, or sulfur.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Alkene.</strong> The identifying feature is the C=C bond.</p></details></article>
+<article class="practice"><h3>Practice 2</h3><p>A molecule contains an –OH group attached to a carbon in the carbon chain. The –OH is not part of a –COOH group.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Alcohol.</strong> The hydroxyl group is attached to a saturated carbon.</p></details></article>
+<article class="practice"><h3>Practice 3</h3><p>An oxygen atom is single-bonded to two carbon-containing groups: R–O–R′.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Ether.</strong> The oxygen is positioned between two carbon groups.</p></details></article>
+<article class="practice"><h3>Practice 4</h3><p>A carbonyl carbon is at the end of a chain and is bonded to a hydrogen.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Aldehyde.</strong> The carbonyl carbon has a hydrogen attached.</p></details></article>
+<article class="practice"><h3>Practice 5</h3><p>A carbonyl carbon is bonded to two carbon-containing groups.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Ketone.</strong> The carbonyl carbon is located within the carbon skeleton.</p></details></article>
+<article class="practice"><h3>Practice 6</h3><p>A molecule contains C=O and –OH attached to the same carbon atom.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Carboxylic acid.</strong> Together, the carbonyl and hydroxyl make a carboxyl group.</p></details></article>
+<article class="practice"><h3>Practice 7</h3><p>A carbonyl carbon is bonded to an oxygen, and that oxygen is bonded to another carbon group.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Ester.</strong> The pattern is R–C(=O)–O–R′.</p></details></article>
+<article class="practice"><h3>Practice 8</h3><p>A carbonyl carbon is directly bonded to a nitrogen atom.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Amide.</strong> Do not confuse this with an amine; an amide has nitrogen directly attached to a carbonyl carbon.</p></details></article>
+<article class="practice"><h3>Practice 9</h3><p>A nitrogen atom is bonded to carbon-containing groups but is not directly attached to a carbonyl carbon.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Amine.</strong> Amines contain nitrogen not directly bonded to a carbonyl carbon.</p></details></article>
+<article class="practice"><h3>Practice 10</h3><p>A molecule contains an R–SH group. In a protein, two of these groups may be oxidized to form a bond between sulfur atoms.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Thiol.</strong> The sulfhydryl group can form a disulfide bond with another thiol group.</p></details></article>
+<article class="practice"><h3>Practice 11</h3><p>A structure contains only carbon and hydrogen, with carbon–carbon single bonds and no ring or multiple bonds.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Alkane.</strong> It is a saturated hydrocarbon.</p></details></article>
+<article class="practice"><h3>Practice 12</h3><p>A structure has a benzene ring: a six-carbon ring represented with alternating double bonds or a circle.</p><details><summary>Reveal answer</summary><p class="answer"><strong>Aromatic hydrocarbon (benzene ring).</strong> Recognize the conjugated ring system.</p></details></article>
+</div>
+</section>
+
+<section class="panel warning" aria-labelledby="mistakes-heading">
+<h2 id="mistakes-heading">Common Student Mistakes</h2>
+<ul>
+<li><strong>Calling every –OH an alcohol.</strong> In a carboxylic acid, the –OH is part of the carboxyl group.</li>
+<li><strong>Confusing aldehydes and ketones.</strong> Check whether the carbonyl carbon is bonded to a hydrogen or to two carbon groups.</li>
+<li><strong>Confusing esters and ethers.</strong> An ester has a carbonyl next to the oxygen; an ether does not.</li>
+<li><strong>Confusing amines and amides.</strong> In an amide, nitrogen is directly attached to a carbonyl carbon.</li>
+<li><strong>Identifying a group from one atom alone.</strong> The arrangement and bonding of the atoms determine the functional group.</li>
+<li><strong>Ignoring the rest of the molecule.</strong> A molecule can contain more than one functional group.</li>
+<li><strong>Assuming every molecule with a ring is aromatic.</strong> Look for the characteristic conjugated ring system.</li>
+</ul>
+</section>
+
+<section class="checklist" aria-labelledby="checklist-heading">
+<h2 id="checklist-heading">Ready for the Quiz?</h2>
+<p class="checklist-intro">Check each skill you feel ready to demonstrate. If you cannot check an item confidently, return to that section and practice.</p>
+<label><input type="checkbox"><span>I can distinguish alkanes, alkenes, alkynes, and aromatic hydrocarbons.</span></label>
+<label><input type="checkbox"><span>I can recognize alcohols, ethers, aldehydes, and ketones from their structures.</span></label>
+<label><input type="checkbox"><span>I can distinguish carboxylic acids, esters, and amides.</span></label>
+<label><input type="checkbox"><span>I can distinguish amines from amides.</span></label>
+<label><input type="checkbox"><span>I can recognize a thiol and explain its connection to disulfide bonds.</span></label>
+<label><input type="checkbox"><span>I can use common naming clues for the functional groups in this guide.</span></label>
+<label><input type="checkbox"><span>I can convert between or recognize condensed and expanded structural formulas.</span></label>
+<label><input type="checkbox"><span>I can connect functional group structure to physical properties and common reactions.</span></label>
+<label><input type="checkbox"><span>I can explain at least one biological connection for key functional groups.</span></label>
+<p class="small-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+</section>
+
+<footer class="footer">
+<p>Functional Groups Spotter Guide<br>10-806-186 Intro to Biochemistry<br>Aligned with Course Competencies 3, 4, and 5</p>
+</footer>
+</main>
+</body>
+</html>
