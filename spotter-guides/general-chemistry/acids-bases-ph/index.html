@@ -1,1 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for acid and base properties, the pH scale, pH calculations, neutralization, and buffers including the blood bicarbonate buffer.">
+  <title>Acids, Bases &amp; pH Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 22px; color: var(--muted); font-size: 0.94rem; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex: 1 1 150px; flex-direction: column; gap: 5px; min-width: 120px; max-width: 380px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip-btn { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: #f3f7fa; font: inherit; font-size: 0.8rem; cursor: pointer; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .output.error { border-left-color: #b4513f; background: #fdf0ed; }
+    .output p { margin-bottom: 8px; }
+    .big { color: var(--navy); font-size: 1.5rem; font-weight: 700; }
+    .setup { margin-bottom: 8px; font-size: 1.02rem; }
+    .frac { display: inline-flex; flex-direction: column; margin: 0 4px; text-align: center; vertical-align: middle; font-size: 0.92em; }
+    .frac span { padding: 0 8px; }
+    .frac span:first-child { border-bottom: 2px solid var(--navy); }
+    .phbar { position: relative; height: 24px; margin: 22px 0 4px; border-radius: 6px; background: linear-gradient(90deg, #d6303b 0%, #f0743a 20%, #f4c542 40%, #6dbb5a 50%, #3aa6b9 65%, #3d63c9 82%, #6b3fa0 100%); }
+    .php { position: absolute; top: -8px; width: 4px; height: 40px; margin-left: -2px; border-radius: 2px; background: var(--navy); transition: left 0.2s; }
+    .php.ghost { opacity: 0.35; }
+    .phlab { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.72rem; }
+    .barname { margin: 8px 0 0; color: var(--navy); font-size: 0.82rem; font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { .php { transition: none; } .progress div { transition: none; } }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn, .chip-btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .phbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Donate • Accept • Measure • Buffer</p>
+      <h1>Acids, Bases &amp; pH Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Acid &amp; Base Properties</span><span>Conjugate Pairs</span><span>The pH Scale</span><span>pH Calculations</span><span>Neutralization</span><span>Buffers</span>
+      </div>
+    </header>
+
+    <p class="intro">Can you tell an acid from a base, interpret and calculate pH, and explain how a buffer keeps the pH of blood steady?</p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>Everything comes back to the <strong>hydrogen ion (H<sup>+</sup>)</strong>. Acids donate H<sup>+</sup>, bases accept it, and pH measures how much H<sup>+</sup> is free in solution. The scale is <strong>logarithmic</strong>, so one pH unit means a tenfold change. A buffer is a weak acid and its conjugate base that soak up added H<sup>+</sup> or OH<sup>&minus;</sup>. This page is <strong>interactive</strong>: slide the pH, calculate your own values, and stress-test a buffer. Nothing is saved.</p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Distinguish Acids From Bases?</h2>
+      <span class="criterion">Skill • Distinguish acids from bases</span>
+      <p class="section-intro">Use the properties, the definitions, and the strength: strong ones ionize or dissociate completely, weak ones only partly.</p>
+
+      <div class="image-grid">
+        <article class="card c-teal"><p class="card-label">Acid</p><div class="example-slot">Proton donor<small>HCl, CH<sub>3</sub>COOH, H<sub>2</sub>CO<sub>3</sub></small></div><h3 class="term">Gives Away H<sup>+</sup></h3><p class="note"><span class="clue-label">Look for</span>Sour taste, turns blue litmus red, pH below 7. Arrhenius: raises H<sup>+</sup> in water.</p></article>
+        <article class="card c-blue"><p class="card-label">Base</p><div class="example-slot">Proton acceptor<small>NaOH, NH<sub>3</sub>, HCO<sub>3</sub><sup>&minus;</sup></small></div><h3 class="term">Takes H<sup>+</sup></h3><p class="note"><span class="clue-label">Look for</span>Bitter taste, slippery feel, turns red litmus blue, pH above 7. Arrhenius: raises OH<sup>&minus;</sup> in water.</p></article>
+        <article class="card c-gold"><p class="card-label">Pairs</p><div class="example-slot">HA &#8652; A<sup>&minus;</sup> + H<sup>+</sup><small>conjugate acid&ndash;base pair</small></div><h3 class="term">Differ by One H<sup>+</sup></h3><p class="note"><span class="clue-label">Look for</span>When an acid donates H<sup>+</sup>, what is left is its conjugate base. A weak acid has a strong conjugate base.</p></article>
+        <article class="card c-purple"><p class="card-label">Strength</p><div class="example-slot">Strong vs. weak<small>not the same as concentrated</small></div><h3 class="term">Complete or Partial</h3><p class="note"><span class="clue-label">Look for</span>Strong acids: HCl, HBr, HI, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub>. Strong bases: group 1 hydroxides, Ba(OH)<sub>2</sub>, Ca(OH)<sub>2</sub>.</p></article>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Acids versus bases" tabindex="0" style="margin-top:22px">
+        <table aria-label="Properties of acids and bases">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Acids</th><th scope="col">Bases</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Brønsted&ndash;Lowry</th><td>H<sup>+</sup> donor</td><td>H<sup>+</sup> acceptor</td></tr>
+            <tr><th scope="row">pH (25 &deg;C)</th><td>Less than 7</td><td>Greater than 7</td></tr>
+            <tr><th scope="row">Litmus</th><td>Blue to red</td><td>Red to blue</td></tr>
+            <tr><th scope="row">Phenolphthalein</th><td>Colorless</td><td>Pink</td></tr>
+            <tr><th scope="row">Taste / feel</th><td>Sour</td><td>Bitter, slippery (never taste lab chemicals)</td></tr>
+            <tr><th scope="row">Reacts with metals</th><td>Yes, makes H<sub>2</sub> gas</td><td>Generally no</td></tr>
+            <tr><th scope="row">Everyday examples</th><td>Vinegar, citrus, stomach acid</td><td>Baking soda, soap, antacids, ammonia</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t1h">
+        <h3 id="t1h">Interactive: Acid or Base Identifier</h3>
+        <p class="tool-desc">Pick a substance to see its type, strength, ionization equation, and conjugate partner.</p>
+        <div class="field-row"><div class="field"><label for="id-sel">Substance</label><select id="id-sel"></select></div></div>
+        <div class="output" id="id-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h"><h3 id="q1h">Quick Check 1: Acid or Base?</h3><div id="quiz-ab"></div></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Interpret and Calculate pH?</h2>
+      <span class="criterion">Skill • Interpret and calculate pH</span>
+      <p class="section-intro"><strong>pH = &minus;log[H<sup>+</sup>]</strong> and <strong>pOH = &minus;log[OH<sup>&minus;</sup>]</strong>. At 25 &deg;C, pH + pOH = 14 and [H<sup>+</sup>][OH<sup>&minus;</sup>] = 1.0 &times; 10<sup>&minus;14</sup>.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t2h">
+        <h3 id="t2h">Interactive: pH Scale Explorer</h3>
+        <p class="tool-desc">Drag the slider or choose an everyday example (typical, approximate values).</p>
+        <div class="field"><label for="ph-r" id="ph-lab">pH 7.0</label><input type="range" id="ph-r" min="0" max="14" step="0.1" value="7"></div>
+        <div class="chip-row" style="margin-top:10px" aria-label="Typical examples">
+          <button class="chip-btn" type="button" data-ph="1.5">Stomach acid</button><button class="chip-btn" type="button" data-ph="2">Lemon juice</button><button class="chip-btn" type="button" data-ph="5">Black coffee</button><button class="chip-btn" type="button" data-ph="7">Pure water</button><button class="chip-btn" type="button" data-ph="7.4">Blood</button><button class="chip-btn" type="button" data-ph="8.3">Baking soda</button><button class="chip-btn" type="button" data-ph="11">Household ammonia</button><button class="chip-btn" type="button" data-ph="13">Bleach / drain cleaner</button>
+        </div>
+        <div class="phbar" id="ph-bar" aria-hidden="true"><div class="php" id="ph-ptr"></div></div>
+        <div class="phlab" aria-hidden="true"><span>0</span><span>7</span><span>14</span></div>
+        <div class="output" id="ph-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="t3h">
+        <h3 id="t3h">Interactive: pH Calculator</h3>
+        <p class="tool-desc">Enter a value (3.2e-5 works). Answers use sig figs: the number of decimal places in a pH equals the sig figs in the concentration.</p>
+        <div class="field-row">
+          <div class="field"><label for="pc-m">What do you know?</label><select id="pc-m"><option value="h">[H+] (find pH)</option><option value="oh">[OH-] (find pH)</option><option value="ph">pH (find [H+] and [OH-])</option><option value="sa">Strong acid or base molarity</option><option value="wa">Weak acid molarity (with Ka)</option></select></div>
+          <div class="field" id="pc-sw" hidden><label for="pc-s">Substance</label><select id="pc-s"></select></div>
+          <div class="field" style="max-width:200px"><label for="pc-v" id="pc-lv"></label><input type="text" id="pc-v" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="output" id="pc-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="t4h">
+        <h3 id="t4h">Interactive: Neutralization Planner</h3>
+        <p class="tool-desc">An acid and a base make a salt and water. At the equivalence point, moles of H<sup>+</sup> equal moles of OH<sup>&minus;</sup>. This is the math behind titrations and antacids.</p>
+        <div class="field-row">
+          <div class="field"><label for="nz-a">Acid</label><select id="nz-a"></select></div>
+          <div class="field" style="max-width:150px"><label for="nz-ma">Acid molarity</label><input type="text" id="nz-ma" value="0.100" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:150px"><label for="nz-va">Acid volume (mL)</label><input type="text" id="nz-va" value="25.0" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="nz-b">Base</label><select id="nz-b"></select></div>
+          <div class="field" style="max-width:150px"><label for="nz-mb">Base molarity</label><input type="text" id="nz-mb" value="0.200" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="output" id="nz-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h"><h3 id="q2h">Quick Check 2: pH Calculations</h3><div id="quiz-ph"></div></div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c2"><h2 id="c2">pH Cheat Sheet</h2>
+          <ul>
+            <li>pH below 7: acidic. pH 7: neutral. pH above 7: basic.</li>
+            <li>Each pH unit is a <strong>10&times;</strong> change in [H<sup>+</sup>]. pH 3 is 1000 times more acidic than pH 6.</li>
+            <li>Strong monoprotic acid: [H<sup>+</sup>] = acid molarity. Strong base: [OH<sup>&minus;</sup>] = base molarity &times; OH groups.</li>
+            <li>Weak acids ionize partly. Use K<sub>a</sub> to find [H<sup>+</sup>].</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h2b"><h2 id="h2b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Blood pH is held at <strong>7.35&ndash;7.45</strong>. Below 7.35 is acidosis; above 7.45 is alkalosis.</li>
+            <li>Stomach acid (pH 1.5&ndash;3.5) activates pepsin. Intestinal enzymes work near pH 8.</li>
+            <li>Enzymes, drugs, and proteins depend on pH because amino acid groups gain or lose H<sup>+</sup>.</li>
+            <li>Antacids neutralize excess stomach acid.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Explain How Buffers Work?</h2>
+      <span class="criterion">Skill • Explain how buffers work</span>
+      <p class="section-intro">A buffer contains a <strong>weak acid (HA)</strong> and its <strong>conjugate base (A<sup>&minus;</sup>)</strong>. Added acid is consumed by A<sup>&minus;</sup>, and added base is consumed by HA, so the pH barely moves.</p>
+
+      <div class="table-wrapper" role="region" aria-label="Buffer reactions" tabindex="0">
+        <table aria-label="How a buffer responds">
+          <thead><tr><th scope="col">If you add&hellip;</th><th scope="col">This component reacts</th><th scope="col">Reaction</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Strong acid (H<sup>+</sup>)</th><td>Conjugate base, A<sup>&minus;</sup></td><td>A<sup>&minus;</sup> + H<sup>+</sup> &rarr; HA</td><td>Free H<sup>+</sup> is removed; pH falls only slightly</td></tr>
+            <tr><th scope="row">Strong base (OH<sup>&minus;</sup>)</th><td>Weak acid, HA</td><td>HA + OH<sup>&minus;</sup> &rarr; A<sup>&minus;</sup> + H<sub>2</sub>O</td><td>Free OH<sup>&minus;</sup> is removed; pH rises only slightly</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t5h">
+        <h3 id="t5h">Interactive: Buffer Lab (Henderson&ndash;Hasselbalch)</h3>
+        <p class="tool-desc">Henderson&ndash;Hasselbalch: <strong>pH = pK<sub>a</sub> + log([A<sup>&minus;</sup>] &divide; [HA])</strong>. Build a 1.00 L buffer, add strong acid or base, and compare it with plain water. Amounts are in mmol (a 1.00 L volume is assumed, and dilution is ignored).</p>
+        <div class="field-row">
+          <div class="field"><label for="bf-s">Buffer system</label><select id="bf-s"></select></div>
+          <div class="field" style="max-width:170px"><label for="bf-ha" id="bf-lha">HA (mmol)</label><input type="text" id="bf-ha" value="100" inputmode="decimal" autocomplete="off"></div>
+          <div class="field" style="max-width:170px"><label for="bf-a" id="bf-la">A&minus; (mmol)</label><input type="text" id="bf-a" value="100" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field-row">
+          <div class="field" style="max-width:240px"><label for="bf-t">Add&hellip;</label><select id="bf-t"><option value="acid">Strong acid (HCl)</option><option value="base">Strong base (NaOH)</option></select></div>
+          <div class="field" style="max-width:170px"><label for="bf-x">Amount added (mmol)</label><input type="text" id="bf-x" value="20" inputmode="decimal" autocomplete="off"></div>
+          <button class="btn secondary" type="button" id="bf-blood">Blood preset</button>
+        </div>
+        <div class="output" id="bf-out" aria-live="polite"></div>
+        <p class="barname">Buffer (faint = before, dark = after)</p>
+        <div class="phbar" id="bf-bar1" aria-hidden="true"></div>
+        <p class="barname">Plain water, same amount added</p>
+        <div class="phbar" id="bf-bar2" aria-hidden="true"></div>
+        <div class="phlab" aria-hidden="true"><span>0</span><span>7</span><span>14</span></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q3h"><h3 id="q3h">Quick Check 3: Buffers and Blood pH</h3><div id="quiz-buf"></div></div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">What Makes a Good Buffer</h2>
+          <ul>
+            <li>Choose a buffer whose <strong>pK<sub>a</sub> is within 1 unit</strong> of the target pH.</li>
+            <li>Best performance when [A<sup>&minus;</sup>] &asymp; [HA] (pH = pK<sub>a</sub>).</li>
+            <li><strong>Buffer capacity</strong> depends on how much HA and A<sup>&minus;</sup> there is. Add more than the matching component can absorb and the pH crashes.</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h3b"><h2 id="h3b">Blood Buffers</h2>
+          <ul>
+            <li>Main blood buffer: CO<sub>2</sub> + H<sub>2</sub>O &#8652; H<sub>2</sub>CO<sub>3</sub> &#8652; H<sup>+</sup> + HCO<sub>3</sub><sup>&minus;</sup> (pK<sub>a</sub> about 6.1).</li>
+            <li>At pH 7.4, the ratio [HCO<sub>3</sub><sup>&minus;</sup>] : [H<sub>2</sub>CO<sub>3</sub>] is about 20 : 1.</li>
+            <li>Lungs control CO<sub>2</sub> and kidneys control HCO<sub>3</sub><sup>&minus;</sup>. Hyperventilation can cause alkalosis; poor ventilation or ketoacidosis can cause acidosis.</li>
+            <li>Phosphate and proteins (histidine groups, hemoglobin) also buffer.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Confusing <strong>strong</strong> with <strong>concentrated</strong>. Strength is how completely it ionizes.</li>
+        <li>Forgetting that a lower pH means a <em>higher</em> [H<sup>+</sup>].</li>
+        <li>Forgetting the negative sign in &minus;log, or taking pH of OH<sup>&minus;</sup> without converting through pOH.</li>
+        <li>Forgetting that Ba(OH)<sub>2</sub> and Ca(OH)<sub>2</sub> give <strong>two</strong> OH<sup>&minus;</sup> per formula unit.</li>
+        <li>Treating pH as a linear scale. pH 3 is 1000&times;, not 2&times;, more acidic than pH 6.</li>
+        <li>Mixing up which buffer component reacts: A<sup>&minus;</sup> takes acid and HA takes base.</li>
+        <li>Calling a strong acid and its salt a buffer. A buffer needs a <em>weak</em> acid and its conjugate base.</li>
+        <li>Using too many decimals in pH. Match decimal places to the sig figs in the concentration.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can compare the properties of acids and bases.</span></label>
+      <label class="item"><input type="checkbox"><span>I can use Brønsted&ndash;Lowry definitions to find acids, bases, and conjugate pairs.</span></label>
+      <label class="item"><input type="checkbox"><span>I can tell strong acids and bases from weak ones.</span></label>
+      <label class="item"><input type="checkbox"><span>I can interpret the pH scale, including the tenfold change per unit.</span></label>
+      <label class="item"><input type="checkbox"><span>I can convert between pH, pOH, [H<sup>+</sup>], and [OH<sup>&minus;</sup>].</span></label>
+      <label class="item"><input type="checkbox"><span>I can calculate the base volume needed to neutralize an acid.</span></label>
+      <label class="item"><input type="checkbox"><span>I can explain how a buffer works and use Henderson&ndash;Hasselbalch, including the blood bicarbonate buffer.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Acids, Bases &amp; pH Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var MINUS = '\u2212';
+      function out(id, html, err) { var el = $(id); el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+      function fh(s) {
+        return s.replace(/\^([0-9]*[+-])/g, function (m, c) { return '<sup>' + c.replace('-', MINUS) + '</sup>'; }).replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>').replace(/<=>/g, '\u21cc').replace(/->/g, '\u2192');
+      }
+      function fr(t, b) { return '<span class="frac"><span>' + t + '</span><span>' + b + '</span></span>'; }
+      function sci(x, n) { var p = x.toExponential(Math.max(0, n - 1)).split('e'); return p[0] + ' \u00d7 10<sup>' + parseInt(p[1], 10) + '</sup>'; }
+      function fmt(x, n) { var s = x.toPrecision(n); if (s.indexOf('e') !== -1) { var p = s.split('e'); return p[0] + ' \u00d7 10<sup>' + parseInt(p[1], 10) + '</sup>'; } return s; }
+      function sf(str) {
+        var s = String(str).trim().replace(/,/g, ''), m = s.match(/^([+-]?)(\d*\.?\d*)(?:[eE]([+-]?\d+))?$/);
+        if (!m || !/\d/.test(m[2])) { return null; }
+        var d = m[2].replace('.', ''), t = d.replace(/^0+/, ''), v = Number(s);
+        if (!t) { return { n: 1, v: v }; }
+        if (m[2].indexOf('.') === -1) { t = t.replace(/0+$/, ''); }
+        return { n: Math.max(1, t.length), v: v };
+      }
+      function pct(pH) { return Math.max(0, Math.min(14, pH)) / 14 * 100 + '%'; }
+
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      }
+
+      /* ---- Identifier ---- */
+      var SUBS = [
+        { n: 'Hydrochloric acid, HCl', t: 'Acid', s: 'Strong', eq: 'HCl + H2O -> H3O^+ + Cl^-', cp: 'Cl^- (conjugate base, very weak)', w: 'Donates H^+ to water; ionizes completely. It is the acid in stomach juice.' },
+        { n: 'Nitric acid, HNO3', t: 'Acid', s: 'Strong', eq: 'HNO3 + H2O -> H3O^+ + NO3^-', cp: 'NO3^- (conjugate base)', w: 'Strong acid: complete ionization.' },
+        { n: 'Sulfuric acid, H2SO4', t: 'Acid', s: 'Strong (first ionization)', eq: 'H2SO4 + H2O -> H3O^+ + HSO4^-', cp: 'HSO4^- (conjugate base, itself a weak acid)', w: 'A diprotic acid. Only the first H^+ ionizes completely.' },
+        { n: 'Acetic acid, CH3COOH', t: 'Acid', s: 'Weak', eq: 'CH3COOH + H2O <=> H3O^+ + CH3COO^-', cp: 'CH3COO^- (acetate)', w: 'Only a small fraction ionizes. Acetic acid and acetate form a buffer pair (vinegar).' },
+        { n: 'Carbonic acid, H2CO3', t: 'Acid', s: 'Weak', eq: 'H2CO3 + H2O <=> H3O^+ + HCO3^-', cp: 'HCO3^- (bicarbonate)', w: 'Forms when CO2 dissolves in water. This pair is the main blood buffer.' },
+        { n: 'Sodium hydroxide, NaOH', t: 'Base', s: 'Strong', eq: 'NaOH -> Na^+ + OH^-', cp: 'OH^- accepts H^+ to form H2O (conjugate acid)', w: 'Arrhenius base: dissociates completely and raises [OH^-].' },
+        { n: 'Potassium hydroxide, KOH', t: 'Base', s: 'Strong', eq: 'KOH -> K^+ + OH^-', cp: 'OH^- accepts H^+ to form H2O', w: 'Group 1 hydroxide: strong base.' },
+        { n: 'Magnesium hydroxide, Mg(OH)2', t: 'Base', s: 'Strong (but not very soluble)', eq: 'Mg(OH)2 -> Mg^2+ + 2 OH^-', cp: 'OH^- accepts H^+ to form H2O', w: 'Milk of magnesia. Little dissolves, but what dissolves dissociates completely, so it is a gentle antacid.' },
+        { n: 'Ammonia, NH3', t: 'Base', s: 'Weak', eq: 'NH3 + H2O <=> NH4^+ + OH^-', cp: 'NH4^+ (ammonium, conjugate acid)', w: 'Accepts H^+ from water. It has no OH group, so it is a Brønsted\u2013Lowry base only.' },
+        { n: 'Bicarbonate, HCO3^- (baking soda)', t: 'Base (amphiprotic)', s: 'Weak', eq: 'HCO3^- + H2O <=> H2CO3 + OH^-', cp: 'H2CO3 (conjugate acid)', w: 'Can accept or donate H^+, so it buffers in both directions.' },
+        { n: 'Water, H2O', t: 'Amphoteric', s: 'Very weak either way', eq: '2 H2O <=> H3O^+ + OH^-', cp: 'H3O^+ (conjugate acid) or OH^- (conjugate base)', w: 'Can act as an acid or a base. Pure water has [H^+] = [OH^-] = 1.0 \u00d7 10^-7 M.' }
+      ];
+      var idSel = $('id-sel'), ido = '';
+      SUBS.forEach(function (s, i) { ido += '<option value="' + i + '">' + s.n.replace(/\^-/g, MINUS).replace(/(\w)(\d+)/g, '$1$2') + '</option>'; });
+      idSel.innerHTML = ido;
+      function ident() {
+        var s = SUBS[+idSel.value];
+        out('id-out', '<p><strong>' + fh(s.n.replace(/^[^,]+,\s*/, '')) + '</strong>: ' + s.t + ', ' + s.s.toLowerCase() + '</p><p class="setup">' + fh(s.eq) + '</p><p>Conjugate partner: ' + fh(s.cp) + '</p><p>' + fh(s.w).replace(/(\d)\^(-\d)/g, '$1<sup>$2</sup>') + '</p>', false);
+      }
+      idSel.addEventListener('change', ident); ident();
+
+      quiz('quiz-ab', [
+        { q: 'Tastes sour and turns blue litmus paper red', a: 'Acid', w: 'Classic acid properties.' },
+        { q: 'Feels slippery and turns red litmus paper blue', a: 'Base', w: 'Classic base properties.' },
+        { q: 'HCl', a: 'Acid', w: 'A strong acid that donates H<sup>+</sup>.' },
+        { q: 'NaOH', a: 'Base', w: 'Produces OH<sup>&minus;</sup> in water.' },
+        { q: 'NH<sub>3</sub> accepts H<sup>+</sup> from water', a: 'Base', w: 'Proton acceptors are Brønsted&ndash;Lowry bases.' },
+        { q: 'A substance with pH 9', a: 'Base', w: 'pH above 7 is basic.' },
+        { q: 'Vinegar (acetic acid)', a: 'Acid', w: 'A weak acid.' },
+        { q: 'Milk of magnesia, Mg(OH)<sub>2</sub>', a: 'Base', w: 'An antacid that neutralizes stomach acid.' }
+      ], ['Acid', 'Base']);
+
+      /* ---- pH explorer ---- */
+      var EX = [[0.5, 'battery acid'], [1.5, 'stomach acid'], [2, 'lemon juice'], [2.5, 'vinegar'], [3, 'soda'], [4.5, 'tomato juice'], [5, 'black coffee'], [6.5, 'milk'], [7, 'pure water'], [7.4, 'blood'], [8, 'seawater'], [8.3, 'baking soda solution'], [10.5, 'milk of magnesia'], [11, 'household ammonia'], [12.5, 'bleach'], [13.5, 'drain cleaner']];
+      function explore() {
+        var pH = +$('ph-r').value, H = Math.pow(10, -pH), OH = Math.pow(10, pH - 14), best = EX[0], i;
+        for (i = 0; i < EX.length; i++) { if (Math.abs(EX[i][0] - pH) < Math.abs(best[0] - pH)) { best = EX[i]; } }
+        var kind = Math.abs(pH - 7) < 0.05 ? 'Neutral' : (pH < 7 ? 'Acidic' : 'Basic'), fold = Math.pow(10, Math.abs(pH - 7)), blood;
+        if (pH < 7.35) { blood = 'Below the normal blood range (7.35\u20137.45): acidosis range. Below about 6.8 is generally incompatible with life.'; }
+        else if (pH > 7.45) { blood = 'Above the normal blood range (7.35\u20137.45): alkalosis range. Above about 7.8 is generally incompatible with life.'; }
+        else { blood = 'Inside the normal blood range (7.35\u20137.45).'; }
+        $('ph-lab').textContent = 'pH ' + pH.toFixed(1);
+        $('ph-ptr').style.left = pct(pH);
+        out('ph-out', '<p class="big">' + kind + '</p><p>[H<sup>+</sup>] = ' + sci(H, 2) + ' M &bull; [OH<sup>' + MINUS + '</sup>] = ' + sci(OH, 2) + ' M &bull; pOH = ' + (14 - pH).toFixed(1) + '</p>' + (kind === 'Neutral' ? '' : '<p>[' + (pH < 7 ? 'H<sup>+</sup>' : 'OH<sup>' + MINUS + '</sup>') + '] is ' + (fold >= 1000 ? fold.toExponential(0).replace('e+', ' \u00d7 10^') : fold.toFixed(fold < 10 ? 1 : 0)) + ' times higher than in neutral water.</p>') + '<p>Closest typical example: <strong>' + best[1] + '</strong> (pH about ' + best[0] + ').</p><p>' + blood + '</p>', false);
+      }
+      $('ph-r').addEventListener('input', explore);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ph]'), function (b) { b.addEventListener('click', function () { $('ph-r').value = b.getAttribute('data-ph'); explore(); }); });
+      explore();
+
+      /* ---- pH calculator ---- */
+      var PCS = {
+        sa: [['HCl', 1, 'a'], ['HNO3', 1, 'a'], ['NaOH', 1, 'b'], ['KOH', 1, 'b'], ['Ba(OH)2', 2, 'b'], ['Ca(OH)2', 2, 'b']],
+        wa: [['Acetic acid, CH3COOH (Ka = 1.8e-5)', 1.8e-5], ['Formic acid, HCOOH (Ka = 1.8e-4)', 1.8e-4], ['Carbonic acid, H2CO3 (Ka1 = 4.3e-7)', 4.3e-7]]
+      };
+      var PCD = { h: ['[H+] (mol/L)', '1.0e-3'], oh: ['[OH-] (mol/L)', '1.0e-4'], ph: ['pH', '4.75'], sa: ['Molarity (mol/L)', '0.010'], wa: ['Molarity (mol/L)', '0.10'] };
+      function pcSetup() {
+        var m = $('pc-m').value, opts = '', i;
+        $('pc-sw').hidden = !(m === 'sa' || m === 'wa');
+        if (m === 'sa' || m === 'wa') { PCS[m].forEach(function (x, j) { opts += '<option value="' + j + '">' + fh(x[0]) + '</option>'; }); $('pc-s').innerHTML = opts; }
+        $('pc-lv').textContent = PCD[m][0]; $('pc-v').value = PCD[m][1]; pcCalc();
+      }
+      function pcCalc() {
+        var m = $('pc-m').value, raw = $('pc-v').value, a = sf(raw), H, n, step = '', i;
+        if (!a || a.v <= 0) { out('pc-out', 'Enter a positive number.', true); return; }
+        n = a.n;
+        if (m === 'h') { H = a.v; step = 'pH = ' + MINUS + 'log[H<sup>+</sup>] = ' + MINUS + 'log(' + sci(H, n) + ')'; }
+        else if (m === 'oh') { H = 1e-14 / a.v; step = 'pOH = ' + MINUS + 'log(' + sci(a.v, n) + ') = ' + (-Math.log10(a.v)).toFixed(n) + '; pH = 14 ' + MINUS + ' pOH'; }
+        else if (m === 'ph') { var dec = (raw.split('.')[1] || '').replace(/[^0-9]/g, '').length; n = Math.max(1, dec); H = Math.pow(10, -a.v); step = '[H<sup>+</sup>] = 10<sup>' + MINUS + 'pH</sup> = 10<sup>' + MINUS + a.v + '</sup>'; }
+        else if (m === 'sa') {
+          var s = PCS.sa[+$('pc-s').value];
+          if (s[2] === 'a') { H = a.v * s[1]; step = 'Strong acid ionizes completely: [H<sup>+</sup>] = ' + sci(H, n) + ' M'; }
+          else { var OHc = a.v * s[1]; H = 1e-14 / OHc; step = 'Strong base: [OH<sup>' + MINUS + '</sup>] = ' + a.v + ' \u00d7 ' + s[1] + ' = ' + sci(OHc, n) + ' M, so pOH = ' + (-Math.log10(OHc)).toFixed(n) + ' and pH = 14 ' + MINUS + ' pOH'; }
+        } else {
+          var Ka = PCS.wa[+$('pc-s').value][1], C = a.v, x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * C)) / 2;
+          H = x; step = 'Weak acid: K<sub>a</sub> = x<sup>2</sup> &divide; (C ' + MINUS + ' x), so x = [H<sup>+</sup>] = ' + sci(x, 2) + ' M (' + (x / C * 100).toPrecision(2) + '% ionized)';
+        }
+        var pH = -Math.log10(H), pOH = 14 - pH, OH = 1e-14 / H, kind = Math.abs(pH - 7) < 0.005 ? 'neutral' : (pH < 7 ? 'acidic' : 'basic');
+        out('pc-out', '<p>' + step + '</p><p class="big">pH = ' + pH.toFixed(n) + '</p><p>pOH = ' + pOH.toFixed(n) + ' &bull; [H<sup>+</sup>] = ' + sci(H, n) + ' M &bull; [OH<sup>' + MINUS + '</sup>] = ' + sci(OH, n) + ' M</p><p>The solution is <strong>' + kind + '</strong>.' + (pH < 0 || pH > 14 ? ' (Values outside 0\u201314 are possible for very concentrated solutions, but treat them with caution.)' : '') + '</p>', false);
+      }
+      $('pc-m').addEventListener('change', pcSetup); $('pc-s').addEventListener('change', pcCalc); $('pc-v').addEventListener('input', pcCalc);
+      pcSetup();
+
+      /* ---- Neutralization ---- */
+      var NA = [['HCl', 1, 'chloride', 'Cl', 1, 0], ['HNO3', 1, 'nitrate', 'NO3', 1, 1], ['H2SO4', 2, 'sulfate', 'SO4', 2, 1], ['CH3COOH', 1, 'acetate', 'CH3COO', 1, 1]];
+      var NB = [['NaOH', 1, 'sodium', 'Na', 1], ['KOH', 1, 'potassium', 'K', 1], ['Ba(OH)2', 2, 'barium', 'Ba', 2], ['Mg(OH)2', 2, 'magnesium', 'Mg', 2]];
+      var nza = $('nz-a'), nzb = $('nz-b'), o1 = '', o2 = '';
+      NA.forEach(function (x, i) { o1 += '<option value="' + i + '">' + fh(x[0]) + ' (' + x[1] + ' H+ per formula unit)</option>'; });
+      NB.forEach(function (x, i) { o2 += '<option value="' + i + '">' + fh(x[0]) + ' (' + x[1] + ' OH- per formula unit)</option>'; });
+      nza.innerHTML = o1; nzb.innerHTML = o2; nzb.value = '0';
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+      function neut() {
+        var A = NA[+nza.value], B = NB[+nzb.value], ma = sf($('nz-ma').value), va = sf($('nz-va').value), mb = sf($('nz-mb').value);
+        if (!ma || !va || !mb || ma.v <= 0 || va.v <= 0 || mb.v <= 0) { out('nz-out', 'Enter positive numbers in all boxes.', true); return; }
+        var n = Math.min(ma.n, va.n, mb.n), molH = ma.v * va.v / 1000 * A[1], molB = molH / B[1], Vb = molB / mb.v * 1000, g = gcd(A[4], B[4]), nc = A[4] / g, na = B[4] / g;
+        function part(sym, cnt, poly) { return sym.replace(/(\d+)/g, '<sub>$1</sub>') && (cnt > 1 ? (poly ? '(' + fh(sym) + ')' : fh(sym)) + '<sub>' + cnt + '</sub>' : fh(sym)); }
+        var salt = part(B[3], nc, false) + part(A[3], na, A[5]);
+        out('nz-out', '<div class="setup">Moles H<sup>+</sup> = ' + fmt(ma.v, ma.n) + ' mol/L \u00d7 ' + fr(fmt(va.v, va.n) + ' mL', '1000 mL/L') + ' \u00d7 ' + A[1] + ' = ' + fmt(molH, n) + ' mol</div><div class="setup">Moles base needed = ' + fmt(molH, n) + ' \u00f7 ' + B[1] + ' OH<sup>' + MINUS + '</sup> per unit = ' + fmt(molB, n) + ' mol</div><div class="setup">Volume = ' + fr(fmt(molB, n) + ' mol', fmt(mb.v, mb.n) + ' mol/L') + ' = <strong>' + fmt(Vb, n) + ' mL</strong> of ' + fh(B[0]) + '</div><p>Products: the salt <strong>' + B[2] + ' ' + A[2] + ', ' + salt + '</strong>, plus water.</p>', false);
+      }
+      [nza, nzb].forEach(function (el) { el.addEventListener('change', neut); });
+      ['nz-ma', 'nz-va', 'nz-mb'].forEach(function (id) { $(id).addEventListener('input', neut); });
+      neut();
+
+      quiz('quiz-ph', [
+        { q: 'What is the pH of 1.0 \u00d7 10\u207b\u00b3 M HCl?', o: ['1.00', '3.00', '11.00', '0.001'], a: '3.00', w: 'Strong acid: [H<sup>+</sup>] = 1.0 \u00d7 10<sup>' + MINUS + '3</sup> M, so pH = 3.00.' },
+        { q: 'What is the pH of 0.010 M NaOH?', o: ['2.00', '7.00', '10.00', '12.00'], a: '12.00', w: 'pOH = ' + MINUS + 'log(0.010) = 2.00, so pH = 14 ' + MINUS + ' 2.00 = 12.00.' },
+        { q: 'What is [H\u207a] when pH = 5?', o: ['1 \u00d7 10\u207b\u2079 M', '1 \u00d7 10\u207b\u2075 M', '5 M', '1 \u00d7 10\u2075 M'], a: '1 \u00d7 10\u207b\u2075 M', w: '[H<sup>+</sup>] = 10<sup>' + MINUS + 'pH</sup>.' },
+        { q: 'How many times more acidic is pH 3 than pH 6?', o: ['3', '30', '1000', '10'], a: '1000', w: 'Three pH units = 10 \u00d7 10 \u00d7 10 = 1000.' },
+        { q: 'If pOH = 4, what is the pH?', o: ['4', '10', '14', '18'], a: '10', w: 'pH = 14 ' + MINUS + ' 4 = 10 (basic).' },
+        { q: 'Which solution has the highest [H\u207a]?', o: ['pH 2', 'pH 7', 'pH 9', 'pH 12'], a: 'pH 2', w: 'Lowest pH means highest [H<sup>+</sup>].' }
+      ], []);
+
+      /* ---- Buffer lab ---- */
+      var BUF = [
+        { n: 'Acetic acid / acetate (pKa 4.76)', ha: 'CH3COOH', a: 'CH3COO^-', pka: 4.76 },
+        { n: 'Carbonic acid / bicarbonate, blood (pKa 6.1)', ha: 'H2CO3', a: 'HCO3^-', pka: 6.1 },
+        { n: 'Dihydrogen / hydrogen phosphate (pKa 7.21)', ha: 'H2PO4^-', a: 'HPO4^2-', pka: 7.21 },
+        { n: 'Ammonium / ammonia (pKa 9.25)', ha: 'NH4^+', a: 'NH3', pka: 9.25 }
+      ];
+      var bfs = $('bf-s'), bo = '';
+      BUF.forEach(function (b, i) { bo += '<option value="' + i + '">' + b.n + '</option>'; });
+      bfs.innerHTML = bo; bfs.value = '0';
+      function bar(id, before, after) { $(id).innerHTML = '<div class="php ghost" style="left:' + pct(before) + '"></div><div class="php" style="left:' + pct(after) + '"></div>'; }
+      function weakH(Ka, Cm) { return (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * Cm)) / 2; }
+      function buffer() {
+        var b = BUF[+bfs.value], ha = sf($('bf-ha').value), a = sf($('bf-a').value), x = sf($('bf-x').value), t = $('bf-t').value;
+        $('bf-lha').innerHTML = fh(b.ha) + ' (mmol)'; $('bf-la').innerHTML = fh(b.a) + ' (mmol)';
+        if (!ha || !a || !x || ha.v <= 0 || a.v <= 0 || x.v < 0) { out('bf-out', 'Enter positive amounts (the amount added can be 0).', true); return; }
+        var HA = ha.v, A = a.v, add = x.v, Ka = Math.pow(10, -b.pka), pH0 = b.pka + Math.log10(A / HA), pH1, w1, msg, tot = (HA + A) / 1000;
+        if (t === 'acid') {
+          if (add < A) { pH1 = b.pka + Math.log10((A - add) / (HA + add)); msg = 'The buffer holds: ' + fh(b.a) + ' consumed ' + add + ' mmol of H<sup>+</sup>, converting it to ' + fh(b.ha) + '.'; }
+          else { pH1 = -Math.log10((add - A) / 1000 + weakH(Ka, tot)); msg = '<strong>Buffer capacity exceeded:</strong> all of the ' + fh(b.a) + ' is used up, so extra H<sup>+</sup> stays free and the pH plunges.'; }
+          w1 = add > 0 ? -Math.log10(add / 1000) : 7;
+        } else {
+          var Kb = 1e-14 / Ka;
+          if (add < HA) { pH1 = b.pka + Math.log10((A + add) / (HA - add)); msg = 'The buffer holds: ' + fh(b.ha) + ' consumed ' + add + ' mmol of OH<sup>' + MINUS + '</sup>, converting it to ' + fh(b.a) + '.'; }
+          else { pH1 = 14 + Math.log10((add - HA) / 1000 + weakH(Kb, tot)); msg = '<strong>Buffer capacity exceeded:</strong> all of the ' + fh(b.ha) + ' is used up, so extra OH<sup>' + MINUS + '</sup> stays free and the pH jumps.'; }
+          w1 = add > 0 ? 14 + Math.log10(add / 1000) : 7;
+        }
+        var inRange = Math.abs(pH0 - b.pka) <= 1;
+        out('bf-out', '<p class="setup">Before: pH = ' + b.pka + ' + log(' + A + ' &divide; ' + HA + ') = <strong>' + pH0.toFixed(2) + '</strong></p><p class="big">After: buffer pH ' + pH1.toFixed(2) + ' (change ' + (pH1 - pH0 >= 0 ? '+' : '') + (pH1 - pH0).toFixed(2) + ')</p><p>Plain water with the same addition: pH ' + w1.toFixed(2) + ' (change ' + (w1 - 7 >= 0 ? '+' : '') + (w1 - 7).toFixed(2) + ' from 7.00).</p><p>' + msg + '</p><p>' + (inRange ? 'The starting pH is within 1 unit of the pK<sub>a</sub>, so this is an effective buffer range.' : 'The starting pH is more than 1 unit from the pK<sub>a</sub>, so this is a poor buffer.') + ' Ratio ' + fh(b.a) + ' : ' + fh(b.ha) + ' = ' + (A / HA).toPrecision(3) + ' : 1.</p>', false);
+        bar('bf-bar1', pH0, pH1); bar('bf-bar2', 7, w1);
+      }
+      bfs.addEventListener('change', buffer); $('bf-t').addEventListener('change', buffer);
+      ['bf-ha', 'bf-a', 'bf-x'].forEach(function (id) { $(id).addEventListener('input', buffer); });
+      $('bf-blood').addEventListener('click', function () { bfs.value = '1'; $('bf-ha').value = '1.2'; $('bf-a').value = '24'; $('bf-x').value = '5'; $('bf-t').value = 'acid'; buffer(); });
+      buffer();
+
+      quiz('quiz-buf', [
+        { q: 'A buffer is made of&hellip;', o: ['A weak acid and its conjugate base', 'A strong acid and a strong base', 'Water and a salt'], a: 'A weak acid and its conjugate base', w: 'The pair can absorb both added acid and added base.' },
+        { q: 'When strong acid is added to a buffer, which component reacts?', o: ['The conjugate base (A\u207b)', 'The weak acid (HA)', 'Only water'], a: 'The conjugate base (A\u207b)', w: 'A<sup>&minus;</sup> + H<sup>+</sup> &rarr; HA.' },
+        { q: 'When strong base is added to a buffer, which component reacts?', o: ['The conjugate base (A\u207b)', 'The weak acid (HA)', 'Only water'], a: 'The weak acid (HA)', w: 'HA + OH<sup>&minus;</sup> &rarr; A<sup>&minus;</sup> + H<sub>2</sub>O.' },
+        { q: 'A buffer works best when the pH is&hellip;', o: ['Within 1 unit of its pKa', 'Exactly 7', 'Far from its pKa'], a: 'Within 1 unit of its pKa', w: 'Near the pK<sub>a</sub>, both HA and A<sup>&minus;</sup> are present in useful amounts.' },
+        { q: 'What is the normal pH range of blood?', o: ['6.8\u20137.0', '7.35\u20137.45', '7.8\u20138.0'], a: '7.35\u20137.45', w: 'A very narrow range, held by buffers, lungs, and kidneys.' },
+        { q: 'Which pair is the main blood buffer?', o: ['H2CO3 / HCO3\u207b', 'NaCl / KCl', 'Glucose / fructose'], a: 'H2CO3 / HCO3\u207b', w: 'Carbonic acid and bicarbonate (pK<sub>a</sub> about 6.1).' },
+        { q: 'A blood pH of 7.25 is&hellip;', o: ['Acidosis', 'Alkalosis', 'Normal'], a: 'Acidosis', w: 'Below 7.35 is acidosis.' }
+      ], []);
+
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
