@@ -1,1 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for writing formulas, naming ionic and molecular compounds, polyatomic ions, acids, and the seven diatomic elements.">
+  <title>Formulas &amp; Nomenclature Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 22px; color: var(--muted); font-size: 0.94rem; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex: 1 1 150px; flex-direction: column; gap: 5px; min-width: 120px; max-width: 360px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip-btn { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: #f3f7fa; font: inherit; font-size: 0.8rem; cursor: pointer; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .output.error { border-left-color: #b4513f; background: #fdf0ed; }
+    .output p { margin-bottom: 8px; }
+    .formula { color: var(--navy); font-size: 1.8rem; font-weight: 700; }
+    .ion-chip { display: inline-block; margin: 0 6px 6px 0; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #f3f7fa; font-size: 0.9rem; }
+    .flash { min-height: 90px; margin: 10px 0; padding: 20px; border: 2px dashed #b7d8d5; border-radius: 12px; background: #fbfdfe; color: var(--navy); font-size: 1.5rem; font-weight: 700; text-align: center; }
+    .flash small { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+    .dwrap { overflow-x: auto; padding-bottom: 6px; }
+    .dgrid { display: grid; grid-template-columns: repeat(18, minmax(40px, 1fr)); gap: 4px; min-width: 760px; }
+    .dcell { min-height: 50px; padding: 2px; border: 1px solid rgb(0 0 0 / 15%); border-radius: 6px; color: #10222f; background: #f3f7fa; font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; line-height: 1.1; }
+    .dcell small { display: block; font-size: 0.6rem; font-weight: 400; }
+    .dcell.yes { border-color: #0d6b3b; background: #bfe6cf; }
+    .dcell.no { border-color: #e0b5ab; background: #fdf0ed; color: #8a3b3b; }
+    .dgap { display: grid; place-items: center; border: 1px dashed #bacbd5; border-radius: 6px; color: var(--muted); font-size: 0.7rem; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    @media (prefers-reduced-motion: reduce) { .progress div { transition: none; } }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible, .table-wrapper:focus-visible, .dwrap:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn, .chip-btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper, .dwrap { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Classify • Name • Write • Recognize</p>
+      <h1>Formulas &amp; Nomenclature Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Ionic vs. Molecular</span><span>Naming Ionic Compounds</span><span>Polyatomic Ions</span><span>Naming Molecular Compounds</span><span>Diatomic Elements</span>
+      </div>
+    </header>
+
+    <p class="intro">Can you decide whether a compound is ionic or molecular, write its formula from its name, name it from its formula, and spot the seven diatomic elements?</p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>The first question is always: <strong>what kinds of atoms are here?</strong> A metal (or ammonium) with a nonmetal or polyatomic ion is <strong>ionic</strong>, so balance the charges. Two nonmetals make a <strong>molecular</strong> compound, so use prefixes. This page is <strong>interactive</strong>: build compounds, type your answers, and hunt for the diatomic elements. Nothing is saved.</p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Tell Ionic From Molecular?</h2>
+      <span class="criterion">Skill • Differentiate ionic and molecular compounds</span>
+      <p class="section-intro">Look at the elements, not the name. This choice decides the whole naming method.</p>
+
+      <div class="image-grid">
+        <article class="card c-teal"><p class="card-label">Ionic</p><div class="example-slot">Metal + nonmetal<small>NaCl, MgO, CaF<sub>2</sub></small></div><h3 class="term">Transfer of Electrons</h3><p class="note"><span class="clue-label">Look for</span>A metal (or NH<sub>4</sub><sup>+</sup>) plus a nonmetal or polyatomic ion. Written as the <strong>lowest whole-number ratio</strong> (a formula unit).</p></article>
+        <article class="card c-blue"><p class="card-label">Molecular</p><div class="example-slot">Nonmetal + nonmetal<small>CO<sub>2</sub>, SO<sub>3</sub>, N<sub>2</sub>O<sub>5</sub></small></div><h3 class="term">Sharing of Electrons</h3><p class="note"><span class="clue-label">Look for</span>Only nonmetals. The subscripts are the <strong>actual atoms</strong> in one molecule.</p></article>
+        <article class="card c-gold"><p class="card-label">Watch Out</p><div class="example-slot">NH<sub>4</sub>Cl<small>all nonmetals, still ionic</small></div><h3 class="term">Ammonium Is Special</h3><p class="note"><span class="clue-label">Look for</span>NH<sub>4</sub><sup>+</sup> acts like a metal ion. Any compound containing it is ionic.</p></article>
+        <article class="card c-purple"><p class="card-label">Properties</p><div class="example-slot">High vs. low mp<small>conductivity differs</small></div><h3 class="term">Properties Follow Bonding</h3><p class="note"><span class="clue-label">Look for</span>Ionic solids melt at high temperatures and conduct when dissolved. Molecular compounds usually melt low and do not conduct.</p></article>
+      </div>
+
+      <div class="tool" aria-labelledby="t1h">
+        <h3 id="t1h">Interactive: Ionic or Molecular Decision Helper</h3>
+        <p class="tool-desc">Pick what is in the compound and see how to treat it.</p>
+        <div class="field-row">
+          <div class="field"><label for="dh-a">First part</label><select id="dh-a"><option value="metal">Metal (Na, Mg, Fe&hellip;)</option><option value="nh4">Ammonium (NH4+)</option><option value="nonmetal">Nonmetal (C, N, O, S, Cl&hellip;)</option></select></div>
+          <div class="field"><label for="dh-b">Second part</label><select id="dh-b"><option value="nonmetal">Nonmetal (O, Cl, S&hellip;)</option><option value="poly">Polyatomic ion (NO3&minus;, SO4 2&minus;&hellip;)</option><option value="metal">Metal</option></select></div>
+        </div>
+        <div class="output" id="dh-out" aria-live="polite"></div>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Ionic versus molecular" tabindex="0" style="margin-top:22px">
+        <table aria-label="Ionic versus molecular compounds">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Ionic</th><th scope="col">Molecular</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Made of</th><td>Metal (or NH<sub>4</sub><sup>+</sup>) + nonmetal or polyatomic ion</td><td>Two or more nonmetals</td></tr>
+            <tr><th scope="row">Formula shows</th><td>Simplest ion ratio (balanced charges)</td><td>Actual atoms per molecule</td></tr>
+            <tr><th scope="row">Naming</th><td>Cation name + anion name (Roman numerals for some metals)</td><td>Prefixes (mono-, di-, tri-&hellip;)</td></tr>
+            <tr><th scope="row">Melting point</th><td>High</td><td>Low</td></tr>
+            <tr><th scope="row">Conducts electricity</th><td>When dissolved or molten</td><td>Generally not</td></tr>
+            <tr><th scope="row">Examples</th><td>NaCl, CaCO<sub>3</sub>, NaHCO<sub>3</sub></td><td>H<sub>2</sub>O, CO<sub>2</sub>, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h"><h3 id="q1h">Quick Check 1: Ionic or Molecular?</h3><div id="quiz-class"></div></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Name and Write Ionic Compounds?</h2>
+      <span class="criterion">Skill • Change between names and formulas (ionic)</span>
+      <p class="section-intro">Name the cation, then the anion. Monatomic anions end in <strong>-ide</strong>. Metals that can have more than one charge (like Fe and Cu) need a <strong>Roman numeral</strong>.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t2h">
+        <h3 id="t2h">Interactive: Ionic Compound Builder</h3>
+        <p class="tool-desc">Choose a cation and an anion. The tool balances charges, writes the formula, and names the compound.</p>
+        <div class="field-row"><div class="field"><label for="cat-sel">Cation (+)</label><select id="cat-sel"></select></div><div class="field"><label for="ani-sel">Anion (&minus;)</label><select id="ani-sel"></select></div></div>
+        <div class="output" id="ion-out" aria-live="polite"></div>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Polyatomic ions" tabindex="0" style="margin-top:22px">
+        <table aria-label="Common polyatomic ions">
+          <thead><tr><th scope="col">Name</th><th scope="col">Formula</th><th scope="col">Where You See It</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ammonium</th><td>NH<sub>4</sub><sup>+</sup></td><td>Waste nitrogen, the urea cycle</td></tr>
+            <tr><th scope="row">Hydroxide</th><td>OH<sup>&minus;</sup></td><td>Bases, antacids</td></tr>
+            <tr><th scope="row">Acetate</th><td>C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>&minus;</sup></td><td>Acetyl-CoA, vinegar</td></tr>
+            <tr><th scope="row">Nitrate / Nitrite</th><td>NO<sub>3</sub><sup>&minus;</sup> / NO<sub>2</sub><sup>&minus;</sup></td><td>Fertilizers, cured meats</td></tr>
+            <tr><th scope="row">Bicarbonate</th><td>HCO<sub>3</sub><sup>&minus;</sup></td><td>Blood buffer</td></tr>
+            <tr><th scope="row">Carbonate</th><td>CO<sub>3</sub><sup>2&minus;</sup></td><td>Bone, shells, chalk</td></tr>
+            <tr><th scope="row">Sulfate / Sulfite</th><td>SO<sub>4</sub><sup>2&minus;</sup> / SO<sub>3</sub><sup>2&minus;</sup></td><td>Epsom salt, preservatives</td></tr>
+            <tr><th scope="row">Phosphate</th><td>PO<sub>4</sub><sup>3&minus;</sup></td><td>DNA, ATP, bone, buffers</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t3h">
+        <h3 id="t3h">Interactive: Polyatomic Ion Flashcards</h3>
+        <p class="tool-desc">Choose a mode, try to recall the answer, then reveal it.</p>
+        <div class="field-row"><div class="field" style="max-width:240px"><label for="fc-mode">Mode</label><select id="fc-mode"><option value="nf">Name &rarr; formula</option><option value="fn">Formula &rarr; name</option></select></div></div>
+        <div class="flash" id="fc-card" aria-live="polite"></div>
+        <div class="field-row"><button class="btn" type="button" id="fc-show">Reveal</button><button class="btn secondary" type="button" id="fc-next">Next card</button></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c2"><h2 id="c2">Ionic Naming Rules</h2>
+          <ol>
+            <li>Name the metal (cation) first, unchanged.</li>
+            <li>Name the nonmetal anion with <strong>-ide</strong> (chloride, oxide, sulfide).</li>
+            <li>Polyatomic ions keep their names (sodium <em>nitrate</em>).</li>
+            <li>Fe, Cu, Sn, Pb, and others have several charges: write it in Roman numerals, such as iron(III).</li>
+            <li>Never use prefixes (mono-, di-) in ionic names.</li>
+          </ol></section>
+        <section class="box health-box" aria-labelledby="h2b"><h2 id="h2b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Drug and electrolyte labels use these names (potassium chloride, sodium bicarbonate, calcium carbonate).</li>
+            <li>Iron(II) (ferrous) and iron(III) (ferric) are different forms of iron in supplements.</li>
+            <li>Bicarbonate and phosphate are the body&rsquo;s main buffers.</li>
+            <li>Similar names can mean very different compounds (sulfate vs. sulfite).</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Name Molecular Compounds?</h2>
+      <span class="criterion">Skill • Change between names and formulas (molecular)</span>
+      <p class="section-intro">Use <strong>Greek prefixes</strong> for the number of atoms. Skip <em>mono-</em> on the first element, and give the second element the <strong>-ide</strong> ending.</p>
+
+      <div class="table-wrapper" role="region" aria-label="Prefixes" tabindex="0">
+        <table aria-label="Prefixes for molecular compounds">
+          <thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead>
+          <tbody><tr><td>mono-</td><td>di-</td><td>tri-</td><td>tetra-</td><td>penta-</td><td>hexa-</td><td>hepta-</td><td>octa-</td><td>nona-</td><td>deca-</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="t4h">
+        <h3 id="t4h">Interactive: Molecular Compound Namer</h3>
+        <p class="tool-desc">Pick two elements and their atom counts. The tool orders them correctly (the less electronegative element first) and gives the formula and name.</p>
+        <div class="field-row">
+          <div class="field" style="max-width:200px"><label for="mn-e1">Element 1</label><select id="mn-e1"></select></div>
+          <div class="field" style="max-width:110px"><label for="mn-c1">Atoms</label><select id="mn-c1"></select></div>
+          <div class="field" style="max-width:200px"><label for="mn-e2">Element 2</label><select id="mn-e2"></select></div>
+          <div class="field" style="max-width:110px"><label for="mn-c2">Atoms</label><select id="mn-c2"></select></div>
+        </div>
+        <div class="chip-row" aria-label="Try an example">
+          <button class="chip-btn" type="button" data-mn="C1,O1">CO</button><button class="chip-btn" type="button" data-mn="C1,O2">CO2</button><button class="chip-btn" type="button" data-mn="N2,O1">N2O</button><button class="chip-btn" type="button" data-mn="N1,O2">NO2</button><button class="chip-btn" type="button" data-mn="N2,O5">N2O5</button><button class="chip-btn" type="button" data-mn="P1,Cl3">PCl3</button><button class="chip-btn" type="button" data-mn="S1,F6">SF6</button><button class="chip-btn" type="button" data-mn="C1,Cl4">CCl4</button><button class="chip-btn" type="button" data-mn="P4,O10">P4O10</button><button class="chip-btn" type="button" data-mn="H2,O1">H2O</button>
+        </div>
+        <div class="output" id="mn-out" aria-live="polite"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">Molecular Naming Rules</h2>
+          <ol>
+            <li>Name the first element; add a prefix only if there is more than one atom.</li>
+            <li>Name the second element with a prefix (even mono-) and the <strong>-ide</strong> ending.</li>
+            <li>Drop the final <em>a</em> or <em>o</em> of a prefix before &ldquo;oxide&rdquo; (monoxide, pentoxide).</li>
+            <li>Many familiar compounds keep common names: water, ammonia, methane, glucose.</li>
+          </ol></section>
+        <section class="box" aria-labelledby="h3b"><h2 id="h3b">Naming Acids</h2>
+          <ul>
+            <li>Binary acid: <strong>hydro-</strong>(stem)<strong>-ic acid</strong>: HCl is hydrochloric acid.</li>
+            <li>Polyatomic anion ending <strong>-ate</strong> becomes <strong>-ic</strong>: H<sub>2</sub>SO<sub>4</sub> sulfuric, HNO<sub>3</sub> nitric, H<sub>3</sub>PO<sub>4</sub> phosphoric, H<sub>2</sub>CO<sub>3</sub> carbonic.</li>
+            <li>Ending <strong>-ite</strong> becomes <strong>-ous</strong>: H<sub>2</sub>SO<sub>3</sub> is sulfurous acid.</li>
+            <li>CH<sub>3</sub>COOH is acetic acid (vinegar).</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="guide-section" aria-labelledby="s4">
+      <h2 class="section-title" id="s4"><span class="section-number" aria-hidden="true">04</span>Can I Identify the Seven Diatomic Elements?</h2>
+      <span class="criterion">Skill • Identify the seven diatomic elements</span>
+      <p class="section-intro">Seven elements exist as two-atom molecules in nature: <strong>H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub></strong>. Memory aids: <strong>HONClBrIF</strong> or &ldquo;Have No Fear Of Ice Cold Beer.&rdquo; On the table they trace a <strong>&ldquo;7&rdquo;</strong> (H, then N&ndash;O&ndash;F across the top, then down group 17).</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t5h">
+        <h3 id="t5h">Interactive: Diatomic Hunt</h3>
+        <p class="tool-desc">Click elements you think are diatomic. Correct picks turn green. Find all seven.</p>
+        <div class="field-row"><strong id="dh-count">Found 0 of 7</strong><button class="btn secondary" type="button" id="dh-reset">Reset</button></div>
+        <div class="progress" aria-hidden="true"><div id="dh-bar"></div></div>
+        <div class="dwrap" tabindex="0" role="region" aria-label="Periodic table elements to test"><div class="dgrid" id="dgrid"></div></div>
+        <div class="output" id="dg-out" aria-live="polite">Click an element to test it.</div>
+      </div>
+
+      <div class="tool" aria-labelledby="q4h"><h3 id="q4h">Quick Check 2: Diatomic Elements</h3><div id="quiz-diat"></div></div>
+      <div class="box health-box" style="margin-top:20px" aria-labelledby="h4b"><h2 id="h4b">Why It Matters</h2>
+        <p>In equations, oxygen gas is written <strong>O<sub>2</sub></strong>, not O. Cellular respiration uses O<sub>2</sub>, and N<sub>2</sub> makes up about 78% of air. Phosphorus and sulfur are really P<sub>4</sub> and S<sub>8</sub> as elements, but they are usually written P and S in equations.</p></div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="guide-section" aria-labelledby="s5">
+      <h2 class="section-title" id="s5"><span class="section-number" aria-hidden="true">05</span>Practice: Type the Name or Formula</h2>
+      <span class="criterion">Skill • Change between names and formulas</span>
+      <p class="section-intro">Type your answer. Spaces and capital letters in names do not matter, but capital letters in formulas do (Co is cobalt, CO is carbon monoxide).</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="t6h">
+        <h3 id="t6h">Interactive: Type-It Practice</h3>
+        <div class="field-row"><div class="field" style="max-width:260px"><label for="ti-mode">Mode</label><select id="ti-mode"><option value="fn">Formula &rarr; name</option><option value="nf">Name &rarr; formula</option></select></div><strong id="ti-score">Correct: 0 of 0</strong></div>
+        <div class="flash" id="ti-prompt" aria-live="polite"></div>
+        <div class="field-row"><div class="field" style="max-width:420px"><label for="ti-in">Your answer</label><input type="text" id="ti-in" autocomplete="off" spellcheck="false"></div><button class="btn" type="button" id="ti-check">Check</button><button class="btn secondary" type="button" id="ti-hint">Hint</button><button class="btn secondary" type="button" id="ti-next">Next</button></div>
+        <div class="output" id="ti-out" aria-live="polite">Type an answer and press Check.</div>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h"><h3 id="q2h">Quick Check 3: Formula to Name</h3><div id="quiz-fn"></div></div>
+      <div class="tool" aria-labelledby="q3h"><h3 id="q3h">Quick Check 4: Name to Formula</h3><div id="quiz-nf"></div></div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Using prefixes in ionic names (it is sodium chloride, not sodium monochloride).</li>
+        <li>Forgetting the Roman numeral for metals like iron and copper.</li>
+        <li>Writing Mg(NO<sub>3</sub>)<sub>2</sub> as MgNO<sub>3</sub><sub>2</sub>: parentheses are needed when a polyatomic ion has a subscript above 1.</li>
+        <li>Changing subscripts of a polyatomic ion instead of adding parentheses.</li>
+        <li>Skipping charge balance: the positive and negative charges must add to zero.</li>
+        <li>Calling NH<sub>4</sub>Cl molecular because it has only nonmetals. Ammonium makes it ionic.</li>
+        <li>Mixing up lowercase and capital letters (CO vs. Co).</li>
+        <li>Writing the seven diatomics as single atoms in equations (O instead of O<sub>2</sub>).</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can tell ionic from molecular compounds using the elements involved.</span></label>
+      <label class="item"><input type="checkbox"><span>I can write an ionic formula by balancing charges.</span></label>
+      <label class="item"><input type="checkbox"><span>I can name ionic compounds, including Roman numerals for variable-charge metals.</span></label>
+      <label class="item"><input type="checkbox"><span>I know the common polyatomic ions and their charges.</span></label>
+      <label class="item"><input type="checkbox"><span>I can name and write molecular compounds with prefixes.</span></label>
+      <label class="item"><input type="checkbox"><span>I can name common acids.</span></label>
+      <label class="item"><input type="checkbox"><span>I can list the seven diatomic elements and write them correctly in equations.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Formulas &amp; Nomenclature Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var MINUS = '\u2212';
+      function subF(f) { return f.replace(/(\d+)/g, '<sub>$1</sub>'); }
+      function chg(c) { var m = Math.abs(c); return '<sup>' + (m > 1 ? m : '') + (c > 0 ? '+' : MINUS) + '</sup>'; }
+      function out(id, html, err) { var el = $(id); el.innerHTML = html; el.className = err ? 'output error' : 'output'; }
+
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else { t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.'; }
+        });
+        render();
+      }
+
+      /* ---- Decision helper ---- */
+      function decide() {
+        var a = $('dh-a').value, b = $('dh-b').value, h;
+        if (a === 'nonmetal' && b === 'nonmetal') { h = '<p><strong>Molecular compound.</strong> Two nonmetals share electrons.</p><p>Name with prefixes: carbon <em>di</em>oxide, <em>di</em>nitrogen <em>pent</em>oxide.</p>'; }
+        else if (a === 'nonmetal' && b === 'poly') { h = '<p><strong>Check the ion carefully.</strong> A nonmetal followed by a polyatomic anion is unusual. If the first part is hydrogen it is an acid (H<sub>2</sub>SO<sub>4</sub>, sulfuric acid). Otherwise recheck the formula.</p>'; }
+        else if (a === 'nonmetal' && b === 'metal') { h = '<p><strong>Check the order.</strong> Formulas list the metal first (NaCl). Rewrite it as metal + nonmetal, and it is ionic.</p>'; }
+        else if (a === 'metal' && b === 'metal') { h = '<p><strong>Not a compound in this scheme.</strong> Two metals form an alloy (a mixture or metallic solid), not an ionic or molecular compound.</p>'; }
+        else if (a === 'nh4') { h = '<p><strong>Ionic compound.</strong> Ammonium (NH<sub>4</sub><sup>+</sup>) acts like a metal cation.</p><p>Name: ammonium + anion name (ammonium chloride, ammonium sulfate).</p>'; }
+        else if (b === 'poly') { h = '<p><strong>Ionic compound.</strong> A metal and a polyatomic ion.</p><p>Name: metal + polyatomic name unchanged (sodium nitrate, calcium phosphate). Use parentheses for a subscript above 1.</p>'; }
+        else { h = '<p><strong>Ionic compound.</strong> A metal gives electrons to a nonmetal.</p><p>Name: metal + nonmetal-<em>ide</em> (magnesium oxide). Use a Roman numeral if the metal has several charges (iron(III) chloride). No prefixes.</p>'; }
+        out('dh-out', h, false);
+      }
+      $('dh-a').addEventListener('change', decide); $('dh-b').addEventListener('change', decide); decide();
+
+      quiz('quiz-class', [
+        { q: 'NaCl', a: 'Ionic', w: 'Metal + nonmetal.' },
+        { q: 'CO<sub>2</sub>', a: 'Molecular', w: 'Two nonmetals.' },
+        { q: 'MgBr<sub>2</sub>', a: 'Ionic', w: 'Metal + nonmetal.' },
+        { q: 'SO<sub>2</sub>', a: 'Molecular', w: 'Two nonmetals.' },
+        { q: 'NH<sub>4</sub>Cl', a: 'Ionic', w: 'Ammonium is a polyatomic cation, so the compound is ionic even with only nonmetals.' },
+        { q: 'K<sub>2</sub>CO<sub>3</sub>', a: 'Ionic', w: 'Metal + polyatomic ion (carbonate).' },
+        { q: 'N<sub>2</sub>O<sub>4</sub>', a: 'Molecular', w: 'Two nonmetals.' },
+        { q: 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose)', a: 'Molecular', w: 'Carbon, hydrogen, and oxygen are all nonmetals.' },
+        { q: 'NaHCO<sub>3</sub>', a: 'Ionic', w: 'Sodium + bicarbonate.' },
+        { q: 'CaO', a: 'Ionic', w: 'Metal + nonmetal.' }
+      ], ['Ionic', 'Molecular']);
+
+      /* ---- Ionic builder ---- */
+      var CAT = [{ h: 'Li', q: 1, n: 'lithium' }, { h: 'Na', q: 1, n: 'sodium' }, { h: 'K', q: 1, n: 'potassium' }, { h: 'Ag', q: 1, n: 'silver' }, { h: 'NH<sub>4</sub>', q: 1, n: 'ammonium', p: 1 }, { h: 'Cu', q: 1, n: 'copper(I)', v: 1 }, { h: 'Mg', q: 2, n: 'magnesium' }, { h: 'Ca', q: 2, n: 'calcium' }, { h: 'Zn', q: 2, n: 'zinc' }, { h: 'Fe', q: 2, n: 'iron(II)', v: 1 }, { h: 'Cu', q: 2, n: 'copper(II)', v: 1 }, { h: 'Fe', q: 3, n: 'iron(III)', v: 1 }, { h: 'Al', q: 3, n: 'aluminum' }];
+      var ANI = [{ h: 'F', q: 1, n: 'fluoride' }, { h: 'Cl', q: 1, n: 'chloride' }, { h: 'Br', q: 1, n: 'bromide' }, { h: 'I', q: 1, n: 'iodide' }, { h: 'OH', q: 1, n: 'hydroxide', p: 1 }, { h: 'C<sub>2</sub>H<sub>3</sub>O<sub>2</sub>', q: 1, n: 'acetate', p: 1 }, { h: 'NO<sub>3</sub>', q: 1, n: 'nitrate', p: 1 }, { h: 'NO<sub>2</sub>', q: 1, n: 'nitrite', p: 1 }, { h: 'HCO<sub>3</sub>', q: 1, n: 'bicarbonate (hydrogen carbonate)', p: 1 }, { h: 'O', q: 2, n: 'oxide' }, { h: 'S', q: 2, n: 'sulfide' }, { h: 'CO<sub>3</sub>', q: 2, n: 'carbonate', p: 1 }, { h: 'SO<sub>4</sub>', q: 2, n: 'sulfate', p: 1 }, { h: 'SO<sub>3</sub>', q: 2, n: 'sulfite', p: 1 }, { h: 'N', q: 3, n: 'nitride' }, { h: 'PO<sub>4</sub>', q: 3, n: 'phosphate', p: 1 }];
+      function plain(x, sign) { return x.h.replace(/<[^>]+>/g, '') + ' ' + (x.q > 1 ? x.q : '') + sign + ' (' + x.n.split(' (')[0] + ')'; }
+      var cs = $('cat-sel'), as = $('ani-sel'), o1 = '', o2 = '';
+      CAT.forEach(function (x, i) { o1 += '<option value="' + i + '">' + plain(x, '+') + '</option>'; });
+      ANI.forEach(function (x, i) { o2 += '<option value="' + i + '">' + plain(x, MINUS) + '</option>'; });
+      cs.innerHTML = o1; as.innerHTML = o2; cs.value = '11'; as.value = '1';
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+      function part(x, n) { var s = x.h; if (n > 1) { if (x.p) { s = '(' + s + ')'; } s += '<sub>' + n + '</sub>'; } return s; }
+      function ionic() {
+        var c = CAT[+cs.value], a = ANI[+as.value], g = gcd(c.q, a.q), nc = a.q / g, na = c.q / g, note = '';
+        if (c.v) { note += '<p>The Roman numeral ' + c.n.replace(/.*\(|\)/g, '') + ' shows the metal&rsquo;s charge, because this metal can form more than one ion.</p>'; }
+        if (c.p || a.p) { note += '<p>Polyatomic ions keep their names. Parentheses are used when a polyatomic ion needs a subscript above 1.</p>'; }
+        out('ion-out', '<p><span class="ion-chip">' + c.h + chg(c.q) + '</span><span class="ion-chip">' + a.h + chg(-a.q) + '</span></p><p class="formula">' + part(c, nc) + part(a, na) + '</p><p><strong>' + c.n + ' ' + a.n + '</strong></p><p>Charge check: ' + nc + ' &times; (+' + c.q + ') + ' + na + ' &times; (' + MINUS + a.q + ') = ' + (nc * c.q - na * a.q) + ', so the compound is neutral.</p>' + note, false);
+      }
+      cs.addEventListener('change', ionic); as.addEventListener('change', ionic); ionic();
+
+      /* ---- Flashcards ---- */
+      var PA = [['ammonium', 'NH<sub>4</sub><sup>+</sup>'], ['hydroxide', 'OH<sup>' + MINUS + '</sup>'], ['acetate', 'C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>' + MINUS + '</sup>'], ['nitrate', 'NO<sub>3</sub><sup>' + MINUS + '</sup>'], ['nitrite', 'NO<sub>2</sub><sup>' + MINUS + '</sup>'], ['bicarbonate', 'HCO<sub>3</sub><sup>' + MINUS + '</sup>'], ['carbonate', 'CO<sub>3</sub><sup>2' + MINUS + '</sup>'], ['sulfate', 'SO<sub>4</sub><sup>2' + MINUS + '</sup>'], ['sulfite', 'SO<sub>3</sub><sup>2' + MINUS + '</sup>'], ['phosphate', 'PO<sub>4</sub><sup>3' + MINUS + '</sup>'], ['cyanide', 'CN<sup>' + MINUS + '</sup>'], ['chlorate', 'ClO<sub>3</sub><sup>' + MINUS + '</sup>']];
+      var fcI = 0, fcShown = false;
+      function fcRender() {
+        var mode = $('fc-mode').value, c = PA[fcI], q = mode === 'nf' ? c[0] : c[1], a = mode === 'nf' ? c[1] : c[0];
+        $('fc-card').innerHTML = q + '<small>' + (fcShown ? '' : 'Think of the answer, then press Reveal') + '</small>' + (fcShown ? '<div style="margin-top:10px;color:#136d73">' + a + '</div>' : '');
+      }
+      $('fc-show').addEventListener('click', function () { fcShown = true; fcRender(); });
+      $('fc-next').addEventListener('click', function () { var n; do { n = Math.floor(Math.random() * PA.length); } while (n === fcI); fcI = n; fcShown = false; fcRender(); });
+      $('fc-mode').addEventListener('change', function () { fcShown = false; fcRender(); });
+      fcRender();
+
+      /* ---- Molecular namer ---- */
+      var ORDER = ['B', 'Si', 'C', 'P', 'N', 'H', 'S', 'I', 'Br', 'Cl', 'O', 'F'];
+      var ENM = { B: 'boron', Si: 'silicon', C: 'carbon', P: 'phosphorus', N: 'nitrogen', H: 'hydrogen', S: 'sulfur', I: 'iodine', Br: 'bromine', Cl: 'chlorine', O: 'oxygen', F: 'fluorine' };
+      var ANM = { B: 'boride', Si: 'silicide', C: 'carbide', P: 'phosphide', N: 'nitride', H: 'hydride', S: 'sulfide', I: 'iodide', Br: 'bromide', Cl: 'chloride', O: 'oxide', F: 'fluoride' };
+      var PRE = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca'];
+      var COMMON = { H2O: 'water', NH3: 'ammonia', CH4: 'methane', H2O2: 'hydrogen peroxide' };
+      var e1 = $('mn-e1'), e2 = $('mn-e2'), c1 = $('mn-c1'), c2 = $('mn-c2'), eo = '', co = '';
+      ORDER.forEach(function (s) { eo += '<option value="' + s + '">' + ENM[s] + ' (' + s + ')</option>'; });
+      for (var ci = 1; ci <= 10; ci++) { co += '<option value="' + ci + '">' + ci + '</option>'; }
+      e1.innerHTML = eo; e2.innerHTML = eo; c1.innerHTML = co; c2.innerHTML = co;
+      e1.value = 'C'; e2.value = 'O'; c1.value = '1'; c2.value = '2';
+      function namer() {
+        var s1 = e1.value, s2 = e2.value, n1 = +c1.value, n2 = +c2.value;
+        if (s1 === s2) { out('mn-out', 'Choose two different elements. A single element with 2 atoms (like O<sub>2</sub>) is not a compound.', true); return; }
+        var swapped = false, t;
+        if (ORDER.indexOf(s1) > ORDER.indexOf(s2)) { t = s1; s1 = s2; s2 = t; t = n1; n1 = n2; n2 = t; swapped = true; }
+        var pre = PRE[n2];
+        if (ANM[s2] === 'oxide' && /[ao]$/.test(pre)) { pre = pre.slice(0, -1); }
+        var name = (n1 > 1 ? PRE[n1] : '') + ENM[s1] + ' ' + pre + ANM[s2];
+        var f = s1 + (n1 > 1 ? n1 : '') + s2 + (n2 > 1 ? n2 : '');
+        var h = '<p class="formula">' + subF(f) + '</p><p><strong>' + name + '</strong></p>';
+        if (COMMON[f]) { h += '<p>Common name: <strong>' + COMMON[f] + '</strong> (used instead of the systematic name).</p>'; }
+        if (swapped) { h += '<p>Reordered: ' + s1 + ' is written first because it is the less electronegative element.</p>'; }
+        h += '<p>Prefix rules used: first element has ' + (n1 > 1 ? PRE[n1] + '-' : 'no prefix (mono is dropped)') + '; second element has ' + PRE[n2] + '-' + (pre !== PRE[n2] ? ' (final letter dropped before &ldquo;oxide&rdquo;)' : '') + '.</p>';
+        out('mn-out', h, false);
+      }
+      [e1, e2, c1, c2].forEach(function (el) { el.addEventListener('change', namer); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mn]'), function (b) {
+        b.addEventListener('click', function () {
+          var p = b.getAttribute('data-mn').split(','), m1 = p[0].match(/([A-Za-z]+)(\d+)/), m2 = p[1].match(/([A-Za-z]+)(\d+)/);
+          e1.value = m1[1]; c1.value = m1[2]; e2.value = m2[1]; c2.value = m2[2]; namer();
+        });
+      });
+      namer();
+
+      /* ---- Diatomic hunt ---- */
+      var DE = [['H', 1, 1, 'Hydrogen gas, H\u2082', 1], ['He', 18, 1, 'Helium is a noble gas, found as single atoms (monatomic).'], ['Li', 1, 2, 'Lithium is a metal, written as single atoms (Li).'], ['Be', 2, 2, 'Beryllium is a metal, written as Be.'], ['B', 13, 2, 'Boron is a metalloid solid, written as B.'], ['C', 14, 2, 'Carbon is written as C in equations (diamond, graphite).'], ['N', 15, 2, 'Nitrogen gas, N\u2082 (78% of air)', 1], ['O', 16, 2, 'Oxygen gas, O\u2082', 1], ['F', 17, 2, 'Fluorine gas, F\u2082', 1], ['Ne', 18, 2, 'Neon is a noble gas (monatomic).'], ['Na', 1, 3, 'Sodium is a metal, written as Na.'], ['Mg', 2, 3, 'Magnesium is a metal, written as Mg.'], ['Al', 13, 3, 'Aluminum is a metal, written as Al.'], ['Si', 14, 3, 'Silicon is a metalloid solid, written as Si.'], ['P', 15, 3, 'Phosphorus is really P\u2084, but equations usually write P. It is not one of the seven.'], ['S', 16, 3, 'Sulfur is really S\u2088, but equations usually write S. It is not one of the seven.'], ['Cl', 17, 3, 'Chlorine gas, Cl\u2082', 1], ['Ar', 18, 3, 'Argon is a noble gas (monatomic).'], ['K', 1, 4, 'Potassium is a metal, written as K.'], ['Ca', 2, 4, 'Calcium is a metal, written as Ca.'], ['Br', 17, 4, 'Bromine, Br\u2082, is a red-brown liquid at room temperature', 1], ['Kr', 18, 4, 'Krypton is a noble gas (monatomic).'], ['I', 17, 5, 'Iodine, I\u2082, is a purple-black solid', 1], ['Xe', 18, 5, 'Xenon is a noble gas (monatomic).']];
+      var found = {};
+      function drawD() {
+        var h = '';
+        DE.forEach(function (e) { h += '<button type="button" class="dcell' + (found[e[0]] === 1 ? ' yes' : (found[e[0]] === 2 ? ' no' : '')) + '" data-s="' + e[0] + '" style="grid-column:' + e[1] + ';grid-row:' + e[2] + '" aria-label="' + e[0] + '">' + e[0] + (found[e[0]] === 1 ? '<small>' + e[0] + '\u2082</small>' : '') + '</button>'; });
+        h += '<div class="dgap" style="grid-column:3 / span 10;grid-row:4">Transition metals</div><div class="dgap" style="grid-column:3 / span 10;grid-row:5">Transition metals</div><div class="dgap" style="grid-column:13 / span 4;grid-row:5">Sn, Sb, Te</div>';
+        $('dgrid').innerHTML = h;
+        var n = 0; Object.keys(found).forEach(function (k) { if (found[k] === 1) { n++; } });
+        $('dh-count').textContent = 'Found ' + n + ' of 7';
+        $('dh-bar').style.width = (n / 7 * 100) + '%';
+        if (n === 7) { out('dg-out', '<p><strong>All seven found!</strong> H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>. Notice the &ldquo;7&rdquo; shape on the table.</p>', false); }
+      }
+      $('dgrid').addEventListener('click', function (e) {
+        var b = e.target.closest('.dcell');
+        if (!b) { return; }
+        var el = DE.filter(function (x) { return x[0] === b.getAttribute('data-s'); })[0];
+        found[el[0]] = el[4] ? 1 : 2;
+        drawD();
+        if (!el[4]) { out('dg-out', '<p><strong>' + el[0] + ': not diatomic.</strong> ' + el[3] + '</p>', true); }
+        else { var n = Object.keys(found).filter(function (k) { return found[k] === 1; }).length; if (n < 7) { out('dg-out', '<p><strong>' + el[0] + ': yes!</strong> ' + el[3] + '.</p>', false); } }
+      });
+      $('dh-reset').addEventListener('click', function () { found = {}; drawD(); out('dg-out', 'Click an element to test it.', false); });
+      drawD();
+
+      quiz('quiz-diat', [
+        { q: 'Which of these is a diatomic element?', o: ['Helium', 'Nitrogen', 'Neon', 'Sodium'], a: 'Nitrogen', w: 'N<sub>2</sub> is one of the seven.' },
+        { q: 'Which diatomic element is a liquid at room temperature?', o: ['Cl2', 'Br2', 'I2', 'F2'], a: 'Br2', w: 'Bromine is a red-brown liquid. Cl<sub>2</sub> and F<sub>2</sub> are gases and I<sub>2</sub> is a solid.' },
+        { q: 'How many diatomic elements are there?', o: ['5', '6', '7', '8'], a: '7', w: 'H, N, O, F, Cl, Br, I.' },
+        { q: 'In a balanced equation, oxygen gas is written as&hellip;', o: ['O', 'O2', 'O3', '2O'], a: 'O2', w: 'Oxygen is diatomic.' },
+        { q: 'Which is NOT diatomic in an equation?', o: ['H2', 'Cl2', 'Ne', 'I2'], a: 'Ne', w: 'Neon, like all noble gases, exists as single atoms.' }
+      ], []);
+
+      /* ---- Type-it practice ---- */
+      var TI = [
+        { f: 'NaCl', n: ['sodium chloride'], h: 'Metal + nonmetal = ionic. Name the metal, then the nonmetal with -ide.' },
+        { f: 'MgO', n: ['magnesium oxide'], h: 'Mg is 2+ and O is 2\u2212. Oxygen becomes oxide.' },
+        { f: 'CaF2', n: ['calcium fluoride'], h: 'Two F\u207b balance one Ca\u00b2\u207a.' },
+        { f: 'K2S', n: ['potassium sulfide'], h: 'Two K\u207a balance one S\u00b2\u207b.' },
+        { f: 'Al2O3', n: ['aluminum oxide', 'aluminium oxide'], h: '2 Al\u00b3\u207a (+6) balance 3 O\u00b2\u207b (\u22126).' },
+        { f: 'FeCl3', n: ['iron(III) chloride'], h: 'Iron has several charges, so use a Roman numeral. Three Cl\u207b means Fe\u00b3\u207a.' },
+        { f: 'FeO', n: ['iron(II) oxide'], h: 'One O\u00b2\u207b means Fe\u00b2\u207a.' },
+        { f: 'CuSO4', n: ['copper(II) sulfate'], h: 'Sulfate is 2\u2212, so copper is 2+.' },
+        { f: 'Mg(NO3)2', n: ['magnesium nitrate'], h: 'Nitrate is NO\u2083\u207b. Polyatomic names do not change.' },
+        { f: '(NH4)2SO4', n: ['ammonium sulfate'], h: 'Ammonium NH\u2084\u207a and sulfate SO\u2084\u00b2\u207b.' },
+        { f: 'Ca3(PO4)2', n: ['calcium phosphate'], h: 'Phosphate is PO\u2084\u00b3\u207b.' },
+        { f: 'NaHCO3', n: ['sodium bicarbonate', 'sodium hydrogen carbonate'], h: 'HCO\u2083\u207b is bicarbonate (hydrogen carbonate).' },
+        { f: 'CO', n: ['carbon monoxide'], h: 'Two nonmetals, so use prefixes. Mono- appears only on the second element.' },
+        { f: 'CO2', n: ['carbon dioxide'], h: 'No prefix on the first element if there is only one atom.' },
+        { f: 'N2O5', n: ['dinitrogen pentoxide'], h: 'di- for 2 N, penta- for 5 O, and drop the a before oxide.' },
+        { f: 'SF6', n: ['sulfur hexafluoride'], h: 'hexa- for 6 fluorine atoms.' },
+        { f: 'P2O5', n: ['diphosphorus pentoxide'], h: 'di- on the first element because there are 2 P.' },
+        { f: 'CCl4', n: ['carbon tetrachloride'], h: 'tetra- for 4 chlorine atoms.' },
+        { f: 'NH3', n: ['ammonia', 'nitrogen trihydride'], h: 'This compound is almost always called by its common name.' }
+      ];
+      var cur = null, hits = 0, tries = 0, solved = false;
+      function nn(s) { return s.toLowerCase().replace(/[\s\-]/g, ''); }
+      function ff(s) { return s.replace(/[\u2080-\u2089]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x2080 + 48); }).replace(/\s/g, ''); }
+      function nextTI() {
+        var n; do { n = TI[Math.floor(Math.random() * TI.length)]; } while (n === cur);
+        cur = n; solved = false; $('ti-in').value = '';
+        var m = $('ti-mode').value;
+        $('ti-prompt').innerHTML = m === 'fn' ? subF(cur.f) + '<small>Write the name</small>' : cur.n[0] + '<small>Write the formula (type digits normally, such as Ca3(PO4)2)</small>';
+        out('ti-out', 'Type an answer and press Check.', false);
+        $('ti-in').focus();
+      }
+      function checkTI() {
+        var v = $('ti-in').value.trim(), m = $('ti-mode').value;
+        if (!v) { out('ti-out', 'Type an answer first.', true); return; }
+        var ok = m === 'fn' ? cur.n.some(function (x) { return nn(x) === nn(v); }) : ff(v) === cur.f;
+        if (ok) {
+          if (!solved) { hits++; tries++; solved = true; $('ti-score').textContent = 'Correct: ' + hits + ' of ' + tries; }
+          out('ti-out', '<p><strong>\u2713 Correct!</strong> ' + subF(cur.f) + ' = ' + cur.n[0] + '.</p><p>' + cur.h + '</p>', false);
+        } else {
+          if (!solved) { tries++; solved = true; $('ti-score').textContent = 'Correct: ' + hits + ' of ' + tries; }
+          out('ti-out', '<p><strong>\u2717 Not quite.</strong> ' + (m === 'nf' && ff(v).toLowerCase() === cur.f.toLowerCase() ? 'Check capital letters.' : 'Try again, or press Hint.') + '</p>', true);
+        }
+      }
+      $('ti-check').addEventListener('click', checkTI);
+      $('ti-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { checkTI(); } });
+      $('ti-hint').addEventListener('click', function () { out('ti-out', '<p><strong>Hint:</strong> ' + cur.h + '</p>', false); });
+      $('ti-next').addEventListener('click', nextTI);
+      $('ti-mode').addEventListener('change', nextTI);
+      nextTI();
+
+      quiz('quiz-fn', [
+        { q: 'MgO', o: ['magnesium oxide', 'magnesium monoxide', 'manganese oxide', 'magnesium oxygen'], a: 'magnesium oxide', w: 'Ionic: no prefixes.' },
+        { q: 'FeCl<sub>3</sub>', o: ['iron chloride', 'iron(II) chloride', 'iron(III) chloride', 'iron trichloride'], a: 'iron(III) chloride', w: 'Three Cl<sup>' + MINUS + '</sup> means Fe<sup>3+</sup>.' },
+        { q: 'N<sub>2</sub>O<sub>5</sub>', o: ['nitrogen oxide', 'dinitrogen pentoxide', 'nitrogen pentaoxide', 'nitrate'], a: 'dinitrogen pentoxide', w: 'Prefixes for molecular compounds.' },
+        { q: 'NH<sub>4</sub>NO<sub>3</sub>', o: ['ammonium nitrate', 'ammonia nitrate', 'nitrogen trioxide', 'ammonium nitrite'], a: 'ammonium nitrate', w: 'NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>' + MINUS + '</sup>.' },
+        { q: 'Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>', o: ['calcium phosphide', 'calcium phosphate', 'tricalcium diphosphate', 'calcium(II) phosphate'], a: 'calcium phosphate', w: 'Calcium always forms Ca<sup>2+</sup>, so no Roman numeral is needed.' },
+        { q: 'PCl<sub>3</sub>', o: ['phosphorus chloride', 'phosphorus trichloride', 'phosphate chloride', 'triphosphorus chloride'], a: 'phosphorus trichloride', w: 'The first element needs no mono-.' }
+      ], []);
+
+      quiz('quiz-nf', [
+        { q: 'potassium sulfide', o: ['KS', 'K2S', 'KS2', 'K2SO4'], a: 'K2S', w: 'Two K<sup>+</sup> balance one S<sup>2' + MINUS + '</sup>.' },
+        { q: 'magnesium nitrate', o: ['MgNO3', 'Mg(NO3)2', 'Mg2NO3', 'Mg3N2'], a: 'Mg(NO3)2', w: 'Two NO<sub>3</sub><sup>' + MINUS + '</sup> balance one Mg<sup>2+</sup>; use parentheses.' },
+        { q: 'iron(II) oxide', o: ['FeO', 'Fe2O', 'Fe2O3', 'FeO2'], a: 'FeO', w: 'Fe<sup>2+</sup> and O<sup>2' + MINUS + '</sup> balance 1:1.' },
+        { q: 'carbon tetrachloride', o: ['CCl', 'CCl2', 'C4Cl', 'CCl4'], a: 'CCl4', w: 'tetra- means 4 chlorine atoms.' },
+        { q: 'sulfur trioxide', o: ['SO', 'SO2', 'SO3', 'S3O'], a: 'SO3', w: 'tri- means 3 oxygen atoms.' },
+        { q: 'ammonium sulfate', o: ['NH4SO4', '(NH4)2SO4', 'NH4(SO4)2', 'N2H8SO4'], a: '(NH4)2SO4', w: 'Two NH<sub>4</sub><sup>+</sup> balance one SO<sub>4</sub><sup>2' + MINUS + '</sup>.' }
+      ], []);
+
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
