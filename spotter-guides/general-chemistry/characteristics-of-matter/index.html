@@ -1,1 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for physical and chemical changes, classifying matter, states of matter, changes of state, and intermolecular forces.">
+  <title>Characteristics of Matter Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; } .c-red { --card-accent: #9a3d4f; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { width: 18%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    /* Interactive */
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field { display: flex; flex-direction: column; gap: 5px; max-width: 420px; margin-bottom: 12px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .output ol { margin-bottom: 10px; }
+    .sim-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .sim-wrap canvas, .sim-wrap svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fbfdfe; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 0; font-size: 0.82rem; }
+    .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 50%; }
+    .bp-row { display: grid; grid-template-columns: 130px 1fr 60px; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 0.85rem; }
+    .bp-track { height: 16px; border-radius: 5px; background: #e6eef3; overflow: hidden; }
+    .bp-bar { height: 100%; background: #9bc4c8; }
+    .bp-row.sel .bp-bar { background: #136d73; } .bp-row.sel { font-weight: 700; color: var(--navy); }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+
+    @media (max-width: 760px) { .sim-wrap { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } .bp-row { grid-template-columns: 100px 1fr 50px; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Classify • Observe • Explain</p>
+      <h1>Characteristics of Matter Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Physical &amp; Chemical Changes</span>
+        <span>Mixtures &amp; Pure Substances</span>
+        <span>States of Matter</span>
+        <span>Changes of State</span>
+        <span>Intermolecular Forces</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you decide what kind of change or material you are looking at,
+      follow matter through changes of state, and explain behavior using the
+      forces between particles?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        Ask one question first: <strong>did the substance change, or only its form?</strong>
+        Then ask what the particles are doing and what holds them together. This page is
+        <strong>interactive</strong>: answer the quick-check items, move the heat slider, and pick molecules in the force
+        detective. Nothing is saved.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Compare Physical and Chemical Changes?</h2>
+      <span class="criterion">Skill • Compare physical and chemical changes</span>
+      <p class="section-intro">A <strong>physical change</strong> alters appearance or state but not the identity of the substance. A <strong>chemical change</strong> makes new substances with a new composition.</p>
+
+      <div class="image-grid">
+        <article class="card c-teal">
+          <p class="card-label">Physical Change</p>
+          <div class="example-slot">H<sub>2</sub>O(s) &rarr; H<sub>2</sub>O(l)<small>same molecules, new arrangement</small></div>
+          <h3 class="term">Same Substance</h3>
+          <p class="note"><span class="clue-label">Examples</span>Melting, freezing, boiling, dissolving sugar, cutting, crushing. Usually reversible.</p>
+        </article>
+        <article class="card c-gold">
+          <p class="card-label">Chemical Change</p>
+          <div class="example-slot">2 Fe + 3 O<sub>2</sub> &rarr; 2 Fe<sub>2</sub>O<sub>3</sub><small>new substance forms</small></div>
+          <h3 class="term">New Substance</h3>
+          <p class="note"><span class="clue-label">Examples</span>Rusting, burning, digesting food, baking, souring milk. Atoms are rearranged into new compounds.</p>
+        </article>
+        <article class="card c-purple">
+          <p class="card-label">Evidence</p>
+          <div class="example-slot">Look for clues<small>none is proof alone</small></div>
+          <h3 class="term">Signs of a Chemical Change</h3>
+          <p class="note"><span class="clue-label">Look for</span>Gas bubbles (not from boiling), color change, precipitate, light or heat given off, new odor.</p>
+        </article>
+        <article class="card c-blue">
+          <p class="card-label">Properties</p>
+          <div class="example-slot">Observe vs. react<small>property &ne; change</small></div>
+          <h3 class="term">Physical vs. Chemical Property</h3>
+          <p class="note"><span class="clue-label">Physical</span>Observed without changing identity: density, melting point, color, solubility.</p>
+          <p class="note"><span class="clue-label">Chemical</span>Only seen when the substance reacts: flammability, reactivity with acid.</p>
+        </article>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h">
+        <h3 id="q1h">Quick Check 1: Physical or Chemical?</h3>
+        <p class="tool-desc">Click an answer. Try again until you get it.</p>
+        <div id="quiz-pc"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Classify Mixtures and Pure Substances?</h2>
+      <span class="criterion">Skill • Classify mixtures and pure substances</span>
+      <p class="section-intro">Ask: is the composition fixed? Can it be separated by <em>physical</em> means? Can it be broken down by chemical means?</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="s2" tabindex="0">
+        <table aria-label="Classification of matter">
+          <thead><tr><th scope="col">Category</th><th scope="col">Definition</th><th scope="col">Separated by</th><th scope="col">Examples</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Element</th><td>Pure substance of one kind of atom</td><td>Cannot be broken down chemically</td><td>Gold (Au), oxygen (O<sub>2</sub>), carbon</td></tr>
+            <tr><th scope="row">Compound</th><td>Pure substance with atoms bonded in a fixed ratio</td><td>Chemical reaction only</td><td>Water, NaCl, glucose</td></tr>
+            <tr><th scope="row">Homogeneous mixture (solution)</th><td>Uniform throughout; the parts are not visible</td><td>Physical methods</td><td>Salt water, air, brass, saline</td></tr>
+            <tr><th scope="row">Heterogeneous mixture</th><td>Visibly different parts or phases</td><td>Physical methods</td><td>Oil and vinegar, granite, blood</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h">
+        <h3 id="q2h">Quick Check 2: Matter Sorter</h3>
+        <p class="tool-desc">Classify each sample.</p>
+        <div id="quiz-matter"></div>
+      </div>
+      <div class="tool" aria-labelledby="q3h">
+        <h3 id="q3h">Quick Check 3: Pick the Separation Method</h3>
+        <p class="tool-desc">Mixtures are separated by differences in physical properties.</p>
+        <div id="quiz-sep"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c2"><h2 id="c2">Sorting Clues</h2>
+          <ul>
+            <li>Can you see different parts? &rarr; heterogeneous.</li>
+            <li>Uniform but variable composition? &rarr; solution (homogeneous mixture).</li>
+            <li>Fixed formula? &rarr; pure substance. One kind of atom is an element; two or more is a compound.</li>
+            <li>Boils or melts over a range, not at one sharp point? &rarr; likely a mixture.</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h2b"><h2 id="h2b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Blood is a heterogeneous mixture. Centrifuging it separates cells from plasma.</li>
+            <li>Plasma and 0.9% saline are homogeneous solutions.</li>
+            <li>Pure drugs are compounds, but tablets and syrups are mixtures.</li>
+            <li>Chromatography is used in drug and toxicology testing.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Identify States and Changes in State?</h2>
+      <span class="criterion">Skill • Identify changes in state</span>
+      <p class="section-intro">State depends on a balance between particle motion (energy) and the attractions between particles.</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="s3" tabindex="0">
+        <table aria-label="States of matter">
+          <thead><tr><th scope="col">State</th><th scope="col">Shape and Volume</th><th scope="col">Particle Arrangement</th><th scope="col">Motion</th><th scope="col">Compressible?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Solid</th><td>Definite shape, definite volume</td><td>Fixed, tightly packed</td><td>Vibrate in place</td><td>No</td></tr>
+            <tr><th scope="row">Liquid</th><td>Takes container shape, definite volume</td><td>Close, but able to slide</td><td>Move past each other</td><td>Barely</td></tr>
+            <tr><th scope="row">Gas</th><td>Fills container, no definite volume</td><td>Far apart, random</td><td>Fast, free flight</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Changes of state" tabindex="0" style="margin-top:18px">
+        <table aria-label="Changes of state">
+          <thead><tr><th scope="col">Change</th><th scope="col">From &rarr; To</th><th scope="col">Heat</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Melting</th><td>Solid &rarr; liquid</td><td>Absorbed (endothermic)</td><td>Ice cube melts</td></tr>
+            <tr><th scope="row">Freezing</th><td>Liquid &rarr; solid</td><td>Released (exothermic)</td><td>Water becomes ice</td></tr>
+            <tr><th scope="row">Vaporization</th><td>Liquid &rarr; gas</td><td>Absorbed</td><td>Boiling, evaporating sweat</td></tr>
+            <tr><th scope="row">Condensation</th><td>Gas &rarr; liquid</td><td>Released</td><td>Dew, fogged mirror</td></tr>
+            <tr><th scope="row">Sublimation</th><td>Solid &rarr; gas</td><td>Absorbed</td><td>Dry ice (solid CO<sub>2</sub>)</td></tr>
+            <tr><th scope="row">Deposition</th><td>Gas &rarr; solid</td><td>Released</td><td>Frost on a cold window</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="simh">
+        <h3 id="simh">Interactive: Heating Curve Explorer</h3>
+        <p class="tool-desc">Drag the slider to add heat to ice. Watch the particles and the curve. Temperature stays flat during a change of state.</p>
+        <div class="field" style="max-width:none">
+          <label for="heat">Heat added</label>
+          <input type="range" id="heat" min="0" max="100" value="0" step="1">
+        </div>
+        <div class="sim-wrap">
+          <div>
+            <canvas id="sim" width="360" height="220" role="img" aria-label="Particle simulation showing solid, liquid, and gas particles"></canvas>
+            <div class="legend"><span><i style="background:#315f96"></i>Solid</span><span><i style="background:#136d73"></i>Liquid</span><span><i style="background:#956016"></i>Gas</span></div>
+          </div>
+          <div>
+            <svg id="curve" viewBox="0 0 360 190" role="img" aria-label="Heating curve of water"></svg>
+            <div class="output" id="sim-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" aria-labelledby="q4h">
+        <h3 id="q4h">Quick Check 4: Name the Change of State</h3>
+        <div id="quiz-state"></div>
+      </div>
+      <div class="tool" aria-labelledby="q5h">
+        <h3 id="q5h">Quick Check 5: Heat Absorbed or Released?</h3>
+        <div id="quiz-heat"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="guide-section" aria-labelledby="s4">
+      <h2 class="section-title" id="s4"><span class="section-number" aria-hidden="true">04</span>Can I Describe Intermolecular Forces?</h2>
+      <span class="criterion">Skill • Describe intermolecular forces</span>
+      <p class="section-intro">Intermolecular forces (IMFs) act <em>between</em> molecules and control melting point, boiling point, and solubility. They are much weaker than the covalent bonds <em>inside</em> molecules.</p>
+
+      <div class="image-grid">
+        <article class="card c-blue">
+          <p class="card-label">Weakest • All Molecules</p>
+          <div class="example-slot">Dispersion<small>temporary dipoles</small></div>
+          <h3 class="term">London Dispersion Forces</h3>
+          <p class="note"><span class="clue-label">Look for</span>Present in every molecule. Stronger with more electrons and larger surface area (butane &gt; methane).</p>
+        </article>
+        <article class="card c-gold">
+          <p class="card-label">Polar Molecules</p>
+          <div class="example-slot">&delta;+ &hellip; &delta;&minus;<small>permanent dipoles</small></div>
+          <h3 class="term">Dipole&ndash;Dipole</h3>
+          <p class="note"><span class="clue-label">Look for</span>Molecules with uneven charge from polar bonds and a non-symmetrical shape (HCl, CH<sub>3</sub>OCH<sub>3</sub>).</p>
+        </article>
+        <article class="card c-red">
+          <p class="card-label">Strong Dipole&ndash;Dipole</p>
+          <div class="example-slot">O&ndash;H &hellip; :O<small>H on N, O, or F</small></div>
+          <h3 class="term">Hydrogen Bonding</h3>
+          <p class="note"><span class="clue-label">Look for</span>H bonded to N, O, or F, attracted to a lone pair on a nearby N, O, or F (water, alcohols, NH<sub>3</sub>, DNA base pairs).</p>
+        </article>
+        <article class="card c-teal">
+          <p class="card-label">Ions + Polar Molecules</p>
+          <div class="example-slot">Na<sup>+</sup> &hellip; H<sub>2</sub>O<small>in solutions</small></div>
+          <h3 class="term">Ion&ndash;Dipole</h3>
+          <p class="note"><span class="clue-label">Look for</span>Ions dissolved in a polar solvent. Water surrounds each ion, which is how salts dissolve.</p>
+        </article>
+      </div>
+
+      <div class="tool" aria-labelledby="pickh">
+        <h3 id="pickh">Interactive: Force Detective</h3>
+        <p class="tool-desc">Pick a molecule to walk through the decision steps. The chart compares boiling points; higher bars mean stronger IMFs.</p>
+        <div class="field"><label for="imf-pick">Molecule</label><select id="imf-pick"></select></div>
+        <div class="output" id="imf-out" aria-live="polite"></div>
+        <div id="bp-chart" style="margin-top:18px" role="img" aria-label="Boiling point comparison chart"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="q6h">
+        <h3 id="q6h">Quick Check 6: Strongest Force in the Liquid</h3>
+        <div id="quiz-imf"></div>
+      </div>
+      <div class="tool" aria-labelledby="q7h">
+        <h3 id="q7h">Quick Check 7: Predict the Property</h3>
+        <div id="quiz-pred"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c4"><h2 id="c4">Decision Steps</h2>
+          <ol>
+            <li>Are there ions in water? &rarr; ion&ndash;dipole.</li>
+            <li>Is the molecule polar? If no &rarr; dispersion only.</li>
+            <li>Polar and has H on N, O, or F? &rarr; hydrogen bonding.</li>
+            <li>Polar with no such H? &rarr; dipole&ndash;dipole.</li>
+            <li>Dispersion is always present. Compare size to break ties.</li>
+          </ol></section>
+        <section class="box health-box" aria-labelledby="h4b"><h2 id="h4b">Biochemistry Connections</h2>
+          <ul>
+            <li><strong>Like dissolves like:</strong> polar and ionic substances dissolve in water. Nonpolar lipids do not.</li>
+            <li>Hydrogen bonds hold DNA base pairs and protein helices and sheets.</li>
+            <li>Dispersion forces pack lipid tails together in membranes.</li>
+            <li>Water&rsquo;s hydrogen bonding explains its high boiling point and its role as the body&rsquo;s solvent.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Thinking dissolving or boiling is a chemical change. The substance is the same.</li>
+        <li>Calling something chemical only because it changed color. Check for a new substance.</li>
+        <li>Calling every mixture heterogeneous. Salt water is homogeneous.</li>
+        <li>Saying boiling breaks covalent bonds. It overcomes intermolecular forces.</li>
+        <li>Calling any molecule with hydrogen a hydrogen-bonding molecule (HCl does not qualify).</li>
+        <li>Saying temperature rises during melting. It stays constant until the change finishes.</li>
+        <li>Forgetting that dispersion forces exist in every molecule.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can classify a change as physical or chemical and give evidence.</span></label>
+      <label class="item"><input type="checkbox"><span>I can classify matter as an element, compound, or homogeneous or heterogeneous mixture.</span></label>
+      <label class="item"><input type="checkbox"><span>I can choose a method to separate a mixture.</span></label>
+      <label class="item"><input type="checkbox"><span>I can compare solids, liquids, and gases at the particle level.</span></label>
+      <label class="item"><input type="checkbox"><span>I can name all six changes of state and say whether heat is absorbed or released.</span></label>
+      <label class="item"><input type="checkbox"><span>I can read a heating curve and explain the plateaus.</span></label>
+      <label class="item"><input type="checkbox"><span>I can identify the intermolecular forces in a molecule and predict relative boiling points and solubility.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Characteristics of Matter Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---- Quiz engine ---- */
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else {
+            t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.';
+          }
+        });
+        render();
+      }
+
+      quiz('quiz-pc', [
+        { q: 'An ice cube melts.', a: 'Physical', w: 'Still H<sub>2</sub>O. Only the state changed.' },
+        { q: 'An iron nail rusts.', a: 'Chemical', w: 'Iron reacts with oxygen to form iron oxide, a new substance.' },
+        { q: 'Sugar dissolves in water.', a: 'Physical', w: 'Sugar molecules are still intact and can be recovered by evaporation.' },
+        { q: 'Wood burns.', a: 'Chemical', w: 'Burning makes new substances (CO<sub>2</sub>, water, ash) and releases heat and light.' },
+        { q: 'The density of lead is 11.3 g/cm<sup>3</sup>.', a: 'Physical', w: 'Density is measured without changing the substance (a physical property).' },
+        { q: 'Apple slices turn brown in air.', a: 'Chemical', w: 'Enzymes and oxygen form new colored compounds.' },
+        { q: 'Water boils.', a: 'Physical', w: 'Liquid water becomes water vapor. The molecules are unchanged.' },
+        { q: 'Ethanol is flammable.', a: 'Chemical', w: 'Flammability describes how a substance reacts, so it is a chemical property.' },
+        { q: 'Milk turns sour.', a: 'Chemical', w: 'Bacteria convert lactose to lactic acid, a new substance.' },
+        { q: 'A tablet is crushed to powder.', a: 'Physical', w: 'Only the size changes. The drug is the same.' }
+      ], ['Physical', 'Chemical']);
+
+      quiz('quiz-matter', [
+        { q: 'Gold (Au)', a: 'Element', w: 'One kind of atom.' },
+        { q: 'Table salt (NaCl)', a: 'Compound', w: 'Sodium and chlorine in a fixed 1:1 ratio.' },
+        { q: 'Salt dissolved in water', a: 'Homogeneous mixture', w: 'Uniform throughout, with variable composition (a solution).' },
+        { q: 'Oil and vinegar salad dressing', a: 'Heterogeneous mixture', w: 'Two visible layers.' },
+        { q: 'Distilled water', a: 'Compound', w: 'H<sub>2</sub>O has a fixed composition.' },
+        { q: 'Filtered air', a: 'Homogeneous mixture', w: 'A uniform mixture of N<sub>2</sub>, O<sub>2</sub>, Ar, and other gases.' },
+        { q: 'Granite', a: 'Heterogeneous mixture', w: 'Visible crystals of different minerals.' },
+        { q: 'Oxygen gas (O<sub>2</sub>)', a: 'Element', w: 'Made of one kind of atom, even though it is a molecule.' },
+        { q: 'Whole blood', a: 'Heterogeneous mixture', w: 'Cells are suspended in plasma.' },
+        { q: 'Brass (copper + zinc alloy)', a: 'Homogeneous mixture', w: 'A solid solution with variable composition.' }
+      ], ['Element', 'Compound', 'Homogeneous mixture', 'Heterogeneous mixture']);
+
+      quiz('quiz-sep', [
+        { q: 'Separate sand from water.', a: 'Filtration', w: 'Sand particles are caught by the filter.' },
+        { q: 'Collect pure water from salt water.', a: 'Distillation', w: 'Water boils off and condenses, leaving the salt behind.' },
+        { q: 'Separate the pigments in black ink.', a: 'Chromatography', w: 'Pigments travel at different speeds on the paper.' },
+        { q: 'Separate blood cells from plasma.', a: 'Centrifugation', w: 'Spinning forces the denser cells to the bottom.' },
+        { q: 'Remove iron filings from sand.', a: 'Magnet', w: 'Iron is magnetic and sand is not.' }
+      ], ['Filtration', 'Distillation', 'Chromatography', 'Centrifugation', 'Magnet']);
+
+      quiz('quiz-state', [
+        { q: 'An ice cube becomes liquid water.', a: 'Melting', w: 'Solid to liquid.' },
+        { q: 'Liquid water becomes ice.', a: 'Freezing', w: 'Liquid to solid.' },
+        { q: 'A puddle dries up on a warm day.', a: 'Vaporization', w: 'Liquid to gas (evaporation).' },
+        { q: 'Dew forms on grass overnight.', a: 'Condensation', w: 'Gas to liquid.' },
+        { q: 'Dry ice shrinks into CO<sub>2</sub> gas without becoming liquid.', a: 'Sublimation', w: 'Solid directly to gas.' },
+        { q: 'Frost forms on a window straight from water vapor.', a: 'Deposition', w: 'Gas directly to solid.' }
+      ], ['Melting', 'Freezing', 'Vaporization', 'Condensation', 'Sublimation', 'Deposition']);
+
+      quiz('quiz-heat', [
+        { q: 'Melting', a: 'Absorbed', w: 'Energy is needed to loosen particles from fixed positions.' },
+        { q: 'Condensation', a: 'Released', w: 'Gas particles lose energy as attractions form. This is why steam burns badly.' },
+        { q: 'Sublimation', a: 'Absorbed', w: 'Solid to gas needs the most energy input.' },
+        { q: 'Deposition', a: 'Released', w: 'Gas to solid gives off energy.' },
+        { q: 'Evaporating sweat cools your skin because vaporization is&hellip;', a: 'Absorbed', w: 'Heat leaves the skin to evaporate the sweat.' }
+      ], ['Absorbed', 'Released']);
+
+      quiz('quiz-imf', [
+        { q: 'CH<sub>4</sub> (methane)', a: 'Dispersion only', w: 'Nonpolar, so only dispersion forces act.' },
+        { q: 'HCl', a: 'Dipole-dipole', w: 'Polar, but H is bonded to Cl, not N, O, or F.' },
+        { q: 'H<sub>2</sub>O', a: 'Hydrogen bonding', w: 'O&ndash;H bonds with lone pairs on neighboring oxygens.' },
+        { q: 'CH<sub>3</sub>OH (methanol)', a: 'Hydrogen bonding', w: 'It has an O&ndash;H group.' },
+        { q: 'CH<sub>3</sub>OCH<sub>3</sub> (dimethyl ether)', a: 'Dipole-dipole', w: 'Polar, but no H on the oxygen, so it cannot donate hydrogen bonds to itself.' },
+        { q: 'Br<sub>2</sub>', a: 'Dispersion only', w: 'Nonpolar diatomic molecule.' },
+        { q: 'NH<sub>3</sub>', a: 'Hydrogen bonding', w: 'N&ndash;H bonds and a lone pair on nitrogen.' },
+        { q: 'NaCl dissolved in water', a: 'Ion-dipole', w: 'Ions are attracted to the partial charges on water.' }
+      ], ['Dispersion only', 'Dipole-dipole', 'Hydrogen bonding', 'Ion-dipole']);
+
+      quiz('quiz-pred', [
+        { q: 'Which has the higher boiling point?', o: ['Ethane (C<sub>2</sub>H<sub>6</sub>)', 'Ethanol (C<sub>2</sub>H<sub>5</sub>OH)'].map(function (s) { return s; }), a: 'Ethanol (C<sub>2</sub>H<sub>5</sub>OH)', w: 'Ethanol hydrogen bonds. Ethane has dispersion only.' },
+        { q: 'Which has the higher boiling point?', o: ['Methane (CH<sub>4</sub>)', 'Butane (C<sub>4</sub>H<sub>10</sub>)'], a: 'Butane (C<sub>4</sub>H<sub>10</sub>)', w: 'More electrons and surface area give stronger dispersion forces.' },
+        { q: 'Which has the higher boiling point?', o: ['H<sub>2</sub>O', 'H<sub>2</sub>S'], a: 'H<sub>2</sub>O', w: 'Water hydrogen bonds. H<sub>2</sub>S does not.' },
+        { q: 'Which dissolves better in water?', o: ['Glucose', 'Vegetable oil'], a: 'Glucose', w: 'Glucose has many &ndash;OH groups that hydrogen bond to water. Oil is nonpolar.' }
+      ], []);
+
+      /* ---- Heating curve + particle simulation ---- */
+      var PTS = [[0, -20], [10, 0], [25, 0], [50, 100], [80, 100], [100, 130]];
+      function tempAt(x) {
+        for (var i = 1; i < PTS.length; i++) {
+          if (x <= PTS[i][0]) { var a = PTS[i - 1], b = PTS[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }
+        }
+        return 130;
+      }
+      var cx = function (x) { return 40 + x * 3; }, cy = function (t) { return 170 - (t + 20); };
+      var path = 'M' + PTS.map(function (p) { return cx(p[0]) + ',' + cy(p[1]); }).join(' L');
+      $('curve').innerHTML = '<line x1="40" y1="170" x2="345" y2="170" stroke="#8ea5b4"/><line x1="40" y1="15" x2="40" y2="170" stroke="#8ea5b4"/>' +
+        '<text x="190" y="186" font-size="10" text-anchor="middle" fill="#526575">Heat added &rarr;</text>' +
+        '<text x="8" y="95" font-size="10" fill="#526575" transform="rotate(-90 8 95)" text-anchor="middle">Temperature</text>' +
+        '<text x="44" y="' + (cy(0) - 3) + '" font-size="9" fill="#526575">0 \u00b0C</text><text x="44" y="' + (cy(100) - 3) + '" font-size="9" fill="#526575">100 \u00b0C</text>' +
+        '<path d="' + path + '" fill="none" stroke="#136d73" stroke-width="3"/><circle id="dot" r="7" fill="#9a3d4f" stroke="#fff" stroke-width="2"/>';
+
+      var REG = [
+        [10, 'Solid warming', 'Particles vibrate faster in place. Added heat raises kinetic energy, so temperature rises.'],
+        [25, 'Melting (solid + liquid)', 'Temperature holds at 0 \u00b0C. Heat is used to overcome attractions (potential energy), not to speed particles.'],
+        [50, 'Liquid warming', 'Particles slide past each other faster. Temperature rises.'],
+        [80, 'Boiling (liquid + gas)', 'Temperature holds at 100 \u00b0C. Heat separates particles into a gas.'],
+        [101, 'Gas warming', 'Gas particles move faster and temperature rises again.']
+      ];
+
+      var cv = $('sim'), ctx = cv.getContext('2d'), W = 360, H = 220, N = 40, P = [], COL = ['#315f96', '#136d73', '#956016'];
+      var i, c, r;
+      for (i = 0; i < N; i++) { c = i % 8; r = Math.floor(i / 8); P.push({ x: 65 + c * 32, y: 120 + r * 18, vx: 0, vy: 0, hx: 65 + c * 32, hy: 120 + r * 18, ph: 0 }); }
+      function phaseOf(k, x) {
+        if (x < 10) { return 0; }
+        if (x < 25) { return (k / N) < (x - 10) / 15 ? 1 : 0; }
+        if (x < 50) { return 1; }
+        if (x < 80) { return (k / N) < (x - 50) / 30 ? 2 : 1; }
+        return 2;
+      }
+      function step() {
+        var x = +$('heat').value, temp = tempAt(x);
+        P.forEach(function (p, k) {
+          var ph = phaseOf(k, x), sp;
+          p.ph = ph;
+          if (ph === 0) {
+            var j = 0.25 + 0.9 * Math.min(1, (temp + 20) / 20);
+            p.vx += (p.hx - p.x) * 0.12 + (Math.random() - 0.5) * j; p.vy += (p.hy - p.y) * 0.12 + (Math.random() - 0.5) * j;
+            p.vx *= 0.7; p.vy *= 0.7;
+          } else if (ph === 1) {
+            p.vx += (Math.random() - 0.5) * 0.8; p.vy += (Math.random() - 0.5) * 0.8 + 0.05;
+            sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            if (sp > 1.6) { p.vx *= 1.6 / sp; p.vy *= 1.6 / sp; }
+          } else {
+            sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            if (sp < 2.2) { var a = Math.random() * 6.28; p.vx = Math.cos(a) * 3; p.vy = Math.sin(a) * 3; }
+          }
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 6) { p.x = 6; p.vx = Math.abs(p.vx); } if (p.x > W - 6) { p.x = W - 6; p.vx = -Math.abs(p.vx); }
+          var top = ph === 2 ? 6 : (ph === 1 ? 105 : -999);
+          if (p.y < top) { p.y = top; p.vy = Math.abs(p.vy); }
+          if (p.y > H - 6) { p.y = H - 6; p.vy = -Math.abs(p.vy); }
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = '#bacbd5'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, W - 4, H - 4);
+        P.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 6.283); ctx.fillStyle = COL[p.ph]; ctx.fill(); });
+      }
+      function readout() {
+        var x = +$('heat').value, t = tempAt(x), reg = REG[0], k;
+        for (k = 0; k < REG.length; k++) { if (x < REG[k][0]) { reg = REG[k]; break; } }
+        $('dot').setAttribute('cx', cx(x)); $('dot').setAttribute('cy', cy(t));
+        $('sim-out').innerHTML = '<p><strong>' + reg[1] + '</strong> &mdash; ' + (Math.round(t * 10) / 10) + ' \u00b0C</p><p>' + reg[2] + '</p>';
+      }
+      var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('heat').addEventListener('input', function () { readout(); if (RM) { for (var s = 0; s < 80; s++) { step(); } draw(); } });
+      readout();
+      if (RM) { for (i = 0; i < 80; i++) { step(); } draw(); }
+      else { (function loop() { step(); draw(); window.requestAnimationFrame(loop); })(); }
+
+      /* ---- Force detective ---- */
+      var MOL = [
+        { n: 'Helium (He)', p: 'No (single atom)', h: false, f: 'Dispersion only', bp: -269, w: 'Only weak, temporary dispersion forces, so it boils near absolute zero.' },
+        { n: 'Methane (CH\u2084)', p: 'No (symmetrical)', h: false, f: 'Dispersion only', bp: -162, w: 'Small and nonpolar: very weak forces.' },
+        { n: 'Ethane (C\u2082H\u2086)', p: 'No', h: false, f: 'Dispersion only', bp: -89, w: 'More electrons than methane, so stronger dispersion.' },
+        { n: 'Butane (C\u2084H\u2081\u2080)', p: 'No', h: false, f: 'Dispersion only', bp: -1, w: 'A longer chain means more contact and stronger dispersion.' },
+        { n: 'Hydrogen chloride (HCl)', p: 'Yes (polar bond)', h: false, f: 'Dipole-dipole + dispersion', bp: -85, w: 'Polar, but H is on Cl, so no hydrogen bonding.' },
+        { n: 'Dimethyl ether (CH\u2083OCH\u2083)', p: 'Yes (bent, polar C\u2013O bonds)', h: false, f: 'Dipole-dipole + dispersion', bp: -24, w: 'It has no O\u2013H, so it cannot hydrogen bond to itself.' },
+        { n: 'Ammonia (NH\u2083)', p: 'Yes', h: true, f: 'Hydrogen bonding + dipole-dipole + dispersion', bp: -33, w: 'N\u2013H bonds with a lone pair on N.' },
+        { n: 'Hydrogen fluoride (HF)', p: 'Yes', h: true, f: 'Hydrogen bonding + dipole-dipole + dispersion', bp: 20, w: 'H on F gives strong hydrogen bonds.' },
+        { n: 'Methanol (CH\u2083OH)', p: 'Yes', h: true, f: 'Hydrogen bonding + dipole-dipole + dispersion', bp: 65, w: 'The O\u2013H group hydrogen bonds. This is why it is a liquid at room temperature.' },
+        { n: 'Ethanol (C\u2082H\u2085OH)', p: 'Yes', h: true, f: 'Hydrogen bonding + dipole-dipole + dispersion', bp: 78, w: 'Hydrogen bonding plus a longer chain gives a higher boiling point than methanol.' },
+        { n: 'Water (H\u2082O)', p: 'Yes (bent)', h: true, f: 'Hydrogen bonding + dipole-dipole + dispersion', bp: 100, w: 'Each molecule can donate and accept two hydrogen bonds, forming an extensive network.' }
+      ];
+      var sel = $('imf-pick'), opt = '';
+      MOL.forEach(function (m, k) { opt += '<option value="' + k + '">' + m.n + '</option>'; });
+      sel.innerHTML = opt;
+      var sorted = MOL.map(function (m, k) { return k; }).sort(function (a, b) { return MOL[a].bp - MOL[b].bp; });
+      function showMol() {
+        var k = +sel.value, m = MOL[k];
+        $('imf-out').innerHTML = '<p><strong>' + m.n + '</strong></p><ol><li>Ionic? No, it is a molecule.</li><li>Polar? ' + m.p + '</li><li>H bonded to N, O, or F? ' + (m.h ? 'Yes' : 'No') + '</li></ol><p>Forces: <strong>' + m.f + '</strong><br>Boiling point: <strong>' + m.bp + ' \u00b0C</strong></p><p>' + m.w + '</p>';
+        var h = '';
+        sorted.forEach(function (j) {
+          h += '<div class="bp-row' + (j === k ? ' sel' : '') + '"><span>' + MOL[j].n.split(' (')[0] + '</span><div class="bp-track"><div class="bp-bar" style="width:' + ((MOL[j].bp + 269) / 369 * 100) + '%"></div></div><span>' + MOL[j].bp + ' \u00b0C</span></div>';
+        });
+        $('bp-chart').innerHTML = h;
+      }
+      sel.addEventListener('change', showMol);
+      sel.value = '10'; showMol();
+
+      /* ---- Checklist progress ---- */
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
