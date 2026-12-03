@@ -1,1 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A visual spotter guide for enzyme structure, activity, cofactors, regulation, and diagnostic use.">
+  <title>Enzymes Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { overflow: hidden; padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .structure { --card-accent: #72508d; }
+    .cofactor { --card-accent: #956016; }
+    .inhibit { --card-accent: #9a3d4f; }
+    .regulate { --card-accent: #315f96; }
+    .clinical { --card-accent: #136d73; }
+
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
+    .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
+    .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+    .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; letter-spacing: 0.025em; }
+    tbody th { width: 17%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+    .challenge-box { border: 2px solid #b7d8d5; }
+
+    .report-example { margin: 23px 0 0; padding: 20px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .report-example h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .report-example p { font-style: italic; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .practice-card { display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .practice-card h3 { margin-bottom: 12px; color: var(--teal); font-size: 1.05rem; }
+    .practice-card details { margin-top: auto; padding-top: 12px; }
+    .practice-card summary { padding: 11px 14px; border: 1px solid #b7d8d5; border-radius: 8px; color: var(--teal); background: var(--teal-light); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .practice-card details[open] summary { margin-bottom: 13px; }
+    .practice-card details p { padding: 0 4px; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist-intro { color: var(--muted); }
+    .checklist label { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, summary:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .two-column, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+      .eyebrow { font-size: 0.65rem; letter-spacing: 0.08em; }
+      .box { padding: 21px; }
+      .section-title { align-items: flex-start; }
+    }
+
+    @media print {
+      body { color: #000; background: #fff; }
+      .skip-link { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .practice-card, .box, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .section-title { break-after: avoid; }
+      .table-wrapper { overflow: visible; }
+      table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .section-number { border: 1px solid #136d73; color: #136d73; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Active Site • Activity • Regulation</p>
+      <h1>Enzymes Spotter Guide</h1>
+      <p class="header-subtitle">Course Competency 7: Correlate the structure of enzymes to their biological function</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Active Site</span>
+        <span>Cofactors &amp; Coenzymes</span>
+        <span>Activity Factors</span>
+        <span>Regulation</span>
+        <span>Diagnosis</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you explain how an enzyme's shape lets it speed up one reaction, what
+      changes its activity, and how that shows up in medicine?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        Most enzymes are proteins, so everything from the protein guide applies.
+        Folding creates an <strong>active site</strong>, and the active site decides which
+        substrate fits. Anything that changes the enzyme's shape or blocks
+        the active site changes its activity. Enzymes lower the activation energy
+        of a reaction. They do not change its equilibrium or get used up.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="structure-heading">
+      <h2 class="section-title" id="structure-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        Can I Identify Enzyme Components?
+      </h2>
+      <span class="criterion">Criteria 7.1, 7.6 • Enzymes vs. inorganic catalysts; chirality</span>
+      <p class="section-intro">
+        Spot the parts of an enzyme-catalyzed reaction and name the model that explains the fit.
+      </p>
+
+      <!--
+        ADDING YOUR IMAGES
+        Replace the placeholder-text div inside an image-slot with:
+        <img src="images/active-site.png" alt="Substrate bound in the active site of an enzyme." loading="lazy">
+      -->
+
+      <div class="image-grid">
+
+        <article class="card structure">
+          <p class="card-label">Spotter 01 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Active Site<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Active Site</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A pocket or cleft on the enzyme where the substrate binds. Its R groups position the substrate and help break or make bonds.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Specificity comes from the shape and charge of the pocket.</p>
+        </article>
+
+        <article class="card structure">
+          <p class="card-label">Spotter 02 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Lock-and-Key<span>Model placeholder</span></div></div>
+          <h3 class="term">Lock-and-Key Model</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A substrate whose shape matches the rigid active site exactly.</p>
+          <p class="note"><span class="clue-label">Limit</span>
+            It explains specificity but treats the enzyme as rigid.</p>
+        </article>
+
+        <article class="card structure">
+          <p class="card-label">Spotter 03 • Model</p>
+          <div class="image-slot"><div class="placeholder-text">Induced Fit<span>Model placeholder</span></div></div>
+          <h3 class="term">Induced-Fit Model</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            The active site changing shape slightly as the substrate binds, tightening the fit around the transition state.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            This is the model most textbooks now prefer.</p>
+        </article>
+
+        <article class="card structure">
+          <p class="card-label">Spotter 04 • Complex</p>
+          <div class="image-slot"><div class="placeholder-text">E + S → ES → E + P<span>Reaction path placeholder</span></div></div>
+          <h3 class="term">Enzyme&ndash;Substrate Complex</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Enzyme (E) plus substrate (S) forming the ES complex, which converts to product (P) and releases free enzyme.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Enzymes lower activation energy and are regenerated.</p>
+        </article>
+
+        <article class="card cofactor">
+          <p class="card-label">Spotter 05 • Helper</p>
+          <div class="image-slot"><div class="placeholder-text">Cofactor<span>Metal ion placeholder</span></div></div>
+          <h3 class="term">Cofactor (Metal Ion)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            An inorganic ion needed for activity, such as Zn<sup>2+</sup>, Mg<sup>2+</sup>, or Fe<sup>2+</sup>.</p>
+        </article>
+
+        <article class="card cofactor">
+          <p class="card-label">Spotter 06 • Helper</p>
+          <div class="image-slot"><div class="placeholder-text">Coenzyme<span>NAD<sup>+</sup> / FAD / CoA placeholder</span></div></div>
+          <h3 class="term">Coenzyme (Organic)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A small organic molecule that carries electrons or groups between reactions. Most are made from vitamins.</p>
+        </article>
+
+        <article class="card structure">
+          <p class="card-label">Spotter 07 • Naming</p>
+          <div class="image-slot"><div class="placeholder-text">&ldquo;-ase&rdquo;<span>Naming placeholder</span></div></div>
+          <h3 class="term">Reading Enzyme Names</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            The suffix <strong>-ase</strong>. The first part names the substrate (lactase, lipase) or the reaction type (dehydrogenase, kinase).</p>
+        </article>
+
+        <article class="card structure">
+          <p class="card-label">Spotter 08 • Chirality</p>
+          <div class="image-slot"><div class="placeholder-text">Stereospecificity<span>Placeholder</span></div></div>
+          <h3 class="term">Stereospecific Binding</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            A chiral active site that fits one enantiomer of a substrate, such as L-amino acids or D-glucose.</p>
+          <p class="note"><span class="clue-label">Significance</span>
+            One enantiomer of a drug may fit its target enzyme while its mirror image does not.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: ENZYMES VS CATALYSTS -->
+    <section class="guide-section" aria-labelledby="catalyst-heading">
+      <h2 class="section-title" id="catalyst-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        Enzymes vs. Inorganic Catalysts
+      </h2>
+      <span class="criterion">Criterion 7.1 • Contrast enzymes with inorganic catalysts</span>
+      <p class="section-intro">Both lower activation energy and are not consumed. They differ in other ways.</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="catalyst-heading" tabindex="0">
+        <table aria-label="Enzymes versus inorganic catalysts">
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">Enzyme</th><th scope="col">Inorganic Catalyst</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Specificity</th><td>Very high; one substrate or one reaction type</td><td>Broad; acts on many substrates</td></tr>
+            <tr><th scope="row">Conditions</th><td>Mild: about 37 &deg;C and a narrow pH range</td><td>Often needs high temperature or extreme pH</td></tr>
+            <tr><th scope="row">Rate increase</th><td>Very large, often millions-fold or
