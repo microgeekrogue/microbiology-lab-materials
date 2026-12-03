@@ -1,1 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Biology: Organization of Life</title>
+<style>
+:root{--p:#1e5aa8;--a:#2a9d8f;--bg:#f4f7fb;--ok:#2e8b57;--bad:#c0392b}
+*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);margin:0;color:#223}
+header{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;padding:28px 20px;text-align:center}
+nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 6px #0002;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;z-index:9}
+nav a{padding:6px 12px;border-radius:16px;text-decoration:none;color:var(--p);font-size:14px}nav a:hover{background:#e3edf9}
+main{max-width:900px;margin:auto;padding:16px}section{background:#fff;border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 2px 8px #0001}
+h2{color:var(--p);border-bottom:3px solid var(--a);padding-bottom:6px}
+.obj{background:#e8f6f4;border-left:5px solid var(--a);padding:10px 16px;border-radius:6px}
+button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:3px;font-size:14px}button:hover{opacity:.85}
+.card{perspective:700px;display:inline-block;margin:6px}.card div{width:200px;height:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border-radius:10px;cursor:pointer;background:var(--p);color:#fff;font-size:14px;transition:.3s}
+.card.f div{background:var(--a)}
+.lvl{display:inline-block;padding:10px 14px;margin:4px;border-radius:8px;background:#dce8f7;cursor:pointer;border:2px solid transparent}
+.lvl.sel{border-color:var(--p)}.slot{display:flex;align-items:center;gap:8px;margin:5px 0}.slot span{width:30px;font-weight:bold}
+.slot select{flex:1;padding:6px}.ok{color:var(--ok);font-weight:bold}.bad{color:var(--bad);font-weight:bold}
+.q{margin:14px 0;padding:10px;border:1px solid #dde;border-radius:8px}.q label{display:block;padding:3px;cursor:pointer}
+.tab{display:none}.tab.on{display:block;background:#f1f6fc;padding:12px;border-radius:8px}
+details{margin:6px 0;background:#f1f6fc;padding:8px 12px;border-radius:8px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #cdd;padding:6px;font-size:14px}th{background:#e3edf9}
+.bar{height:12px;background:#dde;border-radius:6px}.bar i{display:block;height:100%;width:0;background:var(--a);border-radius:6px;transition:.4s}
+.drag{display:inline-block;padding:6px 12px;margin:4px;background:#fff3cd;border-radius:8px;cursor:grab}.zone{min-height:60px;border:2px dashed var(--a);border-radius:8px;padding:6px;margin:6px 0}
+</style></head><body>
+<header><h1>🧬 Organization of Life</h1><p>Human Biology · Interactive Study Page</p></header>
+<nav><a href="#obj">Objectives</a><a href="#life">Life</a><a href="#levels">Levels</a><a href="#water">Water</a><a href="#bonds">Bonds</a><a href="#macro">Molecules</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a></nav>
+<main>
+<section id="obj"><h2>Learning Objectives</h2><div class="obj"><ul><li>Recognize levels of organization</li><li>Define types of chemical bonds</li><li>Describe major organic molecules</li></ul></div>
+<p>Study progress</p><div class="bar"><i id="prog"></i></div><p><small>Complete each activity (✔) to fill the bar.</small></p></section>
 
+<section id="life"><h2>1. Characteristics of Life</h2><p>Click each trait to reveal a human example.</p>
+<div id="traits"></div><div id="traitout" class="obj" style="margin-top:10px">Pick a trait…</div></section>
+
+<section id="levels"><h2>2. Levels of Biological Organization</h2>
+<p>Smallest to largest: Atom → Molecule → Macromolecule → Organelle → Cell → Tissue → Organ → Organ system → Organism → Population → Community → Ecosystem → Biosphere.</p>
+<h3>Activity A: Order the levels</h3><div id="order"></div><button onclick="checkOrder()">Check</button><button onclick="shuffleOrder()">Reshuffle</button> <span id="orderout"></span>
+<h3>Activity B: Sort examples</h3><p>Drag each item into the correct level.</p><div id="pool"></div><div id="zones"></div><button onclick="checkSort()">Check</button> <span id="sortout"></span></section>
+
+<section id="water"><h2>3. Water: The Molecule of Life</h2>
+<p>Water is <b>polar</b>: oxygen is slightly negative, hydrogens slightly positive, so molecules form hydrogen bonds. Click a property:</p>
+<button onclick="tab('w1')">Cohesion</button><button onclick="tab('w2')">Solvent</button><button onclick="tab('w3')">Heat capacity</button><button onclick="tab('w4')">Ice floats</button>
+<div class="tab" id="w1">Hydrogen bonds hold water together. Helps surface tension and moving water in plants. In humans: tears, fluid films in lungs.</div>
+<div class="tab" id="w2">Polar and ionic substances dissolve (hydrophilic); oils don't (hydrophobic). Blood plasma carries ions, glucose, and gases.</div>
+<div class="tab" id="w3">Water absorbs lots of heat with small temperature change, stabilizing body temperature; sweat cools by evaporation.</div>
+<div class="tab" id="w4">Ice is less dense because hydrogen bonds form an open lattice, so lakes freeze from the top and life persists below.</div></section>
+
+<section id="bonds"><h2>4. Chemical Bonds</h2>
+<table><tr><th>Bond</th><th>Electron behavior</th><th>Strength</th><th>Example</th></tr>
+<tr><td>Ionic</td><td>Electrons transferred; ions attract</td><td>Strong (weak in water)</td><td>Na⁺Cl⁻</td></tr>
+<tr><td>Nonpolar covalent</td><td>Electrons shared equally</td><td>Strong</td><td>O₂, C–H</td></tr>
+<tr><td>Polar covalent</td><td>Electrons shared unequally</td><td>Strong</td><td>H₂O, O–H</td></tr>
+<tr><td>Hydrogen</td><td>Attraction between δ⁺H and δ⁻ atom (O, N)</td><td>Weak, but many</td><td>Between water molecules; DNA base pairs</td></tr></table>
+<h3>Activity: Classify the bond</h3><div id="bondq"></div></section>
+
+<section id="macro"><h2>5. Major Organic Molecules</h2><p>Organic molecules contain carbon. Monomers join by <b>dehydration synthesis</b> and are split by <b>hydrolysis</b>.</p>
+<div id="macrobtns"></div><div id="macroout" class="obj" style="margin-top:10px">Select a molecule class…</div>
+<h3>Activity: Build a polymer</h3><p>Click to add monomers (water is released each time).</p><button onclick="addM()">+ Add monomer</button><button onclick="hyd()">Hydrolysis</button><button onclick="chain=1;drawChain()">Reset</button>
+<div id="chain" style="font-size:22px;margin:8px 0"></div><div id="chainmsg"></div></section>
+
+<section id="cards"><h2>6. Flashcards</h2><p>Click to flip.</p><div id="cardbox"></div></section>
+
+<section id="quiz"><h2>7. Check Your Understanding</h2><div id="qs"></div><button onclick="grade()">Submit quiz</button> <b id="score"></b></section>
+<section><h2>Study Tips</h2><details><summary>Mnemonics</summary>Carbs = C, H, O (1:2:1). Lipids = “fats hate water.” Proteins = N-containing amino acids. Nucleic acids = only ones with phosphorus backbone.</details>
+<details><summary>Common mistakes</summary>Hydrogen bonds are not bonds <i>within</i> a water molecule; those are covalent. Cell is the smallest unit of life, not the atom.</details></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let done=new Set();function mark(k){done.add(k);$('prog').style.width=done.size/6*100+'%'}
+const traits={Order:'Cells, tissues, organs arranged in a structured way.',Metabolism:'Digesting food and making ATP.',Homeostasis:'Maintaining ~37°C body temperature and blood glucose.',Growth:'Cell division increases cell number; cells enlarge.',Reproduction:'Gametes pass DNA to offspring.',Response:'Pupils constrict in bright light.',Evolution:'Populations adapt over generations (e.g., lactase persistence).',Energy:'Use of energy from food to do work.'};
+Object.keys(traits).forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('traitout').innerHTML='<b>'+t+':</b> '+traits[t];mark('life')};$('traits').appendChild(b)});
+const L=['Atom','Molecule','Organelle','Cell','Tissue','Organ','Organ system','Organism','Population','Community','Ecosystem','Biosphere'];
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort().map(x=>x[1])}
+let cur=[];function shuffleOrder(){cur=shuffle(L);$('order').innerHTML='';cur.forEach((_,i)=>{let d=document.createElement('div');d.className='slot';d.innerHTML='<span>'+(i+1)+'</span><select>'+['—',...L].map(l=>'<option>'+l+'</option>').join('')+'</select>';$('order').appendChild(d)});$('orderout').textContent=''}shuffleOrder();
+function checkOrder(){let s=[...document.querySelectorAll('#order select')],n=0;s.forEach((e,i)=>{let ok=e.value==L[i];e.style.background=ok?'#d4f5df':'#f9d6d2';n+=ok});$('orderout').innerHTML=n==12?'<span class=ok>Perfect!</span>':'<span class=bad>'+n+'/12 correct</span>';if(n==12)mark('order')}
+const items={'Oxygen':'Atom','Water':'Molecule','Mitochondrion':'Organelle','Neuron':'Cell','Muscle tissue':'Tissue','Heart':'Organ','Digestive system':'Organ system','You':'Organism'};
+const zl=['Atom','Molecule','Organelle','Cell','Tissue','Organ','Organ system','Organism'];
+shuffle(Object.keys(items)).forEach(k=>{let d=document.createElement('div');d.className='drag';d.draggable=true;d.id='d'+k.replace(/ /g,'');d.textContent=k;d.ondragstart=e=>e.dataTransfer.setData('t',d.id);$('pool').appendChild(d)});
+zl.forEach(z=>{let d=document.createElement('div');d.innerHTML='<b>'+z+'</b><div class="zone" data-z="'+z+'"></div>';$('zones').appendChild(d);let zn=d.querySelector('.zone');zn.ondragover=e=>e.preventDefault();zn.ondrop=e=>{e.preventDefault();zn.appendChild($(e.dataTransfer.getData('t')))}});
+function checkSort(){let n=0;document.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.drag').forEach(d=>{let ok=items[d.textContent]==z.dataset.z;d.style.background=ok?'#d4f5df':'#f9d6d2';n+=ok}));$('sortout').innerHTML=n==8?'<span class=ok>All correct!</span>':'<span class=bad>'+n+'/8 correct</span>';if(n==8)mark('sort')}
+function tab(i){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$(i).classList.add('on');mark('water')}
+const bq=[['NaCl in a crystal','Ionic'],['Two water molecules attracting','Hydrogen'],['O=O in oxygen gas','Nonpolar covalent'],['O–H inside water','Polar covalent'],['Base pairing A–T in DNA','Hydrogen']];
+const bo=['Ionic','Nonpolar covalent','Polar covalent','Hydrogen'];
+bq.forEach((q,i)=>{let d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b><br>'+bo.map(o=>'<button onclick="bAns('+i+',\''+o+'\',this)">'+o+'</button>').join('')+'<span id="b'+i+'"></span>';$('bondq').appendChild(d)});
+let bc=new Set();function bAns(i,o,b){let ok=o==bq[i][1];$('b'+i).innerHTML=ok?' <span class=ok>✔ Correct</span>':' <span class=bad>✘ Try again</span>';if(ok){bc.add(i);if(bc.size==bq.length)mark('bonds')}}
+const M={Carbohydrates:'Elements C,H,O. Monomer: monosaccharide (glucose). Polymers: starch, glycogen (storage), cellulose (fiber). Function: quick energy.',Lipids:'C,H,O mostly; hydrophobic. Triglycerides (energy, insulation), phospholipids (cell membrane), steroids (cholesterol, hormones). Not true polymers.',Proteins:'Monomer: amino acid (20 types) joined by peptide bonds. Enzymes, transport, antibodies, structure. Shape determines function; heat or pH change can denature.',"Nucleic acids":'Monomer: nucleotide (sugar, phosphate, base). DNA stores genetic information; RNA helps make proteins. ATP is a nucleotide-based energy carrier.'};
+Object.keys(M).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{$('macroout').innerHTML='<b>'+k+'</b><br>'+M[k];mark('macro')};$('macrobtns').appendChild(b)});
+let chain=1;function drawChain(){$('chain').textContent=Array(chain).fill('⬢').join('–');$('chainmsg').textContent='Length: '+chain+' | Water released: '+(chain-1)}drawChain();
+function addM(){if(chain<10)chain++;drawChain()}function hyd(){if(chain>1)chain--;drawChain();$('chainmsg').textContent+=' (hydrolysis adds water to split a bond)'}
+const cards=[['Homeostasis','Maintaining stable internal conditions'],['Polar covalent','Unequal electron sharing'],['Hydrogen bond','Weak attraction involving δ⁺ H'],['Hydrophilic','Water-loving'],['Dehydration synthesis','Joining monomers, releasing water'],['Hydrolysis','Splitting with water'],['Peptide bond','Links amino acids'],['Phospholipid','Membrane lipid with polar head and nonpolar tails'],['Nucleotide','Monomer of DNA/RNA'],['Tissue','Group of similar cells working together']];
+cards.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div>'+c[0]+'</div>';let f=0;d.onclick=()=>{f=!f;d.firstChild.textContent=f?c[1]:c[0];d.classList.toggle('f',f);mark('cards')};$('cardbox').appendChild(d)});
+const Q=[['Which is the smallest unit of life?',['Atom','Cell','Organ'],1],['Bond formed by electron transfer?',['Ionic','Covalent','Hydrogen'],0],['Which property lets water stabilize body temperature?',['Low density','High heat capacity','Nonpolarity'],1],['Peptide bonds join…',['Amino acids','Nucleotides','Glucose'],0],['Main lipid in cell membranes?',['Phospholipid','Starch','Glycogen'],0],['Hydrolysis…',['Releases water','Uses water to break bonds','Builds polymers'],1],['Tissues combine to form…',['Cells','Organs','Populations'],1],['Which molecule stores genetic information?',['DNA','Cellulose','Cholesterol'],0]];
+Q.forEach((q,i)=>{let d=document.createElement('div');d.className='q';d.innerHTML='<b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type=radio name=q'+i+' value='+j+'> '+o+'</label>').join('');$('qs').appendChild(d)});
+function grade(){let n=0;Q.forEach((q,i)=>{let s=document.querySelector('input[name=q'+i+']:checked');if(s&&+s.value==q[2])n++});$('score').textContent='Score: '+n+'/'+Q.length;if(n>=6)mark('quiz')}
+</script></body></html>
