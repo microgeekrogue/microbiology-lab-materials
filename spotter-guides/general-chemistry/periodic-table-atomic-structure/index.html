@@ -1,1 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive spotter guide for subatomic particles, isotopic symbols, element classification, and periodic trends.">
+  <title>Periodic Table &amp; Atomic Structure Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .c-teal { --card-accent: #136d73; } .c-gold { --card-accent: #956016; } .c-blue { --card-accent: #315f96; } .c-purple { --card-accent: #72508d; } .c-red { --card-accent: #9a3d4f; }
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .example-slot { margin: 0 14px; padding: 14px; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); color: var(--navy); text-align: center; font-weight: 700; }
+    .example-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+    .term { margin: 18px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; }
+    tbody th { width: 18%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+
+    .tool { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .tool h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.15rem; }
+    .tool-desc { margin-bottom: 16px; color: var(--muted); font-size: 0.93rem; }
+    .field { display: flex; flex-direction: column; gap: 5px; max-width: 360px; margin-bottom: 12px; }
+    .field label { color: var(--navy); font-size: 0.78rem; font-weight: 700; }
+    select { width: 100%; padding: 10px 12px; border: 1px solid #b9cbd6; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .btn { padding: 9px 15px; border: 1px solid var(--teal); border-radius: 8px; color: #fff; background: var(--teal); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn.secondary { border-color: #b7d8d5; color: var(--teal); background: var(--teal-light); }
+    .btn.secondary:hover { background: #dff0ee; }
+    .btn.good { border-color: #0d6b3b; color: #fff; background: #0d6b3b; }
+    .btn.bad { border-color: #e0b5ab; color: #8a3b3b; background: #fdf0ed; }
+    .btn:disabled { cursor: default; }
+    .qitem button:disabled:not(.good) { opacity: 0.55; }
+    .qitem { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .opts, .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-row { margin-bottom: 12px; }
+    .ctrl-row span { min-width: 90px; color: var(--navy); font-size: 0.85rem; font-weight: 700; }
+    .feedback { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; }
+    .feedback.good { color: #0d6b3b; } .feedback.bad { color: #8a3b3b; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .output { margin-top: 12px; padding: 16px 18px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 22px; align-items: start; }
+    .split svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fbfdfe; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #f3f7fa; color: var(--muted); font-size: 0.78rem; text-align: center; }
+    .stat b { display: block; color: var(--teal); font-size: 1.5rem; }
+
+    .stack { display: inline-flex; flex-direction: column; margin-right: 2px; font-size: 0.55em; font-weight: 700; line-height: 1.1; text-align: right; vertical-align: middle; }
+    .iso { color: var(--navy); font-size: 2rem; font-weight: 700; white-space: nowrap; }
+    .iso sup { font-size: 0.5em; }
+
+    .pt-wrap { overflow-x: auto; padding-bottom: 6px; }
+    .pt { display: grid; grid-template-columns: repeat(18, minmax(44px, 1fr)); gap: 4px; min-width: 860px; }
+    .pt-h { color: var(--muted); font-size: 0.65rem; text-align: center; }
+    .pt-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: 2px; border: 1px solid rgb(0 0 0 / 15%); border-radius: 6px; color: #10222f; font: inherit; line-height: 1.15; cursor: pointer; }
+    .pt-cell b { font-size: 1.05rem; } .pt-cell small { font-size: 0.6rem; }
+    .pt-cell.sel { outline: 3px solid var(--navy); outline-offset: 1px; }
+    .pt-gap { display: grid; place-items: center; padding: 4px; border: 1px dashed #bacbd5; border-radius: 6px; color: var(--muted); font-size: 0.72rem; text-align: center; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; font-size: 0.8rem; }
+    .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border: 1px solid rgb(0 0 0 / 20%); border-radius: 3px; vertical-align: -1px; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist label.item { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .progress { height: 10px; margin: 6px 0 14px; overflow: hidden; border-radius: 99px; background: #e6eef3; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg, #136d73, #3a9aa0); transition: width 0.3s; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, .table-wrapper:focus-visible, .pt-wrap:focus-visible { outline: 3px solid #315f96; outline-offset: 3px; }
+
+    @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .two-column { grid-template-columns: minmax(0, 1fr); } .box, .tool { padding: 21px; } .section-title { align-items: flex-start; } }
+    @media print {
+      body { color: #000; background: #fff; } .skip-link, .btn { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .card, .box, .tool, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .table-wrapper, .pt-wrap { overflow: visible; } table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .pt-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Count • Read • Classify • Predict</p>
+      <h1>Periodic Table &amp; Atomic Structure Spotter Guide</h1>
+      <p class="header-subtitle">General chemistry foundations for Intro to Biochemistry</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Subatomic Particles</span>
+        <span>Isotopic Symbols</span>
+        <span>Ions</span>
+        <span>Element Classification</span>
+        <span>Periodic Trends</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you count the particles in any atom or ion, read an isotopic symbol,
+      place an element in the periodic table, and predict how its properties compare with its neighbors?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        Three numbers describe any atom: <strong>protons</strong> (identity), <strong>neutrons</strong> (which isotope),
+        and <strong>electrons</strong> (charge). Position in the periodic table tells you the outer-shell electrons, and those
+        drive nearly every trend. This page is <strong>interactive</strong>: build atoms, explore the table, and test your predictions. Nothing is saved.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="s1">
+      <h2 class="section-title" id="s1"><span class="section-number" aria-hidden="true">01</span>Can I Count Protons, Neutrons, and Electrons?</h2>
+      <span class="criterion">Skill • Count protons, neutrons, and electrons</span>
+      <p class="section-intro">Protons and neutrons sit in the nucleus and make up almost all the mass. Electrons occupy shells around it.</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="s1" tabindex="0">
+        <table aria-label="Subatomic particles">
+          <thead><tr><th scope="col">Particle</th><th scope="col">Charge</th><th scope="col">Relative Mass (amu)</th><th scope="col">Location</th><th scope="col">Role</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Proton (p<sup>+</sup>)</th><td>+1</td><td>&asymp; 1 (1.0073)</td><td>Nucleus</td><td>Defines the element (atomic number)</td></tr>
+            <tr><th scope="row">Neutron (n<sup>0</sup>)</th><td>0</td><td>&asymp; 1 (1.0087)</td><td>Nucleus</td><td>Sets the isotope; adds mass</td></tr>
+            <tr><th scope="row">Electron (e<sup>&minus;</sup>)</th><td>&minus;1</td><td>&asymp; 1/1840 (0.00055)</td><td>Shells around the nucleus</td><td>Determines charge and bonding</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="image-grid" style="margin-top:20px">
+        <article class="card c-teal"><p class="card-label">Rule 1</p><div class="example-slot">Z = protons<small>atomic number</small></div>
+          <h3 class="term">Protons Identify the Element</h3><p class="note"><span class="clue-label">Look for</span>The number under or beside the symbol. Change it and you change the element.</p></article>
+        <article class="card c-gold"><p class="card-label">Rule 2</p><div class="example-slot">A = p + n<small>mass number</small></div>
+          <h3 class="term">Neutrons = A &minus; Z</h3><p class="note"><span class="clue-label">Look for</span>The whole number mass. Do not confuse it with the decimal average atomic mass on the table.</p></article>
+        <article class="card c-blue"><p class="card-label">Rule 3</p><div class="example-slot">neutral: e = p<small>no net charge</small></div>
+          <h3 class="term">Electrons Match Protons in Atoms</h3><p class="note"><span class="clue-label">Look for</span>A neutral atom has equal protons and electrons.</p></article>
+        <article class="card c-red"><p class="card-label">Rule 4</p><div class="example-slot">charge = p &minus; e<small>ions</small></div>
+          <h3 class="term">Ions Gain or Lose Electrons</h3><p class="note"><span class="clue-label">Look for</span>Losing electrons gives a cation (+). Gaining gives an anion (&minus;). Protons never change.</p></article>
+      </div>
+
+      <div class="tool" aria-labelledby="bh">
+        <h3 id="bh">Interactive: Atom Builder</h3>
+        <p class="tool-desc">Choose an element (Z = 1&ndash;20), then add or remove neutrons and electrons. Watch the symbol, charge, and shells update.</p>
+        <div class="field"><label for="b-el">Element</label><select id="b-el"></select></div>
+        <div class="split">
+          <div>
+            <div class="ctrl-row"><span>Neutrons</span><button type="button" class="btn secondary" id="n-dec" aria-label="Remove a neutron">&minus;</button><button type="button" class="btn secondary" id="n-inc" aria-label="Add a neutron">+</button></div>
+            <div class="ctrl-row"><span>Electrons</span><button type="button" class="btn secondary" id="e-dec" aria-label="Remove an electron">&minus;</button><button type="button" class="btn secondary" id="e-inc" aria-label="Add an electron">+</button><button type="button" class="btn secondary" id="b-reset">Reset</button></div>
+            <div class="output" id="b-out" aria-live="polite"></div>
+          </div>
+          <svg id="b-svg" viewBox="0 0 200 200" role="img" aria-label="Bohr model of the atom"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="guide-section" aria-labelledby="s2">
+      <h2 class="section-title" id="s2"><span class="section-number" aria-hidden="true">02</span>Can I Read Isotopic Symbols?</h2>
+      <span class="criterion">Skill • Read isotopic symbols</span>
+      <p class="section-intro">The full symbol packs everything into one notation: mass number (top left), atomic number (bottom left), element symbol, and charge (top right).</p>
+
+      <div class="image-grid">
+        <article class="card c-purple"><p class="card-label">Anatomy</p>
+          <div class="example-slot"><span class="iso"><span class="stack"><span>A</span><span>Z</span></span>X<sup>c</sup></span><small>mass number, atomic number, symbol, charge</small></div>
+          <h3 class="term">How to Read It</h3>
+          <p class="note"><span class="clue-label">Steps</span>Protons = Z. Neutrons = A &minus; Z. Electrons = Z &minus; charge.</p></article>
+        <article class="card c-teal"><p class="card-label">Example</p>
+          <div class="example-slot"><span class="iso"><span class="stack"><span>14</span><span>6</span></span>C</span><small>carbon-14</small></div>
+          <h3 class="term">Carbon-14</h3>
+          <p class="note"><span class="clue-label">Count</span>6 protons, 8 neutrons, 6 electrons. An isotope of carbon-12 with two extra neutrons.</p></article>
+        <article class="card c-blue"><p class="card-label">Example</p>
+          <div class="example-slot"><span class="iso"><span class="stack"><span>32</span><span>16</span></span>S<sup>2&minus;</sup></span><small>sulfide ion</small></div>
+          <h3 class="term">Sulfur-32 Ion</h3>
+          <p class="note"><span class="clue-label">Count</span>16 protons, 16 neutrons, 18 electrons (gained 2).</p></article>
+        <article class="card c-gold"><p class="card-label">Vocabulary</p>
+          <div class="example-slot">Isotopes<small>same Z, different A</small></div>
+          <h3 class="term">Isotope vs. Ion</h3>
+          <p class="note"><span class="clue-label">Look for</span>Isotopes differ in <strong>neutrons</strong> and have the same chemistry. Ions differ in <strong>electrons</strong> and have a charge.</p></article>
+      </div>
+
+      <div class="tool" aria-labelledby="q1h">
+        <h3 id="q1h">Quick Check 1: Decode the Symbol</h3>
+        <div id="quiz-iso"></div>
+      </div>
+
+      <div class="tool" aria-labelledby="mh">
+        <h3 id="mh">Interactive: Average Atomic Mass Mixer</h3>
+        <p class="tool-desc">The mass on the periodic table is a <strong>weighted average</strong> of an element&rsquo;s isotopes. Slide the abundance and watch the average change.</p>
+        <div class="field"><label for="m-el">Element</label><select id="m-el"><option value="Cl">Chlorine (Cl)</option><option value="Cu">Copper (Cu)</option><option value="B">Boron (B)</option></select></div>
+        <div class="field" style="max-width:none"><label for="m-sl" id="m-lab">Abundance</label><input type="range" id="m-sl" min="0" max="100" step="0.01"></div>
+        <button type="button" class="btn secondary" id="m-reset">Reset to natural abundance</button>
+        <div class="output" id="m-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="guide-section" aria-labelledby="s3">
+      <h2 class="section-title" id="s3"><span class="section-number" aria-hidden="true">03</span>Can I Classify Elements?</h2>
+      <span class="criterion">Skill • Element classification</span>
+      <p class="section-intro">Rows are <strong>periods</strong> (number of shells). Columns are <strong>groups</strong> (similar valence electrons and similar chemistry). A &ldquo;staircase&rdquo; on the right separates metals from nonmetals.</p>
+
+      <div class="tool" style="margin-top:0" aria-labelledby="pth">
+        <h3 id="pth">Interactive: Periodic Table Explorer (Elements 1&ndash;20)</h3>
+        <p class="tool-desc">Click any element for details. Change &ldquo;Color by&rdquo; to see classes and trends as a heat map.</p>
+        <div class="field"><label for="pt-mode">Color by</label>
+          <select id="pt-mode"><option value="cat">Family</option><option value="cls">Metal / nonmetal / metalloid</option><option value="r">Atomic radius</option><option value="en">Electronegativity</option><option value="ie">First ionization energy</option></select></div>
+        <div class="legend" id="pt-legend"></div>
+        <div class="pt-wrap" tabindex="0" role="region" aria-label="Periodic table"><div class="pt" id="pt"></div></div>
+        <div class="output" id="pt-out" aria-live="polite">Select an element.</div>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-label="Element classes" tabindex="0" style="margin-top:20px">
+        <table aria-label="Metals, nonmetals, and metalloids">
+          <thead><tr><th scope="col">Class</th><th scope="col">Location</th><th scope="col">Properties</th><th scope="col">Typical Ion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Metals</th><td>Left and center</td><td>Shiny, conduct heat and electricity, malleable, solid (except Hg)</td><td>Lose electrons &rarr; cations</td></tr>
+            <tr><th scope="row">Nonmetals</th><td>Upper right (plus H)</td><td>Dull, poor conductors, brittle as solids</td><td>Gain electrons &rarr; anions (or share)</td></tr>
+            <tr><th scope="row">Metalloids</th><td>Along the staircase (B, Si)</td><td>Intermediate; semiconductors</td><td>Usually covalent</td></tr>
+            <tr><th scope="row">Alkali metals (1)</th><td>Group 1</td><td>Very reactive; 1 valence electron</td><td>+1</td></tr>
+            <tr><th scope="row">Alkaline earth (2)</th><td>Group 2</td><td>Reactive; 2 valence electrons</td><td>+2</td></tr>
+            <tr><th scope="row">Halogens (17)</th><td>Group 17</td><td>Very reactive nonmetals; 7 valence electrons</td><td>&minus;1</td></tr>
+            <tr><th scope="row">Noble gases (18)</th><td>Group 18</td><td>Full outer shell; almost unreactive</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="q2h">
+        <h3 id="q2h">Quick Check 2: Classify the Element</h3>
+        <div id="quiz-class"></div>
+      </div>
+
+      <div class="two-column">
+        <section class="box clues-box" aria-labelledby="c3"><h2 id="c3">Valence Electrons and Ions</h2>
+          <ul>
+            <li>Groups 1 and 2: valence electrons = group number. Groups 13&ndash;18: group number &minus; 10 (He has 2).</li>
+            <li>Atoms tend toward a full outer shell (the octet rule).</li>
+            <li>Metals lose valence electrons. Nonmetals gain enough to reach a noble gas configuration.</li>
+            <li>Examples: Na &rarr; Na<sup>+</sup>, Mg &rarr; Mg<sup>2+</sup>, O &rarr; O<sup>2&minus;</sup>, Cl &rarr; Cl<sup>&minus;</sup>.</li>
+          </ul></section>
+        <section class="box health-box" aria-labelledby="h3b"><h2 id="h3b">Why Health Professionals Care</h2>
+          <ul>
+            <li>Na<sup>+</sup> and K<sup>+</sup> power nerve signals. Ca<sup>2+</sup> drives muscle contraction and builds bone.</li>
+            <li>Mg<sup>2+</sup> works with ATP. Fe is in hemoglobin. I is in thyroid hormone. Zn is in many enzymes.</li>
+            <li>Radioisotopes are used in medicine: iodine-131 (thyroid treatment), fluorine-18 (PET scans), technetium-99m (imaging).</li>
+            <li>Isotopes of one element behave alike chemically, so the body treats them the same way.</li>
+          </ul></section>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="guide-section" aria-labelledby="s4">
+      <h2 class="section-title" id="s4"><span class="section-number" aria-hidden="true">04</span>Can I Predict Periodic Trends?</h2>
+      <span class="criterion">Skill • Predict periodic trends</span>
+      <p class="section-intro">Two ideas explain every trend: <strong>nuclear charge</strong> (more protons pull harder) and <strong>distance and shielding</strong> (more shells put outer electrons farther away).</p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="s4" tabindex="0">
+        <table aria-label="Periodic trends">
+          <thead><tr><th scope="col">Property</th><th scope="col">Across a Period (&rarr;)</th><th scope="col">Down a Group (&darr;)</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Atomic radius</th><td>Decreases</td><td>Increases</td><td>Across: more protons pull the same shell closer. Down: new shells are added.</td></tr>
+            <tr><th scope="row">Ionization energy</th><td>Increases</td><td>Decreases</td><td>Outer electrons are held more tightly when closer and more strongly pulled.</td></tr>
+            <tr><th scope="row">Electronegativity</th><td>Increases</td><td>Decreases</td><td>Same reasons. Fluorine is the highest (3.98). Noble gases are excluded.</td></tr>
+            <tr><th scope="row">Metallic character</th><td>Decreases</td><td>Increases</td><td>Easier to lose electrons means more metallic.</td></tr>
+            <tr><th scope="row">Ion size</th><td>Cations smaller, anions larger than the atom</td><td>Increases</td><td>Cations lose a shell. Anions gain electron repulsion.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool" aria-labelledby="plh">
+        <h3 id="plh">Interactive: Trend Plotter (Elements 1&ndash;20)</h3>
+        <p class="tool-desc">Pick a property. Gray lines separate periods. Look for the sawtooth pattern and the small dips (for example, B below Be and O below N for ionization energy).</p>
+        <div class="field"><label for="pl-prop">Property</label>
+          <select id="pl-prop"><option value="9">Atomic radius (pm)</option><option value="10">First ionization energy (kJ/mol)</option><option value="8">Electronegativity (Pauling)</option></select></div>
+        <svg id="plot" viewBox="0 0 380 185" style="width:100%;height:auto" role="img" aria-label="Bar chart of the selected property for elements 1 to 20"></svg>
+        <p class="tool-desc" style="margin:8px 0 0">Radii are calculated values in picometers and differ slightly between sources. Noble gases have no electronegativity value here.</p>
+      </div>
+
+      <div class="tool" aria-labelledby="q3h">
+        <h3 id="q3h">Quick Check 3: Predict the Trend</h3>
+        <div id="quiz-trend"></div>
+      </div>
+    </section>
+
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Using the decimal atomic mass as the mass number. Round to the nearest whole number only for the most common isotope.</li>
+        <li>Changing the number of protons when forming an ion. Only electrons change.</li>
+        <li>Subtracting the wrong way for charge. Charge = protons &minus; electrons.</li>
+        <li>Thinking isotopes have different chemistry. They differ in mass, not in electron arrangement.</li>
+        <li>Saying radius increases across a period. It decreases.</li>
+        <li>Forgetting that hydrogen is a nonmetal despite sitting in group 1.</li>
+        <li>Ignoring ion size: cations are smaller than their atoms, anions are larger.</li>
+      </ul>
+    </section>
+
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <strong id="check-text">0 of 7 skills checked</strong>
+      <div class="progress" aria-hidden="true"><div id="check-bar"></div></div>
+      <label class="item"><input type="checkbox"><span>I can state the charge, mass, and location of protons, neutrons, and electrons.</span></label>
+      <label class="item"><input type="checkbox"><span>I can count protons, neutrons, and electrons for any atom or ion.</span></label>
+      <label class="item"><input type="checkbox"><span>I can read and write isotopic symbols.</span></label>
+      <label class="item"><input type="checkbox"><span>I can calculate a weighted average atomic mass.</span></label>
+      <label class="item"><input type="checkbox"><span>I can classify elements by group, period, and metal/nonmetal/metalloid class.</span></label>
+      <label class="item"><input type="checkbox"><span>I can find valence electrons and predict a common ion.</span></label>
+      <label class="item"><input type="checkbox"><span>I can predict trends in radius, ionization energy, and electronegativity.</span></label>
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Periodic Table &amp; Atomic Structure Spotter Guide<br>General Chemistry Foundations (Intro to Biochemistry)<br>Created for Megan Kundinger</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* Z, symbol, name, avg mass, common A, group, period, category, EN, radius pm, IE1 kJ/mol, common ion */
+      var E = [
+        [1, 'H', 'Hydrogen', 1.008, 1, 1, 1, 'nm', 2.20, 53, 1312, '+1 or \u22121'],
+        [2, 'He', 'Helium', 4.003, 4, 18, 1, 'ng', null, 31, 2372, 'none'],
+        [3, 'Li', 'Lithium', 6.94, 7, 1, 2, 'am', 0.98, 167, 520, '+1'],
+        [4, 'Be', 'Beryllium', 9.012, 9, 2, 2, 'ae', 1.57, 112, 900, '+2'],
+        [5, 'B', 'Boron', 10.81, 11, 13, 2, 'mt', 2.04, 87, 801, 'usually covalent'],
+        [6, 'C', 'Carbon', 12.011, 12, 14, 2, 'nm', 2.55, 67, 1086, 'usually covalent'],
+        [7, 'N', 'Nitrogen', 14.007, 14, 15, 2, 'nm', 3.04, 56, 1402, '\u22123'],
+        [8, 'O', 'Oxygen', 15.999, 16, 16, 2, 'nm', 3.44, 48, 1314, '\u22122'],
+        [9, 'F', 'Fluorine', 18.998, 19, 17, 2, 'hl', 3.98, 42, 1681, '\u22121'],
+        [10, 'Ne', 'Neon', 20.180, 20, 18, 2, 'ng', null, 38, 2081, 'none'],
+        [11, 'Na', 'Sodium', 22.990, 23, 1, 3, 'am', 0.93, 190, 496, '+1'],
+        [12, 'Mg', 'Magnesium', 24.305, 24, 2, 3, 'ae', 1.31, 145, 738, '+2'],
+        [13, 'Al', 'Aluminum', 26.982, 27, 13, 3, 'pm', 1.61, 118, 578, '+3'],
+        [14, 'Si', 'Silicon', 28.085, 28, 14, 3, 'mt', 1.90, 111, 787, 'usually covalent'],
+        [15, 'P', 'Phosphorus', 30.974, 31, 15, 3, 'nm', 2.19, 98, 1012, '\u22123'],
+        [16, 'S', 'Sulfur', 32.06, 32, 16, 3, 'nm', 2.58, 88, 1000, '\u22122'],
+        [17, 'Cl', 'Chlorine', 35.45, 35, 17, 3, 'hl', 3.16, 79, 1251, '\u22121'],
+        [18, 'Ar', 'Argon', 39.948, 40, 18, 3, 'ng', null, 71, 1521, 'none'],
+        [19, 'K', 'Potassium', 39.098, 39, 1, 4, 'am', 0.82, 243, 419, '+1'],
+        [20, 'Ca', 'Calcium', 40.078, 40, 2, 4, 'ae', 1.00, 194, 590, '+2']
+      ];
+      var CATN = { am: 'Alkali metal', ae: 'Alkaline earth metal', pm: 'Post-transition metal', mt: 'Metalloid', nm: 'Nonmetal', hl: 'Halogen', ng: 'Noble gas' };
+      var CLS = { am: 'Metal', ae: 'Metal', pm: 'Metal', mt: 'Metalloid', nm: 'Nonmetal', hl: 'Nonmetal', ng: 'Nonmetal' };
+      var COL = { am: '#f0b3ac', ae: '#f3d29a', pm: '#bcd0e3', mt: '#c8dfb5', nm: '#a9dad6', hl: '#d7c3ea', ng: '#f5e79a' };
+      var CLC = { Metal: '#bcd0e3', Nonmetal: '#a9dad6', Metalloid: '#c8dfb5' };
+
+      function chg(c) { if (!c) { return ''; } var m = Math.abs(c); return '<sup>' + (m > 1 ? m : '') + (c > 0 ? '+' : '\u2212') + '</sup>'; }
+      function isoSym(A, Z, s, c) { return '<span class="iso"><span class="stack"><span>' + A + '</span><span>' + Z + '</span></span>' + s + chg(c) + '</span>'; }
+      function shells(e) { var cap = [2, 8, 8, 8], out = [], left = e, i, t; for (i = 0; i < 4; i++) { t = Math.min(left, cap[i]); out.push(t); left -= t; } return out; }
+      function valence(g) { return g <= 2 ? g : g - 10; }
+
+      /* ---- Quiz engine ---- */
+      function quiz(id, items, opts) {
+        var box = $(id), done = 0;
+        function render() {
+          done = 0;
+          var h = '';
+          items.forEach(function (it, i) {
+            h += '<div class="qitem" data-i="' + i + '"><p><strong>' + (i + 1) + '.</strong> ' + it.q + '</p><div class="opts">';
+            (it.o || opts).forEach(function (t) { h += '<button type="button" class="btn secondary" data-v="' + t + '">' + t + '</button>'; });
+            h += '</div><p class="feedback" aria-live="polite"></p></div>';
+          });
+          h += '<div class="score-row"><strong class="qs">0 of ' + items.length + ' correct</strong><button type="button" class="btn secondary qr">Reset</button></div>';
+          box.innerHTML = h;
+        }
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.classList.contains('qr')) { render(); return; }
+          if (!t.hasAttribute('data-v')) { return; }
+          var row = t.closest('.qitem'), it = items[row.getAttribute('data-i')], fb = row.querySelector('.feedback');
+          if (t.getAttribute('data-v') === it.a) {
+            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.disabled = true; });
+            t.className = 'btn good'; fb.className = 'feedback good'; fb.innerHTML = '\u2713 ' + it.w;
+            done++; box.querySelector('.qs').textContent = done + ' of ' + items.length + ' correct';
+          } else {
+            t.className = 'btn bad'; t.disabled = true; fb.className = 'feedback bad'; fb.textContent = '\u2717 Not quite. Try another choice.';
+          }
+        });
+        render();
+      }
+
+      quiz('quiz-iso', [
+        { q: isoSym(14, 6, 'C', 0) + '<br>How many neutrons?', o: ['6', '8', '14', '20'], a: '8', w: '14 \u2212 6 = 8.' },
+        { q: isoSym(35, 17, 'Cl', 0) + '<br>How many protons?', o: ['17', '18', '35', '52'], a: '17', w: 'The bottom number is the atomic number, which equals the protons.' },
+        { q: isoSym(23, 11, 'Na', 1) + '<br>How many electrons?', o: ['10', '11', '12', '23'], a: '10', w: 'Neutral Na has 11. A +1 charge means one electron lost, leaving 10.' },
+        { q: isoSym(32, 16, 'S', -2) + '<br>How many electrons?', o: ['14', '16', '18', '32'], a: '18', w: '16 protons and a charge of \u22122 means 16 + 2 = 18 electrons.' },
+        { q: isoSym(56, 26, 'Fe', 0) + '<br>How many neutrons?', o: ['26', '30', '56', '82'], a: '30', w: '56 \u2212 26 = 30 (iron is in hemoglobin).' },
+        { q: isoSym(131, 53, 'I', 0) + ' is used to treat thyroid disease. How many neutrons?', o: ['53', '78', '131', '184'], a: '78', w: '131 \u2212 53 = 78.' },
+        { q: 'Which pair are isotopes?', o: ['carbon-12 and carbon-14', 'carbon-14 and nitrogen-14', 'oxygen-16 and neon-20'], a: 'carbon-12 and carbon-14', w: 'Same number of protons (same element), different neutrons.' },
+        { q: 'An atom has 15 protons, 16 neutrons, and 15 electrons. What is its mass number?', o: ['15', '16', '30', '31'], a: '31', w: '15 + 16 = 31 (phosphorus-31).' },
+        { q: 'An ion has 12 protons and 10 electrons. What is its charge?', o: ['2-', '2+', '10+', '12+'], a: '2+', w: '12 \u2212 10 = +2 (Mg<sup>2+</sup>).' }
+      ], []);
+
+      quiz('quiz-class', [
+        { q: 'Magnesium (Mg)', a: 'Metal', w: 'Group 2, left side of the table.' },
+        { q: 'Chlorine (Cl)', a: 'Nonmetal', w: 'Upper right (halogen).' },
+        { q: 'Silicon (Si)', a: 'Metalloid', w: 'On the staircase between metals and nonmetals.' },
+        { q: 'Potassium (K)', o: ['Alkali metal', 'Alkaline earth metal', 'Halogen', 'Noble gas'], a: 'Alkali metal', w: 'Group 1 with one valence electron.' },
+        { q: 'Calcium (Ca)', o: ['Alkali metal', 'Alkaline earth metal', 'Halogen', 'Noble gas'], a: 'Alkaline earth metal', w: 'Group 2, two valence electrons.' },
+        { q: 'Fluorine (F)', o: ['Alkali metal', 'Alkaline earth metal', 'Halogen', 'Noble gas'], a: 'Halogen', w: 'Group 17.' },
+        { q: 'Argon (Ar)', o: ['Alkali metal', 'Alkaline earth metal', 'Halogen', 'Noble gas'], a: 'Noble gas', w: 'Group 18, full outer shell.' }
+      ], ['Metal', 'Nonmetal', 'Metalloid']);
+
+      quiz('quiz-trend', [
+        { q: 'Larger atomic radius?', o: ['Na', 'Cl'], a: 'Na', w: 'Radius decreases across a period.' },
+        { q: 'Larger atomic radius?', o: ['Li', 'K'], a: 'K', w: 'Radius increases down a group (more shells).' },
+        { q: 'Higher first ionization energy?', o: ['Na', 'Mg'], a: 'Mg', w: 'Ionization energy generally increases across a period.' },
+        { q: 'Higher first ionization energy?', o: ['Ne', 'Na'], a: 'Ne', w: 'Neon has a full shell. Sodium easily loses its single outer electron.' },
+        { q: 'Higher first ionization energy?', o: ['Li', 'K'], a: 'Li', w: 'Li&rsquo;s outer electron is closer to the nucleus and held more tightly.' },
+        { q: 'More electronegative?', o: ['O', 'S'], a: 'O', w: 'Electronegativity decreases down a group.' },
+        { q: 'More electronegative?', o: ['C', 'N'], a: 'N', w: 'It increases across a period.' },
+        { q: 'Most electronegative element?', o: ['Cl', 'F', 'O', 'N'], a: 'F', w: 'Fluorine is at the upper right (excluding noble gases).' },
+        { q: 'Larger radius?', o: ['Na', 'Na+'], a: 'Na', w: 'Losing the outer electron leaves a smaller cation.' },
+        { q: 'Larger radius?', o: ['Cl', 'Cl\u2212'], a: 'Cl\u2212', w: 'Gaining an electron adds repulsion, so anions are larger.' }
+      ], []);
+
+      /* ---- Atom builder ---- */
+      var st = { z: 6, n: 6, c: 0 };
+      var sel = $('b-el'), h = '';
+      E.forEach(function (e) { h += '<option value="' + e[0] + '">' + e[0] + ' \u2013 ' + e[2] + ' (' + e[1] + ')</option>'; });
+      sel.innerHTML = h; sel.value = '6';
+      function resetAtom() { var el = E[st.z - 1]; st.n = el[4] - st.z; st.c = 0; renderAtom(); }
+      function renderAtom() {
+        var el = E[st.z - 1], Z = st.z, e = Z - st.c, A = Z + st.n;
+        var sh = shells(e), svg = '', R = [32, 52, 72, 92];
+        svg += '<circle cx="100" cy="100" r="18" fill="#9a3d4f"/><text x="100" y="97" font-size="8" text-anchor="middle" fill="#fff">' + Z + 'p</text><text x="100" y="107" font-size="8" text-anchor="middle" fill="#fff">' + st.n + 'n</text>';
+        sh.forEach(function (c, i) {
+          if (c < 1) { return; }
+          svg += '<circle cx="100" cy="100" r="' + R[i] + '" fill="none" stroke="#bacbd5"/>';
+          for (var k = 0; k < c; k++) {
+            var a = 2 * Math.PI * k / c - Math.PI / 2;
+            svg += '<circle cx="' + (100 + R[i] * Math.cos(a)).toFixed(1) + '" cy="' + (100 + R[i] * Math.sin(a)).toFixed(1) + '" r="4.5" fill="#136d73"/>';
+          }
+        });
+        $('b-svg').innerHTML = svg;
+        var last = 0, i;
+        for (i = 0; i < sh.length; i++) { if (sh[i] > 0) { last = i; } }
+        var outer = e > 0 ? sh[last] : 0;
+        var kind = st.c === 0 ? 'Neutral atom' : (st.c > 0 ? 'Cation (lost ' + st.c + ' electron' + (st.c > 1 ? 's' : '') + ')' : 'Anion (gained ' + (-st.c) + ' electron' + (st.c < -1 ? 's' : '') + ')');
+        var iso = st.n === el[4] - Z ? 'the most abundant isotope' : 'an isotope that is not the most abundant';
+        var stable = (e === 2 || (outer === 8 && last > 0)) ? 'Full outer shell: stable arrangement.' : 'Outer shell is not full.';
+        $('b-out').innerHTML = '<div class="stats"><div class="stat"><b>' + Z + '</b>protons</div><div class="stat"><b>' + st.n + '</b>neutrons</div><div class="stat"><b>' + e + '</b>electrons</div><div class="stat"><b>' + A + '</b>mass number</div></div>' +
+          '<p>' + isoSym(A, Z, el[1], st.c) + '</p><p><strong>' + el[2] + '-' + A + '</strong> &mdash; ' + iso + '.</p><p>' + kind + '. Charge = ' + Z + ' &minus; ' + e + ' = <strong>' + (st.c > 0 ? '+' : '') + st.c + '</strong>.</p><p>Electrons per shell: ' + sh.filter(function (x) { return x > 0; }).join(', ') + '. Outer shell: ' + outer + ' electron' + (outer === 1 ? '' : 's') + '. ' + stable + '</p>';
+      }
+      sel.addEventListener('change', function () { st.z = +sel.value; resetAtom(); });
+      $('n-inc').addEventListener('click', function () { if (st.n < 60) { st.n++; renderAtom(); } });
+      $('n-dec').addEventListener('click', function () { if (st.n > 0) { st.n--; renderAtom(); } });
+      $('e-inc').addEventListener('click', function () { if (st.z - st.c < 20) { st.c--; renderAtom(); } });
+      $('e-dec').addEventListener('click', function () { if (st.z - st.c > 0) { st.c++; renderAtom(); } });
+      $('b-reset').addEventListener('click', resetAtom);
+      resetAtom();
+
+      /* ---- Average mass mixer ---- */
+      var ISO = {
+        Cl: { n: 'Chlorine', a: ['Cl-35', 34.969, 75.76], b: ['Cl-37', 36.966, 24.24], pt: 35.45 },
+        Cu: { n: 'Copper', a: ['Cu-63', 62.930, 69.15], b: ['Cu-65', 64.928, 30.85], pt: 63.55 },
+        B: { n: 'Boron', a: ['B-10', 10.013, 19.9], b: ['B-11', 11.009, 80.1], pt: 10.81 }
+      };
+      function mix() {
+        var d = ISO[$('m-el').value], x = +$('m-sl').value, y = 100 - x;
+        var avg = (x * d.a[1] + y * d.b[1]) / 100;
+        $('m-lab').textContent = d.a[0] + ' abundance: ' + x.toFixed(2) + '%  (' + d.b[0] + ': ' + y.toFixed(2) + '%)';
+        $('m-out').innerHTML = '<p>(' + x.toFixed(2) + '% &times; ' + d.a[1] + ') + (' + y.toFixed(2) + '% &times; ' + d.b[1] + ')</p><p>Average atomic mass = <strong>' + avg.toFixed(3) + ' amu</strong></p><p>Natural abundance gives ' + d.pt + ' amu, the value on the periodic table. The average falls between the two isotope masses and sits closer to the more abundant one.</p>';
+      }
+      function mixReset() { var d = ISO[$('m-el').value]; $('m-sl').value = d.a[2]; mix(); }
+      $('m-el').addEventListener('change', mixReset);
+      $('m-sl').addEventListener('input', mix);
+      $('m-reset').addEventListener('click', mixReset);
+      mixReset();
+
+      /* ---- Periodic table explorer ---- */
+      var IDX = { r: 9, en: 8, ie: 10 }, UNIT = { r: ' pm', en: '', ie: ' kJ/mol' };
+      function numColor(v, idx) {
+        if (v === null) { return { bg: '#e6eaed', fg: '#10222f' }; }
+        var vals = E.map(function (e) { return e[idx]; }).filter(function (x) { return x !== null; });
+        var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), t = (v - mn) / (mx - mn);
+        var c = [0, 1, 2].map(function (k) { return Math.round([234, 245, 245][k] + ([15, 90, 95][k] - [234, 245, 245][k]) * t); });
+        return { bg: 'rgb(' + c.join(',') + ')', fg: t > 0.5 ? '#fff' : '#10222f' };
+      }
+      var selZ = 6;
+      function buildPT() {
+        var mode = $('pt-mode').value, html = '', g, i;
+        for (g = 1; g <= 18; g++) { html += '<div class="pt-h" style="grid-column:' + g + ';grid-row:1">' + g + '</div>'; }
+        E.forEach(function (e) {
+          var bg, fg = '#10222f', extra = '';
+          if (mode === 'cat') { bg = COL[e[7]]; } else if (mode === 'cls') { bg = CLC[CLS[e[7]]]; }
+          else { var v = e[IDX[mode]], c = numColor(v, IDX[mode]); bg = c.bg; fg = c.fg; extra = '<small>' + (v === null ? '\u2014' : v) + '</small>'; }
+          html += '<button type="button" class="pt-cell' + (e[0] === selZ ? ' sel' : '') + '" data-z="' + e[0] + '" style="grid-column:' + e[5] + ';grid-row:' + (e[6] + 1) + ';background:' + bg + ';color:' + fg + '" aria-label="' + e[2] + ', atomic number ' + e[0] + '"><small>' + e[0] + '</small><b>' + e[1] + '</b>' + extra + '</button>';
+        });
+        html += '<div class="pt-gap" style="grid-column:3 / span 10;grid-row:5">Transition metals (Sc&ndash;Zn)</div><div class="pt-gap" style="grid-column:13 / span 6;grid-row:5">Ga&ndash;Kr (not shown)</div>';
+        $('pt').innerHTML = html;
+        var lg = '';
+        if (mode === 'cat') { Object.keys(CATN).forEach(function (k) { lg += '<span><i style="background:' + COL[k] + '"></i>' + CATN[k] + '</span>'; }); }
+        else if (mode === 'cls') { Object.keys(CLC).forEach(function (k) { lg += '<span><i style="background:' + CLC[k] + '"></i>' + k + '</span>'; }); }
+        else { lg = '<span><i style="background:rgb(234,245,245)"></i>Low</span><span><i style="background:rgb(15,90,95)"></i>High</span><span><i style="background:#e6eaed"></i>No data</span>'; }
+        $('pt-legend').innerHTML = lg;
+      }
+      function info(z) {
+        var e = E[z - 1]; selZ = z;
+        $('pt-out').innerHTML = '<p><strong>' + e[2] + ' (' + e[1] + ')</strong> &mdash; Z = ' + z + '</p><p>' + CATN[e[7]] + ' (' + CLS[e[7]] + '). Group ' + e[5] + ', period ' + e[6] + '. Valence electrons: ' + valence(e[5]) + '. Common ion: ' + e[11] + '.</p><p>Average atomic mass: ' + e[3] + ' amu. Most abundant isotope: ' + isoSym(e[4], z, e[1], 0) + '</p><p>Electronegativity: ' + (e[8] === null ? 'none' : e[8]) + ' &nbsp;|&nbsp; Radius: ' + e[9] + ' pm &nbsp;|&nbsp; First ionization energy: ' + e[10] + ' kJ/mol</p>';
+        buildPT();
+      }
+      $('pt').addEventListener('click', function (ev) { var b = ev.target.closest('.pt-cell'); if (b) { info(+b.getAttribute('data-z')); } });
+      $('pt-mode').addEventListener('change', buildPT);
+      info(6);
+
+      /* ---- Trend plotter ---- */
+      function plot() {
+        var idx = +$('pl-prop').value, vals = E.map(function (e) { return e[idx]; });
+        var mx = Math.max.apply(null, vals.filter(function (v) { return v !== null; })), s = '';
+        [2, 10, 18].forEach(function (z) { var x = 30 + z * 17 - 2.5; s += '<line x1="' + x + '" y1="10" x2="' + x + '" y2="150" stroke="#bacbd5" stroke-dasharray="3 3"/>'; });
+        s += '<line x1="26" y1="150" x2="375" y2="150" stroke="#8ea5b4"/>';
+        E.forEach(function (e, i) {
+          var v = vals[i], x = 30 + i * 17;
+          if (v !== null) {
+            var hh = v / mx * 120;
+            s += '<rect x="' + x + '" y="' + (150 - hh) + '" width="13" height="' + hh + '" rx="2" fill="' + COL[e[7]] + '" stroke="#6f8796"><title>' + e[2] + ': ' + v + '</title></rect>';
+            s += '<text x="' + (x + 6.5) + '" y="' + (150 - hh - 3) + '" font-size="6" text-anchor="middle" fill="#18344c">' + v + '</text>';
+          } else { s += '<text x="' + (x + 6.5) + '" y="146" font-size="7" text-anchor="middle" fill="#9aa8b3">\u2014</text>'; }
+          s += '<text x="' + (x + 6.5) + '" y="162" font-size="7.5" text-anchor="middle" fill="#18344c" font-weight="700">' + e[1] + '</text>';
+        });
+        s += '<text x="200" y="178" font-size="8" text-anchor="middle" fill="#526575">Elements by atomic number. Colors match the family key in the table explorer.</text>';
+        $('plot').innerHTML = s;
+      }
+      $('pl-prop').addEventListener('change', plot);
+      plot();
+
+      /* ---- Checklist ---- */
+      var boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', function () {
+          var n = document.querySelectorAll('.checklist input:checked').length;
+          $('check-text').textContent = n + ' of ' + boxes.length + ' skills checked';
+          $('check-bar').style.width = (n / boxes.length * 100) + '%';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
