@@ -1,1 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A visual spotter guide for monosaccharides, disaccharides, polysaccharides, carbohydrate reactions, and chirality.">
+  <title>Carbohydrates &amp; Sugars Spotter Guide | Megan Kundinger</title>
 
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #18344c; --teal: #136d73; --teal-light: #edf7f6; --blue-light: #eef4fa;
+      --paper: #ffffff; --page: #edf2f5; --ink: #263746; --muted: #526575; --line: #d6e2e9;
+      --gold: #956016; --gold-light: #fff7e8; --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: var(--teal); }
+
+    .spotter-guide { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 44px); background: #f5f8fa; }
+    .guide-section { min-width: 0; margin-top: 36px; }
+
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--navy); }
+    .skip-link:focus { top: 12px; }
+
+    .header { overflow: hidden; padding: clamp(28px, 5vw, 48px); border-radius: 20px; color: #fff; background: linear-gradient(120deg, #18344c, #136d73); box-shadow: 0 10px 24px rgb(24 52 76 / 12%); }
+    .eyebrow { margin-bottom: 16px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+    .header h1 { max-width: 850px; margin-bottom: 16px; font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; }
+    .header-subtitle { margin-bottom: 22px; font-size: 1.05rem; }
+    .header-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-tags span { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; font-size: 0.78rem; }
+    .intro { max-width: 900px; margin: 26px 0 22px; color: var(--navy); font-size: 1.1rem; }
+
+    .callout { padding: 22px 24px; border: 1px solid #b7d8d5; border-left: 6px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; background: var(--teal-light); }
+    .callout-label { margin-bottom: 8px; color: var(--teal); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 13px; border-bottom: 3px solid var(--teal); color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -0.02em; }
+    .section-number { display: inline-grid; flex-shrink: 0; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--teal); font-size: 0.85rem; letter-spacing: 0; }
+    .section-intro { max-width: 900px; margin-bottom: 22px; color: var(--muted); }
+    .criterion { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; color: var(--teal); background: var(--teal-light); border: 1px solid #b7d8d5; font-size: 0.75rem; font-weight: 700; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+    .card { --card-accent: var(--teal); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-top: 5px solid var(--card-accent); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 12px rgb(24 52 76 / 5%); }
+    .mono { --card-accent: #136d73; }
+    .di { --card-accent: #956016; }
+    .poly { --card-accent: #72508d; }
+    .stereo { --card-accent: #315f96; }
+    .bond { --card-accent: #9a3d4f; }
+
+    .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
+    .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
+    .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+    .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
+    .note { margin: 0; padding: 0 18px 14px; color: var(--muted); font-size: 0.94rem; }
+    .note:last-child { padding-bottom: 22px; }
+    .clue-label { display: block; margin-bottom: 5px; color: var(--card-accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 15px 17px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: #fff; background: var(--navy); font-size: 0.82rem; letter-spacing: 0.025em; }
+    tbody th { width: 16%; color: var(--teal); }
+    tbody tr:nth-child(even) { background: #f3f7fa; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+    .box { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .box h2, .box h3 { margin-bottom: 15px; color: var(--navy); font-size: 1.2rem; }
+    .clues-box { border-top: 5px solid var(--teal); background: var(--teal-light); }
+    .health-box { border-top: 5px solid #315f96; background: var(--blue-light); }
+    .challenge-box { border: 2px solid #b7d8d5; }
+
+    .report-example { margin: 23px 0 0; padding: 20px; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; color: var(--navy); background: var(--teal-light); }
+    .report-example h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .report-example p { font-style: italic; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .practice-card { display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .practice-card h3 { margin-bottom: 12px; color: var(--teal); font-size: 1.05rem; }
+    .practice-card details { margin-top: auto; padding-top: 12px; }
+    .practice-card summary { padding: 11px 14px; border: 1px solid #b7d8d5; border-radius: 8px; color: var(--teal); background: var(--teal-light); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .practice-card details[open] summary { margin-bottom: 13px; }
+    .practice-card details p { padding: 0 4px; }
+
+    .warning { margin-top: 34px; border-color: #e3cca3; border-left: 6px solid var(--gold); background: var(--gold-light); }
+    .warning h2, .warning li::marker { color: #79501a; }
+
+    .checklist { margin-top: 34px; padding: clamp(22px, 4vw, 32px); border: 2px solid #b7d8d5; border-radius: var(--radius); background: var(--paper); }
+    .checklist h2 { margin-bottom: 12px; color: var(--navy); font-size: 1.4rem; }
+    .checklist-intro { color: var(--muted); }
+    .checklist label { display: flex; align-items: flex-start; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .checklist input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist input:checked + span { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .checklist-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+
+    .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 0.82rem; }
+
+    a:focus-visible, summary:focus-visible, input:focus-visible, .table-wrapper:focus-visible { outline: 3px solid #315f96; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .two-column, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+      .eyebrow { font-size: 0.65rem; letter-spacing: 0.08em; }
+      .box { padding: 21px; }
+      .section-title { align-items: flex-start; }
+    }
+
+    @media print {
+      body { color: #000; background: #fff; }
+      .skip-link { display: none; }
+      .spotter-guide { max-width: none; padding: 0; background: #fff; font-size: 10pt; }
+      .header { padding: 20px; border: 2px solid #18344c; color: #18344c; background: #fff; box-shadow: none; }
+      .header-tags span { border-color: #18344c; }
+      .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card, .practice-card, .box, .checklist, tr { break-inside: avoid; box-shadow: none; }
+      .section-title { break-after: avoid; }
+      .table-wrapper { overflow: visible; }
+      table { min-width: 0; }
+      thead th { color: #18344c; background: #fff; }
+      .section-number { border: 1px solid #136d73; color: #136d73; background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to guide</a>
+
+  <main class="spotter-guide" id="main-content">
+
+    <header class="header">
+      <p class="eyebrow">Structure • Linkages • Function</p>
+      <h1>Carbohydrates &amp; Sugars Spotter Guide</h1>
+      <p class="header-subtitle">Course Competency 7: Correlate the structure to the functions of key carbohydrates</p>
+      <div class="header-tags" aria-label="Guide topics">
+        <span>Monosaccharides</span>
+        <span>Disaccharides</span>
+        <span>Polysaccharides</span>
+        <span>Reactions</span>
+        <span>Chirality</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Can you recognize a sugar from its structure, tell similar sugars apart,
+      and explain how a small structural difference changes its function?
+    </p>
+
+    <aside class="callout" aria-labelledby="mindset-heading">
+      <h2 class="callout-label" id="mindset-heading">The Spotter Mindset</h2>
+      <p>
+        A carbohydrate is a polyhydroxy <strong>aldehyde or ketone</strong>, or a molecule
+        that gives one when hydrolyzed. Ask three questions in order. Is the
+        carbonyl an aldehyde or a ketone? How many carbons are there? How are the
+        units joined, and is the link <strong>&alpha;</strong> or <strong>&beta;</strong>?
+        Those answers separate most of the sugars in this course.
+      </p>
+    </aside>
+
+    <!-- SECTION 1 -->
+    <section class="guide-section" aria-labelledby="mono-heading">
+      <h2 class="section-title" id="mono-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        Can I Identify a Monosaccharide?
+      </h2>
+      <span class="criterion">Criterion 8.1 • Discriminate among common carbohydrates</span>
+      <p class="section-intro">
+        Count the carbons and find the carbonyl. Names use <em>aldo-</em> or <em>keto-</em> plus the carbon count, such as aldohexose.
+      </p>
+
+      <!--
+        ADDING YOUR IMAGES
+        Replace the placeholder-text div inside an image-slot with:
+        <img src="images/glucose.png" alt="Ring form of glucose with hydroxyl groups." loading="lazy">
+      -->
+
+      <div class="image-grid">
+
+        <article class="card mono">
+          <p class="card-label">Spotter 01 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Glucose<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Glucose (Aldohexose)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Six carbons, an aldehyde at C1, and a six-membered ring (pyranose) when cyclized.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            The body&rsquo;s main fuel and the blood sugar measured in diabetes care.</p>
+        </article>
+
+        <article class="card mono">
+          <p class="card-label">Spotter 02 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Fructose<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Fructose (Ketohexose)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Six carbons with a <strong>ketone</strong> at C2. It usually forms a five-membered ring (furanose).</p>
+          <p class="note"><span class="clue-label">Function</span>
+            The sweetest common sugar, found in fruit and honey.</p>
+        </article>
+
+        <article class="card mono">
+          <p class="card-label">Spotter 03 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Galactose<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Galactose (Aldohexose)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Same formula as glucose, but the &ndash;OH on <strong>C4</strong> points the opposite way (a C4 epimer of glucose).</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Part of lactose and of glycolipids on cell surfaces.</p>
+        </article>
+
+        <article class="card mono">
+          <p class="card-label">Spotter 04 • Structure</p>
+          <div class="image-slot"><div class="placeholder-text">Ribose<span>Structure image placeholder</span></div></div>
+          <h3 class="term">Ribose (Aldopentose)</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Five carbons with an aldehyde, forming a five-membered ring. Deoxyribose lacks the &ndash;OH on C2.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Sugar backbone of RNA and ATP (deoxyribose in DNA).</p>
+        </article>
+
+        <article class="card stereo">
+          <p class="card-label">Spotter 05 • Chirality</p>
+          <div class="image-slot"><div class="placeholder-text">D- vs. L-Sugar<span>Fischer projection placeholder</span></div></div>
+          <h3 class="term">D vs. L Sugars</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            In a Fischer projection, the &ndash;OH on the chiral carbon <strong>farthest from the carbonyl</strong> points right for D and left for L.</p>
+          <p class="note"><span class="clue-label">Significance</span>
+            Nearly all natural sugars are D, and enzymes are built to recognize D-sugars.</p>
+        </article>
+
+        <article class="card stereo">
+          <p class="card-label">Spotter 06 • Rings</p>
+          <div class="image-slot"><div class="placeholder-text">&alpha; vs. &beta; Anomers<span>Haworth placeholder</span></div></div>
+          <h3 class="term">&alpha; vs. &beta; Anomers</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            In a Haworth ring, the &ndash;OH on the anomeric carbon (C1 of glucose) points <strong>down for &alpha;</strong> and <strong>up for &beta;</strong>.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Ring closing makes a hemiacetal. The two forms interconvert in solution (mutarotation).</p>
+        </article>
+
+        <article class="card bond">
+          <p class="card-label">Spotter 07 • Bonding</p>
+          <div class="image-slot"><div class="placeholder-text">Glycosidic Bond<span>Linkage placeholder</span></div></div>
+          <h3 class="term">Glycosidic Bond</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            An oxygen bridge (C&ndash;O&ndash;C) between two sugar rings. Water is released when it forms.</p>
+          <p class="note"><span class="clue-label">Key idea</span>
+            Named by type and carbons, such as &alpha;(1&rarr;4).</p>
+        </article>
+
+        <article class="card stereo">
+          <p class="card-label">Spotter 08 • Chirality</p>
+          <div class="image-slot"><div class="placeholder-text">Chiral Carbons<span>Placeholder</span></div></div>
+          <h3 class="term">Chiral Carbons in a Sugar</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Carbons bonded to four different groups. Open-chain glucose has <strong>four</strong> (C2&ndash;C5), giving 2<sup>4</sup> = 16 stereoisomers.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: DISACCHARIDES -->
+    <section class="guide-section" aria-labelledby="di-heading">
+      <h2 class="section-title" id="di-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        Can I Tell the Disaccharides Apart?
+      </h2>
+      <span class="criterion">Criteria 8.1, 8.2 • Common disaccharides and their significance</span>
+      <p class="section-intro">
+        Two monosaccharides joined by a glycosidic bond. The sugars involved, the bond, and whether a free anomeric carbon remains all matter.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="di-heading" tabindex="0">
+        <table aria-label="Disaccharide comparison">
+          <thead>
+            <tr>
+              <th scope="col">Sugar</th>
+              <th scope="col">Made From</th>
+              <th scope="col">Bond</th>
+              <th scope="col">Reducing?</th>
+              <th scope="col">Source and Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Maltose</th><td>Glucose + glucose</td><td>&alpha;(1&rarr;4)</td><td>Yes</td><td>Product of starch digestion; malt sugar.</td></tr>
+            <tr><th scope="row">Lactose</th><td>Galactose + glucose</td><td>&beta;(1&rarr;4)</td><td>Yes</td><td>Milk sugar. Lactase deficiency causes lactose intolerance.</td></tr>
+            <tr><th scope="row">Sucrose</th><td>Glucose + fructose</td><td>&alpha;(1&rarr;2)&beta; (both anomeric carbons used)</td><td>No</td><td>Table sugar from cane and beets.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-column">
+      <section class="box clues-box" aria-labelledby="clues-heading">
+        <h2 id="clues-heading">Structural Clues</h2>
+        <ul>
+          <li>A ketone at C2 means a ketose, such as fructose.</li>
+          <li>A five-membered ring is a furanose. A six-membered ring is a pyranose.</li>
+          <li>A free hemiacetal carbon means a <strong>reducing</strong> sugar.</li>
+          <li>Sucrose ties up both anomeric carbons, so it is non-reducing.</li>
+          <li>Branch points (&alpha;1&rarr;6) mean amylopectin or glycogen.</li>
+        </ul>
+      </section>
+
+      <section class="box health-box" aria-labelledby="health-heading">
+        <h2 id="health-heading">Why Health Professionals Care</h2>
+        <ul>
+          <li>Glucose levels in blood guide diabetes diagnosis and treatment.</li>
+          <li>Lactase deficiency causes bloating and diarrhea after milk.</li>
+          <li>Galactosemia, an inherited inability to process galactose, is screened for in newborns.</li>
+          <li>Dietary fiber (mostly cellulose) supports digestion even though it is not digested.</li>
+          <li>Carbohydrate groups on red cells determine ABO blood type.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- SECTION 3: POLYSACCHARIDES -->
+    <section class="guide-section" aria-labelledby="poly-heading">
+      <h2 class="section-title" id="poly-heading">
+        <span class="section-number" aria-hidden="true">03</span>
+        Can I Connect Polysaccharide Structure to Function?
+      </h2>
+      <span class="criterion">Criterion 8.2 • Structural differences and biological significance</span>
+      <p class="section-intro">
+        All four are glucose-based (except chitin), so the difference comes from the <strong>bond type</strong> and the <strong>branching</strong>.
+      </p>
+
+      <div class="image-grid">
+        <article class="card poly">
+          <p class="card-label">Spotter 09 • Polysaccharide</p>
+          <div class="image-slot"><div class="placeholder-text">Starch<span>Amylose / amylopectin placeholder</span></div></div>
+          <h3 class="term">Starch</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            <strong>Amylose:</strong> unbranched &alpha;(1&rarr;4) chains that coil into a helix. <strong>Amylopectin:</strong> &alpha;(1&rarr;4) with &alpha;(1&rarr;6) branches.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Energy storage in plants (potatoes, grains). Humans digest it with amylase.</p>
+        </article>
+
+        <article class="card poly">
+          <p class="card-label">Spotter 10 • Polysaccharide</p>
+          <div class="image-slot"><div class="placeholder-text">Glycogen<span>Placeholder</span></div></div>
+          <h3 class="term">Glycogen</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            &alpha;(1&rarr;4) chains with &alpha;(1&rarr;6) branches about every 8&ndash;12 residues, <strong>more branched than amylopectin</strong>.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Energy storage in animals, mainly liver and muscle. Many ends allow fast glucose release.</p>
+        </article>
+
+        <article class="card poly">
+          <p class="card-label">Spotter 11 • Polysaccharide</p>
+          <div class="image-slot"><div class="placeholder-text">Cellulose<span>Placeholder</span></div></div>
+          <h3 class="term">Cellulose</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            Straight, unbranched <strong>&beta;(1&rarr;4)</strong> glucose chains that lie side by side and hydrogen bond to each other.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Plant cell wall strength. Humans lack the enzyme to break &beta; links, so it passes through as fiber.</p>
+        </article>
+
+        <article class="card poly">
+          <p class="card-label">Spotter 12 • Polysaccharide</p>
+          <div class="image-slot"><div class="placeholder-text">Chitin<span>Placeholder</span></div></div>
+          <h3 class="term">Chitin</h3>
+          <p class="note"><span class="clue-label">Look for</span>
+            &beta;(1&rarr;4) chains of <em>N</em>-acetylglucosamine, a glucose unit with an amide-containing group.</p>
+          <p class="note"><span class="clue-label">Function</span>
+            Structural material in insect and crustacean exoskeletons and fungal cell walls.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: REACTIONS -->
+    <section class="guide-section" aria-labelledby="reactions-heading">
+      <h2 class="section-title" id="reactions-heading">
+        <span class="section-number" aria-hidden="true">04</span>
+        Can I Predict Carbohydrate Reactions?
+      </h2>
+      <span class="criterion">Criteria 8.3, 8.4 • Common reactions; biological significance of chirality</span>
+      <p class="section-intro">
+        These reuse the aldehyde, ketone, alcohol, and acetal chemistry from organic chemistry.
+      </p>
+
+      <div class="table-wrapper" role="region" aria-labelledby="reactions-heading" tabindex="0">
+        <table aria-label="Carbohydrate reactions">
+          <thead>
+            <tr>
+              <th scope="col">Reaction</th>
+              <th scope="col">What Happens</th>
+              <th scope="col">Result</th>
+              <th scope="col">Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cyclization</th><td>The &ndash;OH on C5 attacks the C1 carbonyl</td><td>Cyclic hemiacetal with &alpha; and &beta; forms</td><td>Most sugar in solution is in ring form.</td></tr>
+            <tr><th scope="row">Oxidation</th><td>The aldehyde (or ketose via tautomerism) is oxidized by a mild oxidant such as Cu<sup>2+</sup></td><td>Sugar acid; reagent is reduced</td><td>Basis of Benedict&rsquo;s test for reducing sugars.</td></tr>
+            <tr><th scope="row">Reduction</th><td>The carbonyl is reduced to an alcohol</td><td>Sugar alcohol (glucose &rarr; sorbitol)</td><td>Sorbitol and xylitol are used as sweeteners.</td></tr>
+            <tr><th scope="row">Glycoside formation</th><td>Hemiacetal + alcohol, losing water</td><td>Acetal (glycosidic bond)</td><td>Builds di- and polysaccharides.</td></tr>
+            <tr><th scope="row">Hydrolysis</th><td>Water, acid or enzyme, cleaves the glycosidic bond</td><td>Monosaccharides</td><td>Digestion of starch, lactose, and sucrose.</td></tr>
+            <tr><th scope="row">Phosphorylation</th><td>Phosphate added, often from ATP</td><td>Sugar phosphate (glucose-6-phosphate)</td><td>Traps glucose in the cell and starts glycolysis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section class="guide-section" aria-labelledby="spotter-heading">
+      <h2 class="section-title" id="spotter-heading">
+        <span class="section-number" aria-hidden="true">05</span>
+        Carbohydrate Spotter Challenge
+      </h2>
+      <p class="section-intro">Explain your identification using evidence from the structure.</p>
+
+      <div class="box challenge-box">
+        <h3>Use Visual Evidence</h3>
+        <ol>
+          <li>Classify it as a mono-, di-, or polysaccharide.</li>
+          <li>Count the carbons and name the carbonyl type (aldose or ketose).</li>
+          <li>Identify ring size and the &alpha; or &beta; configuration.</li>
+          <li>Name the glycosidic bond, if there is one.</li>
+          <li>Predict whether it is reducing and what it does biologically.</li>
+        </ol>
+
+        <div class="report-example">
+          <h4>Example Identification</h4>
+          <p>
+            “This molecule is a disaccharide made of galactose and glucose joined
+            by a &beta;(1&rarr;4) glycosidic bond, so it is lactose. The glucose unit
+            has a free anomeric carbon, so it is a reducing sugar and would give a
+            positive Benedict&rsquo;s test. It is the sugar in milk, and lactase hydrolyzes it.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="guide-section" aria-labelledby="practice-heading">
+      <h2 class="section-title" id="practice-heading">
+        <span class="section-number" aria-hidden="true">06</span>
+        Quick Identification Practice
+      </h2>
+      <p class="section-intro">Make your prediction before revealing each answer.</p>
+
+      <div class="practice-grid">
+        <article class="practice-card">
+          <h3>Practice 1</h3>
+          <p>Classify a six-carbon sugar with a ketone group.</p>
+          <details><summary>Reveal answer</summary><p>A ketohexose, such as fructose.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 2</h3>
+          <p>Starch and cellulose are both glucose polymers. Why can humans digest only one?</p>
+          <details><summary>Reveal answer</summary><p>Starch has &alpha;(1&rarr;4) links, which human amylase can break. Cellulose has &beta;(1&rarr;4) links, and humans lack the enzyme for them.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 3</h3>
+          <p>Sucrose gives a blue Benedict&rsquo;s result. Why?</p>
+          <details><summary>Reveal answer</summary><p>Both anomeric carbons are tied up in the glycosidic bond, so there is no free aldehyde-forming end. It is a non-reducing sugar.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 4</h3>
+          <p>What products form when lactose is hydrolyzed?</p>
+          <details><summary>Reveal answer</summary><p>One galactose and one glucose.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 5</h3>
+          <p>How do glycogen and amylopectin differ?</p>
+          <details><summary>Reveal answer</summary><p>Both have &alpha;(1&rarr;4) chains with &alpha;(1&rarr;6) branches, but glycogen is branched more often. Glycogen is animal storage, and amylopectin is plant storage.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 6</h3>
+          <p>Glucose is reduced. What forms, and what group changed?</p>
+          <details><summary>Reveal answer</summary><p>Sorbitol, a sugar alcohol. The aldehyde carbonyl became an alcohol (&ndash;CH<sub>2</sub>OH).</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 7</h3>
+          <p>Glucose and galactose differ only at C4. What is this relationship called?</p>
+          <details><summary>Reveal answer</summary><p>They are epimers (C4 epimers), a type of diastereomer.</p></details>
+        </article>
+
+        <article class="practice-card">
+          <h3>Practice 8</h3>
+          <p>How many chiral carbons are in open-chain fructose?</p>
+          <details><summary>Reveal answer</summary><p>Three (C3, C4, C5). C2 is the ketone and C1 and C6 are CH<sub>2</sub>OH groups.</p></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- MISTAKES -->
+    <section class="box warning" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common Student Mistakes</h2>
+      <ul>
+        <li>Assuming all carbohydrates are sweet or small. Starch and cellulose are not sweet.</li>
+        <li>Mixing up &alpha; (&ndash;OH down) and &beta; (&ndash;OH up) on the anomeric carbon.</li>
+        <li>Forgetting that sucrose is non-reducing.</li>
+        <li>Calling glycogen a plant polysaccharide. It is the animal storage form.</li>
+        <li>Treating glucose and galactose as the same because they share a formula.</li>
+        <li>Confusing D/L (a Fischer-projection label) with d/l optical rotation.</li>
+        <li>Counting the carbonyl carbon of a ketose as chiral.</li>
+      </ul>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Ready for the Quiz?</h2>
+      <p class="checklist-intro">Check each skill you feel ready to demonstrate.</p>
+
+      <label><input type="checkbox" name="review-mono"><span>I can discriminate among glucose, fructose, galactose, and ribose (8.1).</span></label>
+      <label><input type="checkbox" name="review-di"><span>I can identify maltose, lactose, and sucrose by their components and bonds (8.1).</span></label>
+      <label><input type="checkbox" name="review-poly"><span>I can compare starch, glycogen, cellulose, and chitin (8.2).</span></label>
+      <label><input type="checkbox" name="review-link"><span>I can explain why &alpha; and &beta; linkages change function (8.2).</span></label>
+      <label><input type="checkbox" name="review-reactions"><span>I can predict oxidation, reduction, glycoside formation, and hydrolysis (8.3).</span></label>
+      <label><input type="checkbox" name="review-chiral"><span>I can find chiral carbons and explain D/L and the biological significance of chirality (8.4).</span></label>
+      <label><input type="checkbox" name="review-tests"><span>I can connect Benedict&rsquo;s and iodine test results to sugar structure.</span></label>
+
+      <p class="checklist-note">This checklist is for self-review and is not scored. Responses are not saved by this page.</p>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Carbohydrates &amp; Sugars Spotter Guide<br>
+        Course Competency 7: Key Carbohydrates (Intro to Biochemistry)<br>
+        Created for Megan Kundinger
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
