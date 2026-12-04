@@ -56,6 +56,8 @@
     .card-label { margin: 0; padding: 13px 18px 10px; color: var(--card-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .image-slot { display: grid; place-items: center; min-height: 195px; margin: 0 14px; padding: 16px; overflow: hidden; border: 1px dashed #bacbd5; border-radius: 10px; background: linear-gradient(135deg, #f6f9fb, #edf3f6); }
     .image-slot img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .image-slot.image-pair { display: flex; gap: 8px; }
+    .image-slot.image-pair img { width: calc(50% - 4px); height: 160px; }
     .placeholder-text { color: var(--navy); text-align: center; font-size: 1.1rem; font-weight: 700; }
     .placeholder-text span { display: block; margin-top: 7px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
     .term { margin: 19px 18px 10px; color: var(--navy); font-size: 1.12rem; }
@@ -184,7 +186,7 @@
 
         <article class="card mono">
           <p class="card-label">Spotter 01 • Structure</p>
-          <div class="image-slot"><div class="placeholder-text">Glucose<span>Structure image placeholder</span></div></div>
+          <div class="image-slot"><img src="images/glucose.png" alt="Glucose structure showing its six-carbon sugar ring." width="600" height="400" loading="eager" fetchpriority="high" decoding="async"></div>
           <h3 class="term">Glucose (Aldohexose)</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Six carbons, an aldehyde at C1, and a six-membered ring (pyranose) when cyclized.</p>
@@ -194,7 +196,7 @@
 
         <article class="card mono">
           <p class="card-label">Spotter 02 • Structure</p>
-          <div class="image-slot"><div class="placeholder-text">Fructose<span>Structure image placeholder</span></div></div>
+          <div class="image-slot"><img src="images/fructose.png" alt="Fructose structure showing its ketose sugar ring." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Fructose (Ketohexose)</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Six carbons with a <strong>ketone</strong> at C2. It usually forms a five-membered ring (furanose).</p>
@@ -204,7 +206,7 @@
 
         <article class="card mono">
           <p class="card-label">Spotter 03 • Structure</p>
-          <div class="image-slot"><div class="placeholder-text">Galactose<span>Structure image placeholder</span></div></div>
+          <div class="image-slot"><img src="images/galactose.png" alt="Galactose structure for comparison with glucose." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Galactose (Aldohexose)</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Same formula as glucose, but the &ndash;OH on <strong>C4</strong> points the opposite way (a C4 epimer of glucose).</p>
@@ -214,7 +216,7 @@
 
         <article class="card mono">
           <p class="card-label">Spotter 04 • Structure</p>
-          <div class="image-slot"><div class="placeholder-text">Ribose<span>Structure image placeholder</span></div></div>
+          <div class="image-slot image-pair"><img src="images/ribose.png" alt="Ribose structure, showing the hydroxyl group on carbon 2." width="600" height="400" loading="lazy" decoding="async"><img src="images/deoxyribose.png" alt="Deoxyribose structure, lacking the hydroxyl group on carbon 2." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Ribose (Aldopentose)</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Five carbons with an aldehyde, forming a five-membered ring. Deoxyribose lacks the &ndash;OH on C2.</p>
@@ -224,7 +226,7 @@
 
         <article class="card stereo">
           <p class="card-label">Spotter 05 • Chirality</p>
-          <div class="image-slot"><div class="placeholder-text">D- vs. L-Sugar<span>Fischer projection placeholder</span></div></div>
+          <div class="image-slot"><img src="images/dlsugar.png" alt="Fischer projections comparing D and L sugar configurations." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">D vs. L Sugars</h3>
           <p class="note"><span class="clue-label">Look for</span>
             In a Fischer projection, the &ndash;OH on the chiral carbon <strong>farthest from the carbonyl</strong> points right for D and left for L.</p>
@@ -234,7 +236,7 @@
 
         <article class="card stereo">
           <p class="card-label">Spotter 06 • Rings</p>
-          <div class="image-slot"><div class="placeholder-text">&alpha; vs. &beta; Anomers<span>Haworth placeholder</span></div></div>
+          <div class="image-slot"><img src="images/abanomers.png" alt="Haworth structures comparing alpha and beta sugar anomers." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">&alpha; vs. &beta; Anomers</h3>
           <p class="note"><span class="clue-label">Look for</span>
             In a Haworth ring, the &ndash;OH on the anomeric carbon (C1 of glucose) points <strong>down for &alpha;</strong> and <strong>up for &beta;</strong>.</p>
@@ -244,7 +246,7 @@
 
         <article class="card bond">
           <p class="card-label">Spotter 07 • Bonding</p>
-          <div class="image-slot"><div class="placeholder-text">Glycosidic Bond<span>Linkage placeholder</span></div></div>
+          <div class="image-slot"><img src="images/glycosidic.png" alt="Diagram of a glycosidic bond connecting sugar units through an oxygen atom." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Glycosidic Bond</h3>
           <p class="note"><span class="clue-label">Look for</span>
             An oxygen bridge (C&ndash;O&ndash;C) between two sugar rings. Water is released when it forms.</p>
@@ -254,7 +256,7 @@
 
         <article class="card stereo">
           <p class="card-label">Spotter 08 • Chirality</p>
-          <div class="image-slot"><div class="placeholder-text">Chiral Carbons<span>Placeholder</span></div></div>
+          <div class="image-slot"><img src="images/chiral%20carbon.png" alt="Sugar structure identifying its chiral carbon atoms." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Chiral Carbons in a Sugar</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Carbons bonded to four different groups. Open-chain glucose has <strong>four</strong> (C2&ndash;C5), giving 2<sup>4</sup> = 16 stereoisomers.</p>
@@ -332,7 +334,7 @@
       <div class="image-grid">
         <article class="card poly">
           <p class="card-label">Spotter 09 • Polysaccharide</p>
-          <div class="image-slot"><div class="placeholder-text">Starch<span>Amylose / amylopectin placeholder</span></div></div>
+          <div class="image-slot"><img src="images/starch.png" alt="Starch structure showing amylose and amylopectin organization." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Starch</h3>
           <p class="note"><span class="clue-label">Look for</span>
             <strong>Amylose:</strong> unbranched &alpha;(1&rarr;4) chains that coil into a helix. <strong>Amylopectin:</strong> &alpha;(1&rarr;4) with &alpha;(1&rarr;6) branches.</p>
@@ -342,7 +344,7 @@
 
         <article class="card poly">
           <p class="card-label">Spotter 10 • Polysaccharide</p>
-          <div class="image-slot"><div class="placeholder-text">Glycogen<span>Placeholder</span></div></div>
+          <div class="image-slot"><img src="images/glycogen.png" alt="Highly branched glycogen structure." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Glycogen</h3>
           <p class="note"><span class="clue-label">Look for</span>
             &alpha;(1&rarr;4) chains with &alpha;(1&rarr;6) branches about every 8&ndash;12 residues, <strong>more branched than amylopectin</strong>.</p>
@@ -352,7 +354,7 @@
 
         <article class="card poly">
           <p class="card-label">Spotter 11 • Polysaccharide</p>
-          <div class="image-slot"><div class="placeholder-text">Cellulose<span>Placeholder</span></div></div>
+          <div class="image-slot"><img src="images/cellulose.png" alt="Straight cellulose chains aligned and connected by hydrogen bonds." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Cellulose</h3>
           <p class="note"><span class="clue-label">Look for</span>
             Straight, unbranched <strong>&beta;(1&rarr;4)</strong> glucose chains that lie side by side and hydrogen bond to each other.</p>
@@ -362,7 +364,7 @@
 
         <article class="card poly">
           <p class="card-label">Spotter 12 • Polysaccharide</p>
-          <div class="image-slot"><div class="placeholder-text">Chitin<span>Placeholder</span></div></div>
+          <div class="image-slot"><img src="images/chitin.png" alt="Chitin polymer structure made of repeating N-acetylglucosamine units." width="600" height="400" loading="lazy" decoding="async"></div>
           <h3 class="term">Chitin</h3>
           <p class="note"><span class="clue-label">Look for</span>
             &beta;(1&rarr;4) chains of <em>N</em>-acetylglucosamine, a glucose unit with an amide-containing group.</p>
